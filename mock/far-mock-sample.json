@@ -1,0 +1,117 @@
+{
+  "title": "サンプル模試（形式確認用・6問）",
+  "description": "JSON形式の見本を兼ねた短い模試である。mcq・numeric・tbs の3形式を含む。",
+  "timeLimitMinutes": 15,
+  "questions": [
+    {
+      "type": "mcq",
+      "area": "Area I",
+      "topic": "Statement of cash flows",
+      "question": "Under U.S. GAAP, how should cash paid for interest on a bank loan be classified in the statement of cash flows?",
+      "choices": [
+        "Operating activity",
+        "Investing activity",
+        "Financing activity",
+        "Noncash activity disclosed in the notes"
+      ],
+      "answer": 0,
+      "explanation": "USGAAPでは支払利息はOperating activitiesに区分する。支払配当金がFinancingになる点と対で覚える。"
+    },
+    {
+      "type": "mcq",
+      "area": "Area I",
+      "topic": "State and local governments",
+      "question": "Which basis of accounting is used in the government-wide financial statements of a city?",
+      "choices": [
+        "Cash basis",
+        "Modified accrual basis",
+        "Accrual basis",
+        "Budgetary basis"
+      ],
+      "answer": 2,
+      "explanation": "Government-wide statementsは全面的にAccrual basis（economic resources measurement focus）で作成する。Modified accrualはGovernmental fundsの基金財務諸表で用いる。"
+    },
+    {
+      "type": "mcq",
+      "area": "Area III",
+      "topic": "Accounting changes",
+      "question": "A company changes its inventory method from FIFO to weighted average. How is the change generally reported?",
+      "choices": [
+        "Prospectively, in current and future periods only",
+        "Retrospectively, by adjusting prior periods presented",
+        "As a correction of an error",
+        "As a component of other comprehensive income"
+      ],
+      "answer": 1,
+      "explanation": "Change in accounting principleは原則として遡及適用(retrospective application)する。見積りの変更(prospective)との区別が頻出である。"
+    },
+    {
+      "type": "mcq",
+      "area": "Area III",
+      "topic": "Leases",
+      "question": "A lessee may elect not to recognize a right-of-use asset and lease liability for a lease with a term of:",
+      "choices": [
+        "12 months or less",
+        "24 months or less",
+        "36 months or less",
+        "Any term, if the asset is of low value"
+      ],
+      "answer": 0,
+      "explanation": "Short-term lease（リース期間12か月以内で、行使が合理的に確実な購入オプションなし）は会計方針の選択によりBS計上を省略できる。"
+    },
+    {
+      "type": "numeric",
+      "area": "Area II",
+      "topic": "PP&E",
+      "question": "Equipment costs $50,000, has a salvage value of $5,000 and a 5-year useful life. Using the sum-of-the-years'-digits method, what is depreciation expense for year 1?",
+      "unit": "$",
+      "answer": 15000,
+      "tolerance": 0,
+      "explanation": "償却可能額 45,000 × 5/15 = 15,000。級数の合計は 5+4+3+2+1 = 15 である。"
+    },
+    {
+      "type": "tbs",
+      "area": "Area II",
+      "topic": "Bonds payable",
+      "title": "Bonds issued at other than face amount",
+      "exhibits": [
+        {
+          "title": "Bond terms",
+          "text": "Issue date: January 1, Year 1\nFace amount: $500,000\nStated rate: 6%, interest paid annually on December 31\nTerm: 3 years\nMarket rate at issuance: 8%\nIssue price: $474,229"
+        }
+      ],
+      "question": "Using the effective interest method, complete the following for Year 1. Round to the nearest dollar.",
+      "items": [
+        {
+          "label": "The bonds were issued at a:",
+          "type": "choice",
+          "choices": [
+            "Premium",
+            "Discount",
+            "Face amount"
+          ],
+          "answer": 1
+        },
+        {
+          "label": "Interest expense for Year 1",
+          "type": "numeric",
+          "answer": 37938,
+          "tolerance": 1
+        },
+        {
+          "label": "Discount amortization for Year 1",
+          "type": "numeric",
+          "answer": 7938,
+          "tolerance": 1
+        },
+        {
+          "label": "Carrying amount at December 31, Year 1",
+          "type": "numeric",
+          "answer": 482167,
+          "tolerance": 1
+        }
+      ],
+      "explanation": "市場利子率(8%) > 表面利率(6%) のためDiscount発行。利息費用 = 474,229 × 8% = 37,938。現金支払 = 500,000 × 6% = 30,000。差額 7,938 がDiscountの償却額で、期末簿価は 474,229 + 7,938 = 482,167 となる。"
+    }
+  ]
+}
