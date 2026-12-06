@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FAR 学習帳</title>
+<script>try{var __t=localStorage.getItem("far-theme")||"dark";if(__t!=="system")document.documentElement.setAttribute("data-theme",__t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="description" content="簿記2級レベルから学ぶUSCPA FAR（財務会計）の学習アプリ。図解つきの解説、英語の確認問題、JSONで追加できる模試。">
-<meta name="theme-color" content="#0d7663">
+<meta name="theme-color" content="#18272a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -129,7 +130,7 @@ textarea.field{min-height:120px;font-family:var(--f-mono);font-size:13px;line-he
 .big{font-family:var(--f-mono);font-size:44px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 11px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;border-top:3px solid transparent}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 10px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;border-top:3px solid transparent}
 .tabs a b{font-family:var(--f-mono);font-size:11px;font-weight:500}
 .tabs a.on{color:var(--accent);border-top-color:var(--accent)}
 .flash{border:1px solid var(--line);background:var(--surface);border-radius:12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;cursor:pointer;width:100%}
@@ -172,20 +173,107 @@ table.tb tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .dg .pt.a{fill:var(--accent)} .dg .pt.b{fill:var(--bridge)} .dg .pt.r{fill:var(--bad)} .dg .pt.g{fill:var(--good)}
 .dg .dot{fill:var(--surface);stroke:var(--accent);stroke-width:2} .dg .dot.b{stroke:var(--bridge)} .dg .dot.r{stroke:var(--bad)} .dg .dot.g{stroke:var(--good)}
 .dg .band.a{fill:var(--accent-soft)} .dg .band.b{fill:var(--bridge-soft)} .dg .band.r{fill:var(--bad-soft)} .dg .band.g{fill:var(--good-soft)}
+/* ---- ゲーム要素 ---- */
+.tabs a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;white-space:nowrap;text-decoration:none;min-height:30px;box-sizing:border-box;border:0;cursor:pointer;font-family:inherit}
+.chip.acc{background:var(--accent-soft);color:var(--accent)} .chip.gold{background:var(--bridge-soft);color:var(--bridge)} .chip.red{background:var(--bad-soft);color:var(--bad)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.streak{display:flex;align-items:center;gap:12px}
+.streak svg{width:40px;height:40px;flex:none;fill:none;stroke:var(--bridge);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.streak .num{font-size:26px;font-weight:700;line-height:1.2}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:11px;color:var(--muted)}
+.week>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.week i{display:block;width:30px;height:30px;border-radius:50%;background:var(--line);box-sizing:border-box}
+.week .done i{background:var(--accent)} .week .frz i{background:var(--bridge-soft);border:2px dashed var(--bridge)} .week .today{color:var(--ink);font-weight:700} .week .today i{background:transparent;border:2px solid var(--accent)} .week .today.done i{background:var(--accent)} .week .fut i{opacity:.45}
+.goal{display:flex;align-items:center;gap:16px}
+.ring{flex:none}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--accent-soft)} .ring .fg{stroke:var(--accent);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:var(--ink);font-family:var(--f-mono);font-weight:600}
+.ring .sub{fill:var(--muted);font-family:var(--f-body);font-weight:400}
+.bigbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px 16px;min-height:66px;width:100%;cursor:pointer;font-family:inherit}
+.bigbtn b{font-size:18px} .bigbtn span{font-size:12px;opacity:.9}
+.meter{position:relative;height:12px;background:var(--line);border-radius:99px}
+.meter>i{display:block;height:100%;border-radius:99px;background:var(--accent)} .meter.gold>i{background:var(--bridge)} .meter.red>i{background:var(--bad)}
+.meter .mark{position:absolute;top:-4px;width:2px;height:20px;background:var(--bad)}
+.rowx{display:flex;align-items:baseline;gap:8px} .rowx>.grow{flex:1}
+.sess-top{display:flex;align-items:center;gap:10px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;margin-left:-10px}
+.iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xpgain{font-family:var(--f-mono);font-size:18px;font-weight:600;color:var(--good)}
+.srsbox{display:flex;align-items:center;gap:10px;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+.srsbox svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stars{letter-spacing:2px;font-size:13px;white-space:nowrap} .stars b{color:var(--bridge);font-weight:400} .stars s{color:var(--muted);opacity:.55;text-decoration:none}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stage{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;width:calc(100% - var(--off,0px));margin-left:var(--off,0px)}
+.stage .dot{width:52px;height:52px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-weight:600;background:var(--surface);border:2px solid var(--line);color:var(--muted);box-sizing:border-box}
+.stage.st .dot{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.stage.cur .dot{width:58px;height:58px;background:var(--accent);border:0;color:var(--accent-ink);box-shadow:0 0 0 6px var(--accent-soft);font-size:17px}
+.stage .tt{font-size:14px;font-weight:700;line-height:1.4} .stage .sub{font-size:12px;color:var(--muted)} .stage.cur .sub{color:var(--accent);font-weight:700}
+.bosscard{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--bad);border-radius:12px;padding:10px 12px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.bosscard.won{border-color:var(--good)}
+.bossicon{width:52px;height:52px;flex:none;border-radius:12px;background:var(--bad-soft);display:flex;align-items:center;justify-content:center}
+.bossicon svg{width:30px;height:30px;fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bosshead{background:#13272b;color:#fff;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+:root[data-theme="dark"] .bosshead{background:#0a1214;border:1px solid var(--line)}
+.bosshead .meter{background:#2c4044} .bosshead .meter>i{background:#f08a80}
+.bosshead .muted{color:#c9d6d4}
+.dmg{display:flex;align-items:center;gap:8px;border-radius:8px;padding:8px 12px;font-size:13px}
+.dmg.ok{background:var(--good-soft)} .dmg.ng{background:var(--bad-soft)}
+.ladder{display:flex;flex-direction:column;gap:4px}
+.ladder>div{display:flex;align-items:center;gap:10px;min-height:36px}
+.ladder i{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid var(--line);box-sizing:border-box}
+.ladder .got i{background:var(--accent);border-color:var(--accent)} .ladder .now{background:var(--accent-soft);border-radius:8px;padding:0 8px;margin:0 -8px} .ladder .next i{border-color:var(--bridge)} .ladder .far{color:var(--muted)}
+.heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px}
+.heat i{border-radius:3px;background:var(--line)} .heat .p{background:var(--accent-soft);outline:1px solid var(--accent)} .heat .d{background:var(--accent)} .heat .f{background:var(--bridge-soft);outline:1px dashed var(--bridge)} .heat .t{outline:2px solid var(--ink)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;text-align:center}
+.badge{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:1.4}
+.badge .b{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bridge)}
+.badge .b svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge.off{color:var(--muted)} .badge.off .b{background:transparent;border:2px dashed var(--line)} .badge.off .b svg{stroke:var(--muted)}
+.newbadge{display:flex;align-items:center;gap:12px;background:var(--bridge-soft);border:1px solid var(--bridge);border-radius:12px;padding:12px 14px}
+.newbadge .b{width:46px;height:46px;flex:none;border-radius:50%;background:var(--bridge);display:flex;align-items:center;justify-content:center}
+.newbadge .b svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.tiles b{display:block;font-family:var(--f-mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.tiles span{font-size:11px;color:var(--muted)}
+.setrow{display:flex;align-items:center;gap:10px;min-height:48px;flex-wrap:wrap}
+.setrow label{flex:1;font-size:14px;min-width:120px}
+.setrow select,.setrow input[type=date]{min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:0 10px;font:inherit}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:background .2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);transition:transform .2s}
+.sw input:checked+span{background:var(--accent)} .sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.flash .f-hint{font-size:12px;color:var(--muted)}
+.okmark{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#hdr-right .chip{font-size:12px}
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);z-index:20;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;max-width:min(90vw,420px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:no-preference){
+ .pop{animation:pop .5s ease-out} @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+ .shake{animation:shake .35s} @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+ .ring .fg{transition:stroke-dasharray .6s ease-out}
+}
 @media (max-width:400px){.stats{grid-template-columns:1fr 1fr}.big{font-size:38px}}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><div class="brand"><span>FAR</span>学習帳</div><div class="sync" id="sync">この端末に保存</div></div></header>
+<header class="top"><div class="top-in"><div class="brand"><span>FAR</span>学習帳</div><div id="hdr-right"></div></div></header>
 <main id="app"></main>
 <nav class="tabs" id="tabs" aria-label="メニュー"><div class="tabs-in">
-<a href="#home" data-tab="home">ホーム<b>Home</b></a>
-<a href="#learn" data-tab="learn">学習<b>Learn</b></a>
-<a href="#practice" data-tab="practice">演習<b>MCQ</b></a>
-<a href="#terms" data-tab="terms">用語<b>Terms</b></a>
-<a href="#mock" data-tab="mock">模試<b>Mock</b></a>
+<a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>ホーム</a>
+<a href="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l6 2 5-2v16l-5 2-6-2-5 2V6zM9 4v16M15 6v16"/></svg>マップ</a>
+<a href="#practice" data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>演習</a>
+<a href="#career" data-tab="career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M16 6h3v2a3 3 0 0 1-3 3M8 6H5v2a3 3 0 0 0 3 3"/></svg>実績</a>
+<a href="#mock" data-tab="mock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>模試</a>
 </div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script type="application/json" id="sample-mock">
 {
@@ -675,7 +763,18 @@ qs:[
 {q:'Quoted prices in active markets for identical assets are which level of the fair value hierarchy?',ja:'活発な市場における同一資産の相場価格は、公正価値ヒエラルキーのどのレベルか。',c:['Level 1','Level 2','Level 3','Not part of the hierarchy'],a:0,ex:'Level 1が最も信頼性が高い。類似資産の相場価格などはLevel 2、観察不能なインプットはLevel 3である。'}]}
 ];
 
-function ADD(id,d){const u=UNITS.find(x=>x.id===id);if(!u)return;if(d.secs)u.secs=d.secs;if(d.qs)u.qs=u.qs.concat(d.qs);}
+const USEDQ=new Set();
+function _qid(u){u.qs.forEach((q,i)=>{if(!q.id){let k=i+1;while(USEDQ.has(u.id+'q'+k))k++;q.id=u.id+'q'+k;}USEDQ.add(q.id);});}
+function _u(id){return UNITS.find(x=>x.id===id);}
+/* 既存単元に解説・問題を追加する。既存の問題IDは変えない */
+function ADD(id,d){const u=_u(id);if(!u)return;_qid(u);if(d.secs)u.secs=d.secs;if(d.moresecs)u.secs=(u.secs||[]).concat(d.moresecs);if(d.patch)Object.assign(u,d.patch);if(d.qs){u.qs=u.qs.concat(d.qs);_qid(u);}}
+/* 新しい単元を追加する */
+function ADDUNIT(u){u.qs=u.qs||[];u.terms=u.terms||[];u.secs=u.secs||[];UNITS.push(u);_qid(u);}
+/* 問題をIDを保ったまま別の単元へ移す */
+function MOVEQ(from,to,ids){const a=_u(from),b=_u(to);_qid(a);_qid(b);ids.forEach(id=>{const i=a.qs.findIndex(q=>q.id===id);if(i>=0)b.qs.push(a.qs.splice(i,1)[0]);});}
+/* 解説の節を見出しで指定して別の単元へ移す */
+function MOVESEC(from,to,heads){const a=_u(from),b=_u(to);heads.forEach(hd=>{const i=(a.secs||[]).findIndex(s=>s.h===hd);if(i>=0)b.secs=(b.secs||[]).concat(a.secs.splice(i,1));});}
+let BOSSTBS={I:[],II:[],III:[]};
 </script>
 <script>
 "use strict";
@@ -1782,127 +1881,923 @@ qs:[
 </script>
 <script>
 "use strict";
+/* ===== 新単元: u19 特殊目的の財務報告フレームワーク ===== */
+ADDUNIT({id:'u19',area:'I',lv:'new',t:'特殊目的の財務報告フレームワーク',en:'Special Purpose Frameworks',
+pts:['GAAP以外の会計の基礎で作る財務諸表を、特殊目的のフレームワーク（special purpose framework）と呼ぶ。現金主義、修正現金主義、税務基準、規制基準、契約基準などがある。',
+'現金主義は現金の受払いの時点で収益と費用を記録する。修正現金主義は、固定資産の減価償却や借入金の計上など、実質的な裏付けのある修正を加えたものである。',
+'税務基準は法人税申告書と同じ基準で作る。規制基準は保険会社などの監督官庁が定めた基準である。',
+'財務諸表の名称はGAAPと紛らわしくしない（例: Statement of cash receipts and disbursements）。',
+'注記で採用した基礎を説明し、GAAPとの主な違いを記載する（金額の影響額までは求められない）。',
+'現金主義の数字を発生主義に直す計算（売掛金・未払費用・前払費用の増減の調整）が頻出である。'],
+boki:'簿記2級は発生主義を前提にしており、特殊目的のフレームワークは扱わない。ただし「現金の受払いから発生主義の収益・費用を求める」計算は、2級の未収・未払・前受・前払の経過勘定の考え方そのものであり、T勘定で解ける。',
+terms:[['Special purpose framework','特殊目的の財務報告フレームワーク'],['Cash basis','現金主義'],['Modified cash basis','修正現金主義'],['Tax basis','税務基準'],['Regulatory basis','規制基準'],['Contractual basis','契約基準'],['Statement of cash receipts and disbursements','現金収支計算書']],
+secs:[
+S('特殊目的のフレームワークとは',
+PR(`小規模な企業や、特定の利用者のために作る財務諸表では、GAAPに準拠するのが費用に見合わないことがある。そこで、GAAP以外の首尾一貫した会計の基礎（<b>特殊目的のフレームワーク</b>、以前はOCBOAと呼ばれた）で財務諸表を作ることが認められている。利用者が限られ、その利用者が基礎の内容を理解していることが前提である。`),
+FIG(cols([{h:'Cash basis\n現金主義',c:'b',items:['現金の受払いで\n記録','売掛金・買掛金・\n減価償却なし']},{h:'Modified cash\n修正現金主義',c:'a',items:['現金主義に\n一部の発生主義','固定資産の償却、\n借入金の計上など']},{h:'Tax basis\n税務基準',c:'g',items:['法人税申告と\n同じ基準','税法の償却方法、\n直接償却法など']}],{fs:9.5,label:'主な特殊目的のフレームワーク'}),'このほか、監督官庁が定める規制基準（regulatory basis）、契約で定めた契約基準（contractual basis）がある'),
+TB(['フレームワーク','典型的な利用場面'],[['Cash basis / Modified cash basis','小規模事業者、組合、個人の資産管理'],['Tax basis','税務申告と同じ数字で十分な小規模企業'],['Regulatory basis','保険会社の法定会計（州の保険監督官庁が定める）、公益事業'],['Contractual basis','融資契約や買収契約で定めた基準による報告']]),
+TIP(`IFRSやFRF for SMEsは、特殊目的ではなく一般目的のフレームワークである点に注意する。FARでは「特殊目的のフレームワークに当たらないものはどれか」という形で問われる。`)),
+S('現金主義と修正現金主義',
+PR(`<b>現金主義</b>では、現金を受け取ったときに収益、支払ったときに費用を記録する。売掛金、買掛金、前払費用、減価償却は登場しない。設備を現金で買えば、その期の支出として全額を計上する。`,
+`<b>修正現金主義</b>は、現金主義を土台にしつつ、実質的な裏付け（substantial support）のある発生主義の処理を一部取り入れたものである。代表的な修正は、固定資産を資産計上して減価償却する、借入金を負債に計上する、未払法人税を計上する、などである。`),
+EX('設備購入の処理を比べる',`1月1日に設備60,000ドルを現金で購入した（耐用年数5年、残存価額なし）。`,
+ TB(['基礎','購入年の費用','BSの設備'],[['現金主義','60,000（支出）','計上しない'],['修正現金主義','12,000（減価償却）','48,000'],['GAAP（発生主義）','12,000（減価償却）','48,000']],[1])),
+TRAP(`修正現金主義の「修正」は、実質的な裏付けがあるものに限られる。売上を全面的に発生主義にするなど、修正が大きすぎると、もはや修正現金主義ではなくGAAPに近い別のものになる。`)),
+S('税務基準・規制基準・契約基準',
+PR(`<b>税務基準</b>（tax basis）は、連邦法人税の申告に使う基準で財務諸表を作るものである。税法の減価償却方法（MACRS）を使い、貸倒れは多くの場合、実際に貸し倒れた時点で損金にする直接償却法（specific charge-off）になる。罰金など損金にならない費用も、費用として表示する。`,
+`<b>規制基準</b>は、監督官庁が定めた会計の基準である。保険会社が州の保険監督官庁に提出する法定会計（statutory accounting）が代表例である。<b>契約基準</b>は、融資契約などで当事者が合意した基準である。`),
+FIG(flowV([{t:'利用者は誰か、何を求めているか'},{t:'GAAPが求められない場合\n（小規模、利用者が限定的）',c:'b'},{t:'利用者が理解している基礎を選ぶ\n現金主義・税務基準・規制基準など',c:'a'},{t:'注記で基礎とGAAPとの違いを説明する',c:'g'}],{fs:10,label:'フレームワークの選択'}),'どのフレームワークでも、注記での説明は欠かせない')),
+S('現金主義の数字を発生主義に直す',
+PR(`FARで最もよく出るのは、現金主義の記録から発生主義の収益・費用を求める計算である。考え方は「現金 ± 経過勘定の増減」であり、T勘定を描けば符号を間違えない。`),
+TB(['求めるもの','計算式'],[['収益（発生主義）','現金回収額 − 期首売掛金 + 期末売掛金 + 期首前受金 − 期末前受金'],['費用（発生主義）','現金支払額 − 期首未払費用 + 期末未払費用 + 期首前払費用 − 期末前払費用']]),
+FIG(tacct('Accounts receivable（売掛金）',[['期首残高',40000],['売上高（発生主義）','X = 515,000','ta bold']],[['現金回収額',500000],['期末残高',55000]],{foot:'40,000 + X − 500,000 = 55,000 → X = 515,000',label:'売掛金のT勘定'}),'売掛金が増えた分だけ、売上は回収額より多い'),
+EX('費用を発生主義に直す',
+ CALC(`給料: 支払額 200,000、未払給料 期首 8,000 → 期末 12,000
+  費用 = 200,000 − 8,000 + 12,000 = 204,000
+保険料: 支払額 12,000、前払保険料 期首 3,000 → 期末 5,000
+  費用 = 12,000 + 3,000 − 5,000 = 10,000`),
+ `前払費用が増えたということは、支払った現金の一部が来期以降の費用として資産に残ったということである。だから費用は支払額より少なくなる。`)),
+S('表示と開示',
+PR(`特殊目的のフレームワークで作る財務諸表は、GAAPの財務諸表と誤解されない名称にする。また注記で、①採用した基礎の説明、②GAAPとの主な違いの説明、③重要な会計方針の要約を記載する。GAAPとの違いの<b>金額</b>まで示す必要はない。`),
+TB(['GAAPの名称','現金主義・修正現金主義での名称の例','税務基準での名称の例'],[['Balance sheet','Statement of assets, liabilities, and equity – cash basis','Statement of assets, liabilities, and equity – tax basis'],['Income statement','Statement of cash receipts and disbursements','Statement of revenues and expenses – tax basis']]),
+TIP(`財務諸表の名称に「cash basis」「tax basis」と付け、利用者がGAAPでないことに気付けるようにする。GAAPの財務諸表と同じ名称を使うことは避ける。`))],
+qs:[
+{q:'Which of the following is NOT a special purpose framework?',ja:'特殊目的のフレームワークに当たらないものはどれか。',c:['Cash basis','Tax basis','Contractual basis','International Financial Reporting Standards'],a:3,ex:'IFRSは一般目的のフレームワークである。現金主義、税務基準、契約基準、規制基準などが特殊目的のフレームワークに当たる。'},
+{q:'Under the pure cash basis of accounting, revenue is recognized when:',ja:'純粋な現金主義では、収益はいつ認識するか。',c:['The performance obligation is satisfied','Cash is received','The invoice is issued','The customer signs the contract'],a:1,ex:'現金主義は現金の受払いの時点で記録する。履行義務の充足で認識するのは発生主義（GAAP）である。'},
+{q:'Under the modified cash basis, equipment purchased for cash is generally:',ja:'修正現金主義では、現金で購入した設備は一般にどう処理するか。',c:['Expensed when paid','Capitalized and depreciated','Recorded at fair value each year','Not reported'],a:1,ex:'修正現金主義の代表的な修正は、固定資産を資産計上して減価償却することである。純粋な現金主義なら支払時の支出になる。'},
+{q:'Which title is most appropriate for an income statement prepared on the cash basis?',ja:'現金主義で作成した損益計算書の名称として最も適切なものはどれか。',c:['Income statement','Statement of comprehensive income','Statement of cash receipts and disbursements','Statement of financial position'],a:2,ex:'特殊目的のフレームワークの財務諸表は、GAAPと誤解されない名称にする。現金主義の損益計算書は「現金収支計算書」などとする。'},
+{q:'Cash collected from customers was $500,000. Accounts receivable were $40,000 at the beginning of the year and $55,000 at the end. What is accrual-basis revenue?',ja:'顧客からの現金回収額は500,000。売掛金は期首40,000、期末55,000。発生主義の売上高はいくらか。',c:['$485,000','$515,000','$500,000','$555,000'],a:1,ex:'収益 = 回収額 − 期首売掛金 + 期末売掛金 = 500,000 − 40,000 + 55,000 = 515,000。'},
+{q:'Cash paid for insurance was $12,000. Prepaid insurance was $3,000 at the beginning of the year and $5,000 at the end. What is accrual-basis insurance expense?',ja:'保険料の支払額は12,000。前払保険料は期首3,000、期末5,000。発生主義の保険料はいくらか。',c:['$10,000','$14,000','$12,000','$9,000'],a:0,ex:'費用 = 支払額 + 期首前払 − 期末前払 = 12,000 + 3,000 − 5,000 = 10,000。'},
+{q:'Cash paid for salaries was $200,000. Accrued salaries payable were $8,000 at the beginning of the year and $12,000 at the end. What is accrual-basis salaries expense?',ja:'給料の支払額は200,000。未払給料は期首8,000、期末12,000。発生主義の給料はいくらか。',c:['$196,000','$200,000','$204,000','$220,000'],a:2,ex:'費用 = 支払額 − 期首未払 + 期末未払 = 200,000 − 8,000 + 12,000 = 204,000。'},
+{q:'Under the federal income tax basis of accounting, bad debts are generally recognized using:',ja:'連邦法人税の税務基準では、貸倒れは一般にどの方法で認識するか。',c:['The allowance method based on aging','The direct write-off (specific charge-off) method','The CECL model','The percentage-of-sales method'],a:1,ex:'税法では、多くの場合、実際に貸し倒れた時点で損金にする直接償却法を使う。GAAPの引当金法とは異なる。'},
+{q:'Financial statements prepared in accordance with a special purpose framework should include:',ja:'特殊目的のフレームワークで作成した財務諸表に含めるべきものはどれか。',c:['A reconciliation of net income to GAAP net income','A description of the basis and how it differs from GAAP','A statement that the framework is equivalent to GAAP','Quantified effects of every difference from GAAP'],a:1,ex:'注記で採用した基礎を説明し、GAAPとの主な違いを記載する。違いの金額まで示す必要はない。'},
+{q:'Financial statements of an insurance company prepared using accounting practices prescribed by a state insurance department use which framework?',ja:'州の保険監督官庁が定める会計で作成した保険会社の財務諸表は、どのフレームワークによるか。',c:['Tax basis','Regulatory basis','Contractual basis','Modified cash basis'],a:1,ex:'監督官庁が定めた基準は規制基準（regulatory basis）である。保険会社の法定会計が代表例である。'}]});
+
+/* ===== 新単元: u20 財務比率と業績指標 ===== */
+const RT_DATA=TB(['項目','金額','項目','金額'],[['現金','50','流動負債','210'],['市場性有価証券','30','負債合計','600'],['売掛金（期首80）','120','株主資本（平均）','400'],['棚卸資産（期首160）','200','総資産（平均）','1,000'],['前払費用','20','売上高（すべて掛）','1,460'],['**流動資産合計','420','売上原価','900'],['買掛金（期首84）','104','支払利息 ／ 税引前利益','30 ／ 120'],['EBIT（利息・税引前利益）','150','純利益','84']],[1,3]);
+ADDUNIT({id:'u20',area:'I',lv:'ext',t:'財務比率と業績指標',en:'Financial Statement Ratios & Performance Metrics',
+pts:['比率は、流動性（短期の支払能力）、活動性（資産の回転）、安全性（長期の支払能力）、収益性の4つに分けて整理する。',
+'流動比率 = 流動資産 ÷ 流動負債、当座比率 = （現金 + 市場性有価証券 + 売掛金）÷ 流動負債。',
+'売掛金回転率 = 売上高 ÷ 平均売掛金、回収日数 = 365 ÷ 回転率。棚卸資産回転率 = 売上原価 ÷ 平均棚卸資産。',
+'負債比率（D/E）= 負債 ÷ 株主資本、インタレスト・カバレッジ = EBIT ÷ 支払利息。',
+'ROE = 純利益 ÷ 平均株主資本 = 売上高利益率 × 総資産回転率 × 財務レバレッジ（DuPont分析）。',
+'取引が比率に与える影響（例: 流動比率が1を超えるとき、現金で買掛金を払うと比率は上がる）が頻出である。'],
+boki:'簿記2級では財務比率は出題されないが、比率の材料（流動資産、売上原価、平均残高）はすべて2級の財務諸表から読み取れる。分母に期首と期末の平均を使う比率が多い点に注意する。',
+terms:[['Current ratio','流動比率'],['Quick (acid-test) ratio','当座比率'],['Receivables turnover','売掛金回転率'],['Days sales outstanding','売掛金回収日数'],['Inventory turnover','棚卸資産回転率'],['Cash conversion cycle','キャッシュ・コンバージョン・サイクル'],['Debt-to-equity ratio','負債比率'],['Times interest earned','インタレスト・カバレッジ・レシオ'],['Return on equity (ROE)','自己資本利益率'],['DuPont analysis','デュポン分析']],
+secs:[
+S('比率分析の考え方と4つの分類',
+PR(`財務比率は、財務諸表の2つの数字を割り算して、規模の違う企業や異なる期間を比べられるようにしたものである。FARでは、比率を計算する問題と、ある取引が比率をどう動かすかを問う問題が出る。比率は目的別に4つに分けて覚えると整理しやすい。`),
+FIG(cols([{h:'流動性',c:'a',items:['流動比率','当座比率','短期の\n支払能力']},{h:'活動性',c:'b',items:['売掛金回転率','棚卸資産回転率','資産を回す\n速さ']},{h:'安全性',c:'r',items:['負債比率','インタレスト・\nカバレッジ','長期の\n支払能力']},{h:'収益性',c:'g',items:['売上高利益率','ROA・ROE','稼ぐ力']}],{fs:9,label:'比率の4分類'}),'以下の節では、同じ数値例（単位: 千ドル）で各比率を計算する'),
+RT_DATA,
+TIP(`回転率の分母は原則として<b>期首と期末の平均</b>を使う。損益計算書の数字（1年間の流れ）と、貸借対照表の数字（一時点の残高）を対応させるためである。問題文に平均の指示がなければ、与えられた残高をそのまま使う。`)),
+S('流動性と活動性の比率',
+TB(['比率','計算式','数値例'],[['流動比率','流動資産 ÷ 流動負債','420 ÷ 210 = 2.0'],['当座比率','（現金 + 市場性有価証券 + 売掛金）÷ 流動負債','200 ÷ 210 = 0.95'],['売掛金回転率','売上高（掛）÷ 平均売掛金','1,460 ÷ 100 = 14.6回'],['売掛金回収日数','365 ÷ 売掛金回転率','365 ÷ 14.6 = 25日'],['棚卸資産回転率','売上原価 ÷ 平均棚卸資産','900 ÷ 180 = 5.0回'],['棚卸資産回転日数','365 ÷ 棚卸資産回転率','365 ÷ 5 = 73日'],['買掛金回転率','仕入高 ÷ 平均買掛金','940 ÷ 94 = 10回（36.5日）']],[]),
+PR(`当座比率は、換金に時間のかかる棚卸資産と前払費用を除いた、より厳しい支払能力の指標である。仕入高は、売上原価に棚卸資産の増加額を加えて求める（900 + 40 = 940）。`),
+H4('営業循環とキャッシュ・コンバージョン・サイクル'),
+PR(`<b>営業循環</b>は、在庫を仕入れてから販売し、代金を回収するまでの日数（棚卸資産回転日数 + 売掛金回収日数）である。そこから、仕入先への支払を待ってもらえる日数（買掛金の支払日数）を差し引いたものが<b>キャッシュ・コンバージョン・サイクル</b>で、会社が資金を立て替えている日数を表す。`),
+FIG(tl([{a:'仕入',b:'Day 0'},{a:'販売',b:'73日',c:'b'},{a:'回収',b:'98日',c:'g'}],{bands:[{f:0,t:1,c:'b',l:'在庫 73日'},{f:1,t:2,c:'g',l:'売掛 25日'}],label:'営業循環'}),'営業循環 98日 − 買掛金の支払日数 36.5日 = キャッシュ・コンバージョン・サイクル 61.5日')),
+S('安全性の比率',
+PR(`安全性の比率は、長期的に借金を返せるか、利息を払い続けられるかを見る。負債への依存度が高いほど、景気が悪化したときのリスクは大きい。`),
+TB(['比率','計算式','数値例'],[['負債比率（D/E）','負債合計 ÷ 株主資本','600 ÷ 400 = 1.5'],['負債対総資産比率','負債合計 ÷ 総資産','600 ÷ 1,000 = 0.6'],['インタレスト・カバレッジ','EBIT ÷ 支払利息','150 ÷ 30 = 5.0倍']]),
+FIG(sbar([{t:'総資産 1,000 の調達源',segs:[{v:600,c:'r',i:'負債 600'},{v:400,c:'g',i:'株主資本 400'}]}],{label:'資本構成'}),'負債の割合が高いほど、財務レバレッジ（総資産 ÷ 株主資本 = 2.5倍）が大きい'),
+TIP(`財務制限条項（debt covenant）は、こうした比率に条件を付けることが多い（例: 負債比率を2.0以下に保つ）。違反すると借入金が流動負債に振り替わることがある（単元「未払債務・未払費用と財務制限条項」）。`)),
+S('収益性とDuPont分析',
+TB(['比率','計算式','数値例'],[['売上総利益率','売上総利益 ÷ 売上高','560 ÷ 1,460 = 38.4%'],['売上高純利益率','純利益 ÷ 売上高','84 ÷ 1,460 = 5.75%'],['ROA（総資産利益率）','純利益 ÷ 平均総資産','84 ÷ 1,000 = 8.4%'],['ROE（自己資本利益率）','純利益 ÷ 平均株主資本','84 ÷ 400 = 21%'],['配当性向','配当 ÷ 純利益','—'],['PER（株価収益率）','株価 ÷ EPS','—']]),
+PR(`<b>DuPont分析</b>は、ROEを3つの要因に分解する方法である。同じROE 21%でも、利益率が高いのか、資産を効率よく回しているのか、借入れで膨らませているのかを見分けられる。`),
+FIG(flowV([{t:'売上高純利益率\n純利益 ÷ 売上高 = 5.75%',c:'a',al:'×'},{t:'総資産回転率\n売上高 ÷ 平均総資産 = 1.46回',c:'b',al:'×'},{t:'財務レバレッジ\n平均総資産 ÷ 平均株主資本 = 2.5倍',c:'r',al:'='},{t:'ROE = 5.75% × 1.46 × 2.5 ≒ 21%',c:'g',tc:'bold'}],{fs:10,label:'DuPont分析'}),'前の2つを掛けるとROA（8.4%）になる。ROE = ROA × 財務レバレッジ')),
+S('取引が比率に与える影響',
+PR(`「ある取引をしたら流動比率はどうなるか」という問題は、分子と分母が同じ額だけ動く場合に間違えやすい。比率が<b>1より大きい</b>とき、分子と分母から同額を引くと比率は上がり、同額を足すと比率は下がる。1より小さいときは逆になる。`),
+EX('流動比率 2.0（流動資産 420、流動負債 210）の会社',
+ TB(['取引','流動資産','流動負債','流動比率'],[['現金で買掛金50を支払う','370','160','2.0 → 2.31（上昇）'],['棚卸資産60を掛で仕入れる','480','270','2.0 → 1.78（低下）'],['現金配当30を宣言する（未払）','420','240','2.0 → 1.75（低下）'],['貸倒引当金を使って売掛金10を償却する','420','210','変わらない'],['長期借入金100で現金を調達する','520','210','2.0 → 2.48（上昇）']])),
+FIG(gbars(['支払前','買掛金50を\n現金で支払','掛仕入60'],[{n:'流動比率',c:'a',v:[2.0,2.31,1.78],f:v=>v.toFixed(2)}],{h:170,max:2.6,label:'取引と流動比率'}),'比率が1を超えていると、同額の減少で比率は上がり、同額の増加で比率は下がる'),
+TRAP(`売掛金の貸倒れを引当金で処理する取引は、売掛金と引当金が同額減るだけで、流動資産の純額は変わらない。したがって流動比率にも当座比率にも影響しない。`))],
+qs:[
+{q:'A company has a current ratio of 2.0. If it pays $50,000 of accounts payable with cash, the current ratio will:',ja:'流動比率が2.0の会社が、買掛金50,000を現金で支払った。流動比率はどうなるか。',c:['Increase','Decrease','Remain unchanged','Become 1.0'],a:0,ex:'比率が1を超えているとき、分子と分母から同額を引くと比率は上がる。例: 420/210 = 2.0 → 370/160 = 2.31。'},
+{q:'Cash is $50, marketable securities $30, accounts receivable $120, inventory $200, prepaid expenses $20, and current liabilities $210 (in thousands). What is the quick ratio?',ja:'現金50、市場性有価証券30、売掛金120、棚卸資産200、前払費用20、流動負債210（千ドル）。当座比率はいくらか。',c:['2.00','0.95','1.90','0.38'],a:1,ex:'当座資産 = 50 + 30 + 120 = 200。200 ÷ 210 = 0.95。棚卸資産と前払費用は含めない。'},
+{q:'Credit sales are $1,460,000. Accounts receivable were $80,000 at the beginning and $120,000 at the end of the year. Using a 365-day year, what is days sales outstanding?',ja:'掛売上高1,460,000。売掛金は期首80,000、期末120,000。1年365日として、売掛金回収日数は何日か。',c:['20 days','30 days','25 days','14.6 days'],a:2,ex:'平均売掛金100,000。回転率 1,460,000 ÷ 100,000 = 14.6回。回収日数 365 ÷ 14.6 = 25日。'},
+{q:'Cost of goods sold is $900,000. Inventory was $160,000 at the beginning and $200,000 at the end of the year. What is the inventory turnover?',ja:'売上原価900,000。棚卸資産は期首160,000、期末200,000。棚卸資産回転率はいくらか。',c:['4.5 times','5.6 times','7.3 times','5.0 times'],a:3,ex:'平均棚卸資産 180,000。900,000 ÷ 180,000 = 5.0回。分子は売上高ではなく売上原価を使う。'},
+{q:'Earnings before interest and taxes are $150,000, interest expense is $30,000, and net income is $84,000. What is the times-interest-earned ratio?',ja:'EBIT 150,000、支払利息30,000、純利益84,000。インタレスト・カバレッジ・レシオはいくらか。',c:['2.8 times','4.0 times','5.0 times','6.0 times'],a:2,ex:'EBIT ÷ 支払利息 = 150,000 ÷ 30,000 = 5.0倍。分子は純利益ではなく、利息と税金を差し引く前の利益である。'},
+{q:'Net profit margin is 5%, total asset turnover is 1.6, and average total assets divided by average equity is 2.5. What is return on equity?',ja:'売上高純利益率5%、総資産回転率1.6、平均総資産÷平均株主資本が2.5。ROEはいくらか。',c:['20%','8%','12.5%','9.1%'],a:0,ex:'DuPont分析: 5% × 1.6 × 2.5 = 20%。前の2つを掛けた8%はROAである。'},
+{q:'Days in inventory are 73, days sales outstanding are 25, and days payables outstanding are 36.5. What is the cash conversion cycle?',ja:'棚卸資産回転日数73日、売掛金回収日数25日、買掛金の支払日数36.5日。キャッシュ・コンバージョン・サイクルは何日か。',c:['98 days','61.5 days','134.5 days','84.5 days'],a:1,ex:'営業循環 73 + 25 = 98日から、支払日数36.5日を差し引いて61.5日。'},
+{q:'Issuing common stock for cash will have what effect on the debt-to-equity ratio?',ja:'普通株式を現金で発行すると、負債比率（D/E）はどうなるか。',c:['Increase','No effect','Decrease','It depends on the par value'],a:2,ex:'株主資本（分母）が増え、負債（分子）は変わらないので、負債比率は下がる。'},
+{q:'Under the allowance method, writing off an uncollectible account receivable will have what effect on the current ratio?',ja:'引当金法で回収不能な売掛金を償却すると、流動比率はどうなるか。',c:['Increase','Decrease','No effect','It depends on the size of the allowance'],a:2,ex:'売掛金と貸倒引当金が同額減るだけで、流動資産の純額は変わらない。したがって流動比率に影響しない。'},
+{q:'A company with a current ratio greater than 1.0 declares a cash dividend payable next month. The current ratio will:',ja:'流動比率が1.0を超える会社が、翌月支払の現金配当を宣言した。流動比率はどうなるか。',c:['Increase','Decrease','Remain unchanged','Equal 1.0'],a:1,ex:'宣言日に未払配当金（流動負債）が増え、流動資産は変わらないため、流動比率は下がる。'}]});
+
+/* ===== 新単元: u21 セグメント情報と期中報告 ===== */
+ADDUNIT({id:'u21',area:'I',lv:'new',t:'セグメント情報と期中報告',en:'Segment Reporting & Interim Reporting',
+pts:['セグメント情報（ASC 280）は公開企業に求められ、最高経営意思決定者（CODM）が経営判断に使う単位で開示する（マネジメント・アプローチ）。',
+'報告セグメントの判定は10%基準（収益、損益、資産のいずれか）と、外部収益の75%基準による。',
+'全社的な開示として、製品・サービス別の収益、地域別の情報、売上高の10%以上を占める主要顧客の存在を開示する（顧客名は不要）。',
+'期中報告（ASC 270）は、期中を年度の一部とみなす統合アプローチ（integral view）による。',
+'期中の法人税は、年間の見積実効税率を年初からの累計利益に掛けて計算する。',
+'一時的なLIFOの取崩しや一時的な棚卸資産の評価下落は期中に認識しないなど、期中特有の例外がある。'],
+boki:'セグメント情報と四半期報告は簿記2級の範囲外である。日本の上場企業もセグメント情報（マネジメント・アプローチ）と四半期（半期）報告を行っており、考え方は似ている。FARでは10%基準の計算と期中の税金計算が頻出である。',
+terms:[['Operating segment','事業セグメント'],['Reportable segment','報告セグメント'],['Chief operating decision maker (CODM)','最高経営意思決定者'],['Management approach','マネジメント・アプローチ'],['Major customer','主要な顧客'],['Interim reporting','期中報告'],['Integral view','統合アプローチ'],['Estimated annual effective tax rate','見積年間実効税率']],
+secs:[
+S('セグメント情報の考え方',
+PR(`複数の事業を営む企業の連結財務諸表は、合計の数字しか示さない。そこで公開企業には、事業の構成要素ごとの業績を開示するセグメント情報が求められる（ASC 280）。非公開企業には適用されない。`,
+`セグメントの区分は、経営者が実際に業績を評価し資源を配分するときに使う単位に合わせる。これを<b>マネジメント・アプローチ</b>という。<b>事業セグメント</b>（operating segment）とは、①収益を得て費用が発生する事業活動を行い、②その経営成績を<b>最高経営意思決定者（CODM）</b>が定期的に検討し、③独立した財務情報が入手できる構成単位である。`),
+FIG(flowV([{t:'事業セグメントを識別する\n（CODMが定期的に検討する単位）'},{t:'似た経済的特徴のセグメントは\n集約できる（一定の要件あり）',c:'b'},{t:'量的基準（10%基準）で\n報告セグメントを判定する',c:'a'},{t:'75%基準を満たすまで\n報告セグメントを追加する',c:'r'},{t:'報告セグメントごとに開示し、\n合計を連結の数字に調整する',c:'g'}],{fs:10,label:'報告セグメントの決め方'}),'本社部門や年金制度などは事業セグメントではない')),
+S('量的基準: 10%基準と75%基準',
+PR(`事業セグメントは、次の<b>いずれか</b>を満たせば報告セグメントになる。`),
+UL([`<b>収益基準</b>: そのセグメントの収益（外部顧客への売上 + セグメント間の売上）が、全事業セグメントの収益合計の10%以上`,`<b>損益基準</b>: 損益の絶対値が、「利益を出したセグメントの利益合計」と「損失を出したセグメントの損失合計」の<b>大きい方</b>の10%以上`,`<b>資産基準</b>: 資産が、全事業セグメントの資産合計の10%以上`]),
+EX('5つのセグメントの判定',
+ TB(['セグメント','収益','損益'],[['A','400','90'],['B','300','40'],['C','150','10'],['D','100','(60)'],['E','50','(20)'],['**合計','1,000','利益140 ／ 損失80']],[1,2]),
+ CALC(`収益基準: 1,000 × 10% = 100 → A, B, C, D が該当
+損益基準: 利益合計140と損失合計80の大きい方 140 × 10% = 14
+          → A(90), B(40), D(60), E(20) が該当。C(10) は該当しない`),
+ FIG(gbars(['A','B','C','D','E'],[{n:'損益の絶対値',c:'a',v:[90,40,10,60,20]}],{h:160,label:'損益基準'}),'基準線は14。Cは損益基準では該当しないが、収益基準（150 ≧ 100）で報告セグメントになる')),
+PR(`さらに、報告セグメントの<b>外部</b>収益の合計が、連結の外部収益の<b>75%以上</b>になるまで、報告セグメントを追加する。報告セグメントが10を超えると情報が細かくなりすぎるため、実務上の目安として10程度までとされる。`),
+TRAP(`収益基準ではセグメント間の売上も含めて判定するが、75%基準では<b>外部顧客への売上だけ</b>で判定する。問題文がどちらの収益を示しているかを確かめる。`)),
+S('セグメントの開示と全社的な開示',
+PR(`報告セグメントごとに、CODMが使う損益の指標、資産、CODMに定期的に提供される重要なセグメント費用などを開示し、それらの合計を連結財務諸表の数字に調整する。2023年の改正（ASU 2023-07）で、重要なセグメント費用の開示が強化された。`),
+TB(['全社的な開示（entity-wide disclosures）','内容'],[['製品・サービス','製品・サービスごとの外部収益'],['地域','本国と外国（重要な国は個別）の外部収益と長期性資産'],['主要な顧客','単一の外部顧客からの収益が総収益の10%以上なら、その事実、金額、計上セグメント（顧客名は不要）']]),
+TIP(`主要な顧客の開示では、顧客の<b>名前</b>を開示する必要はない。また、政府（連邦・州・地方）や同一の支配下にある企業群は、それぞれ1つの顧客として扱う。`)),
+S('期中報告の考え方',
+PR(`四半期など1年未満の期間の財務諸表（期中財務諸表）は、ASC 270による。米国GAAPは、期中を独立した会計期間と見るのではなく、<b>年度の不可欠な一部（integral part）</b>と見る統合アプローチを採る。原則として年度と同じ会計方針を使うが、年度の数字を合理的に期中へ配分するための例外がある。`),
+FIG(cols([{h:'年度と同じ',c:'a',items:['収益は\n獲得した期に認識','売上原価は\n年度と同じ方法','重要な損失は\n発生した期に計上']},{h:'期中の例外',c:'b',items:['売上総利益率法で\n在庫を見積可','一時的なLIFO取崩し\nは認識しない','一時的な評価下落\nは認識しない']},{h:'配分する',c:'g',items:['複数期に便益の\nある費用','年額で決まる\n費用（固定資産税）','法人税は\n見積実効税率']}],{fs:9.5,label:'期中の会計処理'}),'期中財務諸表はForm 10-Qで提出し、監査ではなくレビューを受ける（単元「公開企業の報告」）'),
+TB(['論点','期中の処理'],[['LIFOの層の取崩し（年度末までに補充見込み）','取崩しの影響を認識せず、売上原価は補充時の見込原価で計上'],['棚卸資産の評価下落','原則として発生した期に認識。年度末までに回復が見込まれる一時的な下落は認識しない'],['同じ年度内の回復','過去の期中に認識した損失の範囲で利得を認識'],['重要な異常・まれな損失','発生した四半期に全額を計上（配分しない）']])),
+S('期中の法人税',
+PR(`期中の法人税は、各四半期の利益に法定税率を単純に掛けるのではなく、<b>年間の見積実効税率</b>（estimated annual effective tax rate）を使う。年初からの累計の税引前利益に最新の見積実効税率を掛けて累計の税額を求め、そこから前の四半期までに計上した税額を差し引いて当四半期の税額とする。`),
+EX('見積実効税率が途中で変わった場合',
+ `第1四半期の税引前利益は100、見積実効税率は25%。第2四半期の税引前利益は200で、見積実効税率を24%に見直した。`,
+ FIG(tl([{a:'Q1',b:'累計100 × 25%\n= 25'},{a:'Q2',b:'累計300 × 24%\n= 72',c:'b'},{a:'Q2の税額',b:'72 − 25\n= 47',c:'g'}],{fs:10,label:'期中の法人税'}),'見積税率の変更は、累計の計算を通じて変更した四半期で調整される'),
+ CALC(`Q1: 100 × 25% = 25
+Q2: 累計 300 × 24% = 72 → Q2の税額 = 72 − 25 = 47`)),
+TIP(`異常でまれな項目や非継続事業は、見積実効税率の計算から除き、その項目が発生した四半期に個別に税効果を計算する。`))],
+qs:[
+{q:'Revenues (including intersegment sales) of a company\'s five operating segments are $400, $300, $150, $100, and $50 (total $1,000). How many segments meet the revenue test for a reportable segment?',ja:'5つの事業セグメントの収益（セグメント間売上を含む）は400、300、150、100、50（合計1,000）。収益基準を満たすセグメントはいくつか。',c:['2','3','4','5'],a:2,ex:'基準は1,000 × 10% = 100以上。400、300、150、100の4つが該当する。100はちょうど10%なので含まれる。'},
+{q:'Segment profits are A $90, B $40, C $10, and segment losses are D $(60), E $(20). Which segment does NOT meet the profit or loss test?',ja:'セグメントの利益はA 90、B 40、C 10、損失はD (60)、E (20)。損益基準を満たさないセグメントはどれか。',c:['Segment B','Segment C','Segment D','Segment E'],a:1,ex:'利益合計140と損失合計80の大きい方140の10%、14が基準。C（10）だけが基準に届かない。損失のセグメントも絶対値で判定する。'},
+{q:'Under ASC 280, additional operating segments must be identified as reportable until the reportable segments account for at least what percentage of consolidated revenue from external customers?',ja:'ASC 280では、報告セグメントの外部収益の合計が連結の外部収益の何%以上になるまで、報告セグメントを追加しなければならないか。',c:['50%','60%','75%','90%'],a:2,ex:'75%基準である。判定には外部顧客への売上だけを使う。'},
+{q:'A public company earns 12% of its total revenue from a single external customer. What must be disclosed?',ja:'公開企業が総収益の12%を単一の外部顧客から得ている。何を開示しなければならないか。',c:['The customer\'s name and the amount','The fact, the amount, and the segment reporting the revenue','Nothing, because the customer is external','Only the customer\'s name'],a:1,ex:'単一の顧客からの収益が10%以上なら、その事実、金額、計上セグメントを開示する。顧客名は開示しなくてよい。'},
+{q:'Operating segments are identified based on how financial information is reviewed by the:',ja:'事業セグメントは、誰が財務情報をどのように検討しているかに基づいて識別するか。',c:['External auditor','Chief operating decision maker','Audit committee','SEC staff'],a:1,ex:'マネジメント・アプローチにより、最高経営意思決定者（CODM）が経営成績を定期的に検討する単位を事業セグメントとする。'},
+{q:'Under U.S. GAAP, each interim period is viewed primarily as:',ja:'米国GAAPでは、各期中期間を主にどのように見るか。',c:['A discrete, independent period','An integral part of the annual period','A period requiring cash-basis reporting','A period exempt from GAAP'],a:1,ex:'統合アプローチにより、期中は年度の不可欠な一部とみなす。そのため年額で決まる費用の配分や、見積実効税率の使用などの処理がある。'},
+{q:'First-quarter pretax income is $100 with an estimated annual effective tax rate of 25%. Second-quarter pretax income is $200, and the estimated annual rate is revised to 24%. What is second-quarter income tax expense?',ja:'第1四半期の税引前利益は100、見積年間実効税率は25%。第2四半期の税引前利益は200で、見積税率を24%に見直した。第2四半期の法人税等はいくらか。',c:['$48','$50','$47','$72'],a:2,ex:'累計300 × 24% = 72。第1四半期に計上した25を差し引き、第2四半期は47。'},
+{q:'At an interim date, a LIFO layer is liquidated, but the company expects to replace it by year-end. How is cost of goods sold for the interim period determined?',ja:'期中にLIFOの層を取り崩したが、年度末までに補充する見込みである。期中の売上原価はどう決めるか。',c:['Using the historical cost of the liquidated layer','Using the expected cost of replacing the liquidated layer','Using FIFO for the interim period only','Using the lower of cost or market'],a:1,ex:'一時的な取崩しの影響は期中に認識せず、補充時の見込原価で売上原価を計上する。'},
+{q:'A decline in the market value of inventory occurs during the second quarter, and the company reasonably expects the value to recover before year-end. In the second-quarter financial statements, the decline should be:',ja:'第2四半期に棚卸資産の時価が下落したが、年度末までに回復すると合理的に見込まれる。第2四半期の財務諸表で下落はどう扱うか。',c:['Recognized as a loss in the second quarter','Not recognized','Allocated evenly to the remaining quarters','Recorded in other comprehensive income'],a:1,ex:'年度末までに回復が見込まれる一時的な下落は、期中には認識しない。回復が見込まれない下落は、発生した期に認識する。'},
+{q:'A company incurs a large loss from a storm in the third quarter. How should the loss be reported in interim financial statements?',ja:'第3四半期に嵐による大きな損失が発生した。期中財務諸表でこの損失はどう報告するか。',c:['Allocated to the third and fourth quarters','Recognized entirely in the third quarter','Deferred until the annual financial statements','Allocated to all four quarters'],a:1,ex:'異常でまれな損失は、発生した四半期に全額を計上し、他の期間に配分しない。'}]});
+
+/* ===== 新単元: u22 未払債務・未払費用と財務制限条項 ===== */
+ADDUNIT({id:'u22',area:'II',lv:'ext',t:'未払債務・未払費用と財務制限条項',en:'Payables, Accrued Liabilities & Debt Covenants',
+pts:['買掛金は、仕入割引を見込まない総額法（gross method）か、割引後の金額で記録する純額法（net method）で処理する。純額法では割引を逃した額を費用（purchase discounts lost）にする。',
+'未払給与では、従業員の源泉徴収額（預り金）と、会社負担の給与税（社会保障税など）を負債に計上する。',
+'製品保証（保証型）と有給休暇は、要件を満たせば見積額を費用と負債に計上する。',
+'短期債務を長期で借り換える意図と能力があれば、借換えの金額まで非流動負債に分類できる。',
+'財務制限条項（debt covenant）に違反し、債権者が返済を求めうる長期借入金は、原則として流動負債に分類する。',
+'ただし、債権者が期末日から1年超の猶予（waiver）を与えた場合や、猶予期間内に違反の解消が見込まれる場合は、非流動のままにできる。'],
+boki:'買掛金、未払費用、預り金（源泉所得税・社会保険料）、商品保証引当金は簿記2級でも扱う。新しい論点は、仕入割引の純額法、短期債務の借換え、財務制限条項による流動・非流動の分類である。',
+terms:[['Accounts payable','買掛金'],['Gross method / Net method','総額法 / 純額法'],['Purchase discounts lost','仕入割引の喪失（費用）'],['Accrued liabilities','未払費用'],['Payroll taxes','給与税'],['Customer deposits','預り金（顧客からの手付金）'],['Debt covenant','財務制限条項'],['Waiver','（債権者による）権利放棄・猶予'],['Callable debt','返済を求められうる債務']],
+secs:[
+S('買掛金と仕入割引: 総額法と純額法',
+PR(`「2/10, n/30」という支払条件は、10日以内に払えば2%割り引き、そうでなければ30日以内に全額を払う、という意味である。この仕入割引の記録方法には2つある。`),
+FIG(cols([{h:'総額法（gross）',c:'b',items:['仕入時は請求額\n10,000で記録','割引を受けたら\n仕入割引として減額','割引を逃しても\n追加の費用なし']},{h:'純額法（net）',c:'a',items:['仕入時は割引後\n9,800で記録','期限内の支払は\n9,800のまま','割引を逃すと200を\nPurchase discounts lost']}],{fs:10,label:'総額法と純額法'}),'純額法は、割引を逃したことを費用として「見える化」する方法である'),
+EX('期限後に支払った場合の仕訳（純額法）',
+ jeTable([['Dr','Inventory (purchases)',9800],['Cr','Accounts payable',9800],['gap'],['Dr','Accounts payable',9800],['Dr','Purchase discounts lost',200],['Cr','Cash',10000]]),
+ `2%の割引を逃すことは、20日間で2%の利息を払うのと同じで、年利に直すと約37%と非常に高い。純額法はその損失を経営者に知らせる効果がある。`)),
+S('未払費用・給与関係・預り金',
+PR(`期末までに発生したが支払っていない費用（給料、利息、水道光熱費など）は、未払費用（accrued liabilities）として計上する。給与については、従業員から差し引いて預かった源泉所得税や社会保障税（FICA）と、会社自身が負担する給与税を区別する。`),
+EX('給与の支払と給与税',
+ `給料総額10,000ドル。源泉所得税1,500、従業員負担の社会保障税（FICA）765を差し引いて支払った。会社負担のFICAも765、連邦失業税（FUTA）が60である。`,
+ jeTable([['Dr','Salaries expense',10000],['Cr','Income taxes withheld (liability)',1500],['Cr','FICA taxes payable – employee',765],['Cr','Cash',7735],['gap'],['Dr','Payroll tax expense',825],['Cr','FICA taxes payable – employer',765],['Cr','FUTA taxes payable',60]]),
+ `会社の費用は給料10,000と給与税825の合計10,825である。源泉徴収した1,500と765は従業員の負担であり、会社の費用ではない（納付するまで負債）。`),
+TB(['項目','処理'],[['顧客からの手付金（customer deposits）','返還または役務提供までの負債'],['前受収益','契約負債（単元「収益認識」）'],['未払利息','期末までの経過分を計上（借入金 × 利率 × 経過期間）'],['長期借入金のうち1年以内の返済分','流動負債（current portion）']])),
+S('短期債務の借換えと流動・非流動の分類',
+PR(`期末日から1年以内に返済期限が来る債務は、原則として流動負債である。ただし、企業に長期で<b>借り換える意図</b>があり、その<b>能力</b>が次のいずれかで示されれば、非流動負債に分類できる（ASC 470-10）。`),
+UL([`期末日後、財務諸表の発行前に、実際に長期債務や株式を発行して借り換えた`,`期末日後、財務諸表の発行前に、長期の融資契約（解約できず、違反がないなどの条件を満たすもの）を結んだ`]),
+EX('借換えが一部だけの場合',
+ `期末に、3か月後に返済期限が来る手形借入金500,000ドルがある。期末日後、財務諸表の発行前に、400,000ドルの5年社債を発行して返済に充てた。`,
+ FIG(sbar([{t:'手形借入金 500,000 の分類',segs:[{v:400000,c:'g',i:'非流動 400,000'},{v:100000,c:'r',i:'100,000',l:'流動'}]}],{label:'借換えと分類'}),'非流動に分類できるのは、借り換えた（または融資契約で借りられる）金額までである')),
+TRAP(`期末日後に借り換えたとしても、借換えの前に現金で返済してしまった場合は、期末の債務は流動負債のままである。また、株式の発行で借り換える場合も、その発行額まで非流動にできる。`)),
+S('財務制限条項（debt covenant）',
+PR(`銀行借入や社債には、借手の財務状態を一定以上に保つ<b>財務制限条項</b>が付くことが多い。「流動比率を1.5以上に保つ」「負債比率を2.0以下に保つ」「配当を制限する」などである。違反すると、債権者は返済期限の前でも一括返済を求められる（callable）ようになる。`),
+FIG(dchain([{q:'期末日に財務制限条項に\n違反しているか',y:'通常どおり\n満期で分類',yc:'g',yl:'No',nl:'Yes'},{q:'債権者が期末日から1年超、\n返済を求める権利を放棄したか',y:'非流動の\nまま',yc:'g'},{q:'猶予期間内に違反が解消される\n可能性が高いか（probable）',y:'非流動の\nまま',yc:'g'}],{t:'流動負債に振り替える',c:'r'},{label:'財務制限条項違反と分類'}),'債権者の猶予（waiver）が1年以内の期間しかない場合は、流動負債になる'),
+EX('財務制限条項の判定',
+ `長期借入金2,000,000ドルに「期末の流動比率を1.5以上に保つ」条項がある。期末の流動資産は600,000、流動負債は450,000だった。`,
+ CALC(`流動比率 = 600,000 ÷ 450,000 = 1.33 ＜ 1.5 → 違反
+債権者が期末日から1年超の猶予を与えていなければ、2,000,000 を流動負債に分類する`),
+ `違反の事実と、債権者の対応（猶予の有無と期間）は注記で開示する。比率の計算方法は単元「財務比率と業績指標」を参照する。`))],
+qs:[
+{q:'A company purchases inventory for $10,000 with terms 2/10, n/30 and uses the net method. It pays the invoice after the discount period. What amount is debited to purchase discounts lost?',ja:'条件2/10, n/30で10,000の商品を仕入れ、純額法を使っている。割引期間後に支払った。仕入割引の喪失として借方に計上する額はいくらか。',c:['$0','$100','$200','$9,800'],a:2,ex:'純額法では仕入時に9,800で記録し、割引を逃した200をPurchase discounts lostとして費用にする。'},
+{q:'Gross salaries are $10,000. Employee income taxes withheld are $1,500, and FICA is 7.65% for both employee and employer. FUTA is $60. What is the company\'s total payroll tax expense?',ja:'給料総額10,000。源泉所得税1,500、FICAは従業員と会社がそれぞれ7.65%。FUTAは60。会社の給与税費用の合計はいくらか。',c:['$825','$2,325','$1,590','$765'],a:0,ex:'会社負担はFICA 765（10,000 × 7.65%）とFUTA 60の合計825。源泉所得税と従業員負担のFICAは従業員の負担で、会社の費用ではない。'},
+{q:'A $500,000 note is due three months after year-end. After year-end but before the statements are issued, the company issues $400,000 of long-term bonds and uses the proceeds to repay part of the note. How should the note be classified?',ja:'期末の3か月後に返済期限が来る手形借入金500,000がある。期末日後、財務諸表の発行前に400,000の長期社債を発行し、その代り金で手形の一部を返済した。手形はどう分類するか。',c:['$500,000 current','$500,000 noncurrent','$400,000 noncurrent and $100,000 current','$100,000 noncurrent and $400,000 current'],a:2,ex:'非流動に分類できるのは、長期で借り換えた400,000までである。残りの100,000は流動負債になる。'},
+{q:'At year-end, a company violates a debt covenant, making its long-term debt callable. Before the statements are issued, the lender waives its right to demand repayment for 18 months from the balance sheet date. The debt should be classified as:',ja:'期末に財務制限条項に違反し、長期借入金が返済を求められうる状態になった。財務諸表の発行前に、債権者が期末日から18か月間、返済を求める権利を放棄した。借入金はどう分類するか。',c:['Current','Noncurrent','Partly current','Equity'],a:1,ex:'債権者が期末日から1年超の期間、返済を求める権利を放棄したので、非流動のままにできる。猶予が1年以内なら流動負債になる。'},
+{q:'A loan agreement requires a minimum current ratio of 1.5. At year-end, current assets are $600,000 and current liabilities are $450,000, and no waiver has been obtained. The long-term loan should be classified as:',ja:'融資契約で流動比率を1.5以上に保つ必要がある。期末の流動資産は600,000、流動負債は450,000で、債権者の猶予は得ていない。長期借入金はどう分類するか。',c:['Noncurrent, because it is a long-term loan','Current, because the covenant is violated','Noncurrent, with a footnote only','Current only to the extent of the next payment'],a:1,ex:'流動比率は1.33で条項に違反している。猶予がなく返済を求められうるので、流動負債に分類する。'},
+{q:'A customer pays a $5,000 refundable deposit for future services. How should the company report the deposit when received?',ja:'顧客が将来のサービスのために返金可能な手付金5,000を支払った。受取時の報告はどれか。',c:['Revenue','A liability','A reduction of accounts receivable','Other comprehensive income'],a:1,ex:'返還するか、役務を提供するまでの義務があるので負債として計上する。収益は役務を提供した時点で認識する。'},
+{q:'A $300,000, 8% note payable was issued on October 1. Interest is payable annually on September 30. What accrued interest is reported at December 31?',ja:'10月1日に利率8%の手形借入金300,000を発行した。利息は毎年9月30日に支払う。12月31日の未払利息はいくらか。',c:['$24,000','$4,000','$8,000','$6,000'],a:3,ex:'3か月分の経過利息 300,000 × 8% × 3/12 = 6,000を未払利息として計上する。'},
+{q:'Which condition is NOT required to accrue a liability for compensated absences?',ja:'有給休暇の負債を計上するための要件に当たらないものはどれか。',c:['The obligation relates to services already rendered','The rights vest or accumulate','Payment is probable and the amount can be reasonably estimated','The employee has requested the time off'],a:3,ex:'要件は、①すでに提供された勤務に関するもの、②権利が確定しているか繰り越せる、③支払が見込まれる、④金額を合理的に見積もれる、の4つである。従業員の休暇申請は要件ではない。'},
+{q:'A company sold 4,000 units with an assurance-type warranty. It estimates 2% will require repairs at $75 each. Actual repair costs during the year were $2,400. What warranty liability is reported at year-end?',ja:'保証型の製品保証付きで4,000台を販売した。2%が修理を要し、1台75の費用がかかると見込む。当期の実際の修理費は2,400。期末の保証負債はいくらか。',c:['$6,000','$3,600','$2,400','$8,400'],a:1,ex:'見積保証費用 4,000 × 2% × 75 = 6,000。実際の支出2,400を差し引いて、期末の負債は3,600。'},
+{q:'A $1,000,000 term loan is repayable in equal annual installments of $200,000 beginning next year. How much is reported as a current liability?',ja:'1,000,000のタームローンを翌年から毎年200,000ずつ均等に返済する。流動負債に計上する額はいくらか。',c:['$0','$200,000','$800,000','$1,000,000'],a:1,ex:'翌年に返済する200,000は長期借入金のうち1年以内の返済分（current portion）として流動負債に、残り800,000は非流動負債に分類する。'}]});
+
+/* ===== 新単元: u23 会計上の変更と誤謬の訂正 ===== */
+ADDUNIT({id:'u23',area:'III',lv:'new',t:'会計上の変更と誤謬の訂正',en:'Accounting Changes & Error Corrections',
+pts:['会計上の変更は、会計方針の変更、会計上の見積りの変更、報告主体の変更の3種類である（ASC 250）。',
+'会計方針の変更と報告主体の変更は遡及適用し、表示する最も古い期の期首利益剰余金で累積的影響を調整する。',
+'見積りの変更は将来に向けて（当期と将来の期間で）処理し、過年度は修正しない。',
+'減価償却方法の変更は、方針の変更によって見積りが変わるものとして、将来に向けて処理する。',
+'誤謬の訂正は過年度の財務諸表を修正再表示し、表示されない期の誤りは期首利益剰余金を税引後で修正する。',
+'棚卸資産や未払費用の誤りのように2年で打ち消し合う誤りと、減価償却の漏れのように打ち消さない誤りを区別する。'],
+boki:'会計方針の変更・見積りの変更・誤謬の訂正は簿記2級の範囲外である。日本基準（過年度遡及会計基準）も同じ3区分と処理を採っており、考え方はUSGAAPとほぼ同じである。',
+terms:[['Change in accounting principle','会計方針の変更'],['Change in accounting estimate','会計上の見積りの変更'],['Change in reporting entity','報告主体の変更'],['Retrospective application','遡及適用'],['Prospective application','将来に向けた適用'],['Restatement','修正再表示'],['Prior period adjustment','過年度修正'],['Counterbalancing error','打ち消し合う誤謬'],['Impracticable','実務上不可能']],
+secs:[
+S('方針変更の遡及適用: 計算の手順',
+PR(`会計方針を変更したときは、新しい方針を過去からずっと使っていたかのように過年度の財務諸表を作り直す（遡及適用）。比較表示する期間の数字は新しい方針で表示し、それより前の期間の影響の合計（累積的影響）は、表示する<b>最も古い期の期首利益剰余金</b>で調整する。`),
+EX('FIFOから加重平均法への変更',
+ `Year 3にFIFOから加重平均法に変更した。Year 2とYear 3の2年分を比較表示する。加重平均法を使っていた場合の税引前利益の差（FIFOより少ない額）は、Year 1以前の累計で50,000、Year 2で8,000、Year 3で6,000。税率は25%。`,
+ FIG(tl([{a:'Year 1以前',b:'差 50,000\n（累計）',c:'r'},{a:'Year 2',b:'差 8,000',c:'b'},{a:'Year 3',b:'差 6,000\n（変更年）',c:'g'}],{fs:10,label:'遡及適用の期間'}),'Year 2の財務諸表は加重平均法で作り直し、Year 1以前の分はYear 2の期首利益剰余金で調整する'),
+ CALC(`Year 2 期首の利益剰余金の調整 = 50,000 × (1 − 25%) = 37,500 の減少
+Year 2 の純利益（作り直し後）は 8,000 × 75% = 6,000 だけ小さくなる
+Year 3 は最初から加重平均法で計算する`)),
+TIP(`遡及適用が実務上不可能（impracticable）な場合は、可能な最も古い期から適用する。LIFOへの変更は、過去の層を再構築できないため、通常は変更年度の期首在庫をLIFOの基準層として将来に向けて適用する。`)),
+S('誤謬の種類と発見したときの処理',
+PR(`誤謬（error）には、2年で自然に打ち消し合うもの（counterbalancing）と、打ち消さないもの（noncounterbalancing）がある。打ち消し合う誤りは、発見が2年目の帳簿締切後なら利益剰余金は既に正しくなっているが、比較表示する財務諸表は修正再表示する。`),
+TB(['誤り','種類','Year 1の純利益','Year 2の純利益'],[['期末の未払給料10,000の計上漏れ','打ち消し合う','10,000 過大','10,000 過小'],['期末の前払保険料を全額費用処理','打ち消し合う','過小','過大'],['期末在庫の過大計上','打ち消し合う','過大','過小'],['減価償却費の計上漏れ','打ち消さない','過大','影響なし（簿価は過大のまま）'],['資本的支出を費用処理','打ち消さない','過小','過大（償却費の不足分）']]),
+FIG(svg(340,150,ln(20,80,320,80,'ax')+'<rect class="fl r" x="50" y="80" width="60" height="45"/><rect class="fl g" x="140" y="35" width="60" height="45"/>'+tx(80,138,'Year 1 過大','mono',null,9.5)+tx(170,26,'Year 2 過小','mono',null,9.5)+tx(80,66,'未払給料の漏れ','mut',null,9)+tx(170,94,'前期分を今期に費用','mut',null,9)+tx(270,60,'2年目末の','mut',null,10)+tx(270,80,'利益剰余金は正しい','bold',null,10),'打ち消し合う誤り'),'未払給料の計上漏れ: Year 1は費用が少なく利益が過大、Year 2は前期分を支払時に費用にするため利益が過小になる'),
+TRAP(`見積りの変更（新しい情報に基づく見直し）と誤謬（当時入手できた情報の見落としや計算ミス）を混同しない。見積りの変更なら将来に向けて、誤謬なら修正再表示である。`))],
+qs:[
+{q:'A company changes its inventory method from FIFO to weighted average and presents two years of comparative statements. The cumulative effect on periods before those presented is reported as:',ja:'棚卸資産の評価方法をFIFOから加重平均法に変更し、2年分の比較財務諸表を表示する。表示する期間より前の累積的影響はどう報告するか。',c:['A component of current-year net income','An adjustment to beginning retained earnings of the earliest period presented','Other comprehensive income','A note disclosure only'],a:1,ex:'方針の変更は遡及適用し、表示する最も古い期の期首利益剰余金で累積的影響を調整する。'},
+{q:'A company changes from the straight-line method to the double-declining balance method for existing equipment. How is the change accounted for?',ja:'既存の設備の減価償却方法を定額法から200%定率法に変更した。どう処理するか。',c:['Retrospectively, as a change in accounting principle','Prospectively, as a change in estimate effected by a change in principle','As a correction of an error','By a cumulative-effect adjustment in current income'],a:1,ex:'減価償却方法の変更は、方針の変更によって見積りが変わるものとして、将来に向けて処理する。'},
+{q:'A change to a new inventory method results in prior-period pretax income that would have been $50,000 lower in total. The tax rate is 25%. What adjustment is made to beginning retained earnings of the earliest period presented?',ja:'新しい棚卸資産の評価方法に変更した結果、過年度の税引前利益は合計で50,000少なかったことになる。税率25%。表示する最も古い期の期首利益剰余金の調整額はどれか。',c:['Decrease of $50,000','Decrease of $37,500','Increase of $37,500','Decrease of $12,500'],a:1,ex:'累積的影響は税引後で調整する。50,000 × (1 − 25%) = 37,500の減少。'},
+{q:'Accrued wages of $10,000 were omitted at the end of Year 1 and the error was never corrected. What is the effect on Year 2 net income?',ja:'Year 1末の未払給料10,000の計上が漏れ、誤りは訂正されなかった。Year 2の純利益への影響はどれか。',c:['Overstated by $10,000','Understated by $10,000','No effect','Understated by $20,000'],a:1,ex:'Year 2に支払ったとき、前期分の10,000もYear 2の費用になるため、Year 2の純利益は10,000過小になる。Year 1の過大と打ち消し合う。'},
+{q:'Using the facts above, what is the effect of the uncorrected error on retained earnings at the end of Year 2?',ja:'上の問題の事実で、訂正されなかった誤りはYear 2末の利益剰余金にどう影響するか。',c:['Overstated by $10,000','Understated by $10,000','No effect','Overstated by $20,000'],a:2,ex:'打ち消し合う誤りであり、Year 1の過大とYear 2の過小が相殺されて、Year 2末の利益剰余金は正しくなる。'},
+{q:'Which of the following is a change in reporting entity?',ja:'報告主体の変更に当たるものはどれか。',c:['Acquiring a new subsidiary in a business combination','Presenting consolidated statements in place of statements of individual companies','Changing the estimated useful life of equipment','Changing from FIFO to LIFO'],a:1,ex:'個別企業の財務諸表に代えて連結財務諸表を表示するなど、報告する主体の範囲の変更が報告主体の変更である。企業結合による新しい子会社の取得は報告主体の変更には当たらない。'},
+{q:'A company revises the percentage used to estimate credit losses based on new economic information. How is the revision accounted for?',ja:'新しい経済情報に基づき、信用損失の見積りに使う率を見直した。どう処理するか。',c:['Retrospectively','Prospectively, in the current and future periods','As a prior period adjustment','As a change in reporting entity'],a:1,ex:'新しい情報による見積りの見直しは見積りの変更であり、当期と将来の期間で処理する。'}]});
+
+/* ===== 新単元: u24 公正価値測定 ===== */
+ADDUNIT({id:'u24',area:'III',lv:'new',t:'公正価値測定',en:'Fair Value Measurement',
+pts:['公正価値（ASC 820）は、市場参加者間の秩序ある取引で、資産の売却により受け取る（負債の移転のために支払う）価格、つまり出口価格である。',
+'主要な市場（principal market）があればその市場、なければ最も有利な市場（most advantageous market）の価格を使う。',
+'取引コストは市場の選択には使うが、公正価値には含めない。輸送コストは公正価値から差し引く。',
+'非金融資産は、市場参加者にとっての最有効使用（highest and best use）を前提に測定する。',
+'評価技法はマーケット・アプローチ、インカム・アプローチ、コスト・アプローチの3つで、インプットはLevel 1〜3に分類する。',
+'公正価値オプションを選択すると、金融商品を公正価値で測定し、変動を純利益に計上する（当初認識時に商品ごとに選択し、取り消せない）。'],
+boki:'簿記2級でも売買目的有価証券などを時価で評価するが、時価の決め方そのものは扱わない。日本の時価算定基準はASC 820と同じ考え方（出口価格、レベル1〜3）を採っている。',
+terms:[['Fair value','公正価値'],['Exit price','出口価格'],['Principal market','主要な市場'],['Most advantageous market','最も有利な市場'],['Highest and best use','最有効使用'],['Market / Income / Cost approach','マーケット／インカム／コスト・アプローチ'],['Observable / Unobservable inputs','観察可能／観察不能なインプット'],['Fair value option','公正価値オプション']],
+secs:[
+S('評価技法と3つのアプローチ',
+PR(`公正価値を見積もる評価技法には3つのアプローチがある。資産の性質と入手できるデータに応じて適切なものを選び、観察可能なインプットをできるだけ多く、観察不能なインプットをできるだけ少なく使う。`),
+FIG(cols([{h:'Market approach\nマーケット',c:'a',items:['同一・類似資産の\n取引価格を使う','例: 上場株式、\n類似物件の売買事例']},{h:'Income approach\nインカム',c:'b',items:['将来CFを現在価値\nに割り引く','例: 非上場株式、\nオプション評価']},{h:'Cost approach\nコスト',c:'g',items:['今同じ能力の資産\nを取得する原価','例: 特殊な\n機械設備']}],{fs:9.5,label:'評価の3つのアプローチ'}),'複数のアプローチを使い、結果を比較して最も適切な値を選ぶこともある'),
+EX('インカム・アプローチの例',`非上場の子会社株式について、今後5年間の予想キャッシュ・フローを、リスクを反映した割引率で割り引いて評価した。予想CFや割引率は企業自身の仮定（観察不能なインプット）なので、この測定はLevel 3に分類される。`)),
+S('最有効使用・負債の公正価値・開示',
+PR(`<b>最有効使用</b>（highest and best use）は、物理的に可能で、法的に認められ、財務的に成り立つ使い方のうち、資産の価値を最大にするものである。企業自身が別の使い方をしていても、市場参加者の視点で判断する。この概念は<b>非金融資産</b>（土地、建物など）にだけ適用し、金融資産には適用しない。`),
+EX('最有効使用',`工場として使っている土地が、住宅地として使えば工場用地より高く売れることが分かった（用途変更は法的に可能）。この土地の公正価値は、企業が工場として使い続けるつもりでも、住宅地としての価値に基づいて測定する。`),
+PR(`負債の公正価値は、決済ではなく、測定日に市場参加者に<b>移転</b>するとした場合に支払う価格で測る。企業自身の信用リスク（不履行リスク）も反映する。`),
+FIG(cols([{h:'Level 1・2',c:'a',items:['公正価値の\nレベル別の開示','評価技法の\n説明']},{h:'Level 3',c:'r',items:['期首から期末への\n残高の調整表','重要な観察不能\nインプットの情報']}],{fs:10,label:'公正価値の開示'}),'Level 3は見積りの不確実性が大きいため、開示が最も詳しい')),
+S('公正価値オプション',
+PR(`<b>公正価値オプション</b>（fair value option, ASC 825）は、多くの金融資産・金融負債（例: 満期保有目的の債券、借入金）について、本来の測定方法に代えて公正価値で測定することを選べる制度である。選択すると、公正価値の変動は原則として純利益に計上する。`),
+TB(['ルール','内容'],[['選択の時期','原則として当初認識時など、定められた時点'],['単位','金融商品ごと（同じ種類の他の商品に同じ選択をしなくてよい）'],['取消し','いったん選択したら取り消せない'],['負債の自己の信用リスク','自社の信用悪化による負債の公正価値の変動は、OCIに計上する']]),
+FIG(sbar([{t:'公正価値オプションを選択した借入金の公正価値の減少 100',segs:[{v:70,c:'a',i:'金利の変動 70 → 純利益'},{v:30,c:'r',i:'OCI 30',l:'自社の信用'}]}],{label:'公正価値オプション'}),'自社の信用が悪化すると負債の公正価値は下がるが、その分を純利益に入れると「信用が悪化して利益が出る」逆説が生じるため、OCIに分ける'),
+TRAP(`公正価値オプションは、持分法を適用すべき投資にも選択できるが、連結すべき子会社への投資には選択できない。また、選択した後で取り消すことはできない。`))],
+qs:[
+{q:'Fair value under ASC 820 is best described as:',ja:'ASC 820の公正価値の説明として最も適切なものはどれか。',c:['The price paid to acquire an asset (entry price)','The price received to sell an asset in an orderly transaction between market participants (exit price)','The present value of the entity\'s own expected cash flows','Historical cost adjusted for inflation'],a:1,ex:'公正価値は、市場参加者間の秩序ある取引で資産を売却して受け取る価格（出口価格）である。'},
+{q:'The principal market for an asset is the market with:',ja:'資産の主要な市場とはどのような市場か。',c:['The highest price','The lowest transaction costs','The greatest volume and level of activity for the asset','The location closest to the entity'],a:2,ex:'主要な市場は、その資産の取引量と活動水準が最も大きい市場である。主要な市場があれば、より有利な市場があってもその価格を使う。'},
+{q:'When measuring fair value, transaction costs are:',ja:'公正価値の測定において、取引コストはどう扱うか。',c:['Added to fair value','Deducted from fair value','Used to identify the most advantageous market but not included in fair value','Ignored entirely'],a:2,ex:'取引コストは資産の特性ではなく取引の特性であるため、公正価値には含めない。ただし、主要な市場がない場合の最も有利な市場の判定には使う。輸送コストは公正価値から差し引く。'},
+{q:'The highest and best use concept applies to the fair value measurement of:',ja:'最有効使用の概念が適用されるのはどれの公正価値測定か。',c:['Financial assets only','Nonfinancial assets','Financial liabilities','Equity instruments issued by the entity'],a:1,ex:'最有効使用は、土地や建物などの非金融資産にだけ適用する。'},
+{q:'Quoted prices for similar assets in active markets are classified as which level of input?',ja:'活発な市場における類似資産の相場価格は、どのレベルのインプットか。',c:['Level 1','Level 2','Level 3','Not a fair value input'],a:1,ex:'類似資産の相場価格は、同一資産ではないためLevel 1ではなく、観察可能なのでLevel 2である。'},
+{q:'A company values its investment in a private company using its own projections of future cash flows. The measurement is classified as:',ja:'非上場会社への投資を、自社の将来キャッシュ・フロー予測を使って評価した。この測定はどのレベルに分類されるか。',c:['Level 1','Level 2','Level 3','Level 2 or Level 3 at management\'s choice'],a:2,ex:'企業自身の仮定（観察不能なインプット）に基づく測定はLevel 3である。評価技法はインカム・アプローチに当たる。'},
+{q:'An entity elects the fair value option for a note payable. A decrease in the note\'s fair value caused by a deterioration in the entity\'s own credit risk is reported in:',ja:'借入金に公正価値オプションを選択した。自社の信用リスクの悪化による借入金の公正価値の減少は、どこに計上するか。',c:['Net income','Other comprehensive income','Retained earnings directly','It is not recognized'],a:1,ex:'公正価値オプションを選択した負債について、自己の信用リスクの変動による部分はOCIに計上する。それ以外の変動は純利益に計上する。'},
+{q:'Which statement about the fair value option is correct?',ja:'公正価値オプションに関する記述として正しいものはどれか。',c:['It must be applied to all similar instruments','It can be revoked at any time','It is elected instrument by instrument and is irrevocable','Changes in fair value are always reported in OCI'],a:2,ex:'公正価値オプションは金融商品ごとに選択でき、いったん選択すると取り消せない。変動は原則として純利益に計上する。'}]});
+
+/* ===== 既存単元の再編 ===== */
+MOVEQ('u18','u23',['u18q3','u18q6','u18q7']);
+MOVEQ('u18','u24',['u18q4','u18q8']);
+MOVESEC('u18','u23',['会計上の変更: 方針・見積り・報告主体','誤謬の訂正']);
+MOVESEC('u18','u24',['公正価値の測定']);
+(function(){const u=_u('u23');const moved=u.secs.splice(2);u.secs=moved.concat(u.secs);
+  const f=_u('u24');const m2=f.secs.splice(3);f.secs=m2.concat(f.secs);})();
+MOVESEC('u13','u22',['その他の負債']);
+(function(){const u=_u('u22');const s=u.secs.pop();s.h='製品保証・有給休暇・その他の負債';u.secs.splice(2,0,s);})();
+ADD('u18',{patch:{t:'偶発事象・コミットメント・後発事象',en:'Contingencies, Commitments & Subsequent Events',
+ pts:['偶発損失は、発生の可能性が高く（probable）かつ合理的に見積もれる場合に計上する。範囲のみ判明し最善の見積りがなければ下限額を計上する。',
+ '可能性が合理的にある（reasonably possible）場合は注記のみ、ほとんどない（remote）場合は原則として開示不要である（債務保証は注記する）。',
+ '偶発利得は実現するまで認識しない。',
+ '債務保証は、保証の開始時に保証義務の公正価値を負債に計上する。',
+ '解約できない長期の購入契約（unconditional purchase obligation）は注記し、市場価格の下落で損失が見込まれれば損失を計上する。',
+ '後発事象は、期末日に存在した状況についての追加証拠なら財務諸表を修正し、期末日後に生じた状況なら注記のみとする。'],
+ boki:'引当金の計上要件は簿記2級の引当金（将来の費用・損失で、発生の可能性が高く金額を合理的に見積もれるもの）と同じ発想である。可能性の3区分、債務保証、購入契約、後発事象は新規論点である。',
+ terms:[['Loss contingency','偶発損失'],['Gain contingency','偶発利得'],['Probable','可能性が高い'],['Reasonably possible','合理的に可能性がある'],['Remote','可能性がほとんどない'],['Guarantee','債務保証'],['Unconditional purchase obligation','解約不能の購入契約'],['Recognized subsequent event','修正後発事象'],['Nonrecognized subsequent event','開示後発事象']]}});
+
+</script>
+<script>
+"use strict";
+/* ===== 既存単元の深掘り（u01〜u06） ===== */
+ADD('u01',{moresecs:[
+S('非公開企業向けの代替処理（PCC）',
+PR(`USGAAPは公開企業も非公開企業も同じ基準が原則だが、非公開企業の負担を軽くするため、FASBの<b>非公開会社評議会（PCC: Private Company Council）</b>が提案した代替処理が認められている。非公開企業はこれらを選択できる。公開企業やSECに登録する企業は選択できない。`),
+FIG(cols([{h:'公開企業',c:'b',items:['のれんは償却せず\n減損テストのみ','企業結合の無形資産を\n細かく識別','セグメント情報・\nEPSの開示が必要']},{h:'非公開企業（選択可）',c:'a',items:['のれんを10年以内で\n償却できる','一部の無形資産を\nのれんに含められる','EPS・セグメント\n情報は不要']}],{fs:9.5,label:'公開企業と非公開企業'}),'FARの問題文に特に記載がなければ、公開企業の処理を前提にする'),
+TB(['主な代替処理','内容'],[['のれんの償却','10年以内（通常は10年）で定額償却し、減損は兆候があるときに判定する'],['企業結合の無形資産','顧客関連の無形資産（単独で売却できないもの）や競業避止契約を、のれんに含められる'],['金利スワップの簡便なヘッジ会計','一定の要件を満たす変動金利借入のヘッジを簡便に処理できる'],['共通支配下の賃貸取引','一定の要件で、賃貸人の事業体をVIEとして連結しなくてよい']]),
+TIP(`EPS（単元「EPSとSEC」）とセグメント情報は、そもそも公開企業にだけ求められる開示である。非公開企業がこれらを開示しないのは、代替処理ではなく適用範囲の違いである。`))],
+qs:[
+{q:'Which of the following is an accounting alternative available to private companies under U.S. GAAP?',ja:'USGAAPで非公開企業が選択できる代替処理はどれか。',c:['Amortizing goodwill on a straight-line basis over 10 years or less','Using LIFO for financial reporting but not for tax','Omitting the statement of cash flows','Reporting all investments at cost'],a:0,ex:'PCCの代替処理により、非公開企業はのれんを10年以内（通常は10年）で償却できる。キャッシュ・フロー計算書の省略などは認められない。'},
+{q:'Under the FASB\'s conceptual framework as amended in 2021, an asset is defined as:',ja:'2021年に改訂されたFASBの概念フレームワークでは、資産をどう定義しているか。',c:['A probable future economic benefit obtained as a result of past transactions','A present right of an entity to an economic benefit','Any item with a measurable fair value','Resources owned by the entity and recorded at cost'],a:1,ex:'改訂後の概念フレームワーク（Concepts Statement No. 8 第4章）は、資産を「経済的便益に対する企業の現在の権利」と定義している。選択肢Aは旧定義の表現である。'},
+{q:'A manufacturer sells an unused warehouse for more than its carrying amount. The excess is reported as a:',ja:'製造業者が使っていない倉庫を帳簿価額より高く売却した。超過額はどう報告するか。',c:['Revenue','Gain','Component of other comprehensive income','Contribution from owners'],a:1,ex:'製造業者にとって倉庫の売却は中心的な営業活動ではないので、収益ではなく利得（gain）になる。'},
+{q:'Which statement about materiality under the FASB conceptual framework is correct?',ja:'FASBの概念フレームワークにおける重要性の記述として正しいものはどれか。',c:['Materiality is a uniform quantitative threshold of 5% of net income','Materiality is an entity-specific aspect of relevance','Materiality is an enhancing qualitative characteristic','Materiality applies only to audited financial statements'],a:1,ex:'重要性は目的適合性の構成要素であり、企業ごとに判断する（entity-specific）。一律の数値基準はない。'}]});
+
+ADD('u02',{moresecs:[
+S('注記（Notes to financial statements）',
+PR(`注記は財務諸表の一部であり、本体の数字だけでは分からない情報を補う。BlueprintのArea Iにも独立した項目として挙げられている。最初の注記は<b>重要な会計方針の要約</b>であることが多い。`),
+FIG(flowV([{t:'重要な会計方針の要約\n（棚卸資産の評価方法、減価償却方法、収益認識など）',c:'a'},{t:'個別項目の明細\n（有形固定資産、借入金の満期、税効果など）'},{t:'関連当事者、コミットメント、偶発事象',c:'b'},{t:'リスクと不確実性、後発事象',c:'r'}],{fs:10,label:'注記の構成例'}),'会計方針の注記は「どの方法を選んだか」を示し、具体的な金額の明細は別の注記で示す'),
+TB(['主な注記','内容'],[['重要な会計方針の要約','方法の選択（棚卸資産の評価、減価償却、連結の方針、現金同等物の範囲など）。金額の明細は含めない'],['関連当事者（related parties）','関係の性質、取引の内容と金額、期末残高。独立第三者間と同等の条件だったという記述は、それを裏付けられる場合に限る'],['リスクと不確実性','事業の内容、見積りの使用、重要な見積り、集中（特定の顧客・仕入先・地域への依存）'],['借入金の満期','今後5年間の各年の返済予定額']]),
+TIP(`「集中」の開示は、①特定の集中が期末に存在し、②その集中によって企業が近い将来（通常1年以内）に深刻な影響を受ける合理的な可能性がある場合に求められる。`))],
+qs:[
+{q:'Which of the following is generally disclosed in the summary of significant accounting policies?',ja:'重要な会計方針の要約で一般に開示されるものはどれか。',c:['The method used to price inventory','The maturities of long-term debt for the next five years','The composition of plant assets by class','The number of shares authorized'],a:0,ex:'会計方針の要約には、棚卸資産の評価方法など方法の選択を記載する。借入金の満期や固定資産の内訳は別の注記で示す。'},
+{q:'A statement that related party transactions were conducted on terms equivalent to arm\'s-length transactions should be made only if:',ja:'関連当事者との取引が独立第三者間と同等の条件だったという記述は、どの場合に限り行えるか。',c:['The transactions are immaterial','Such representations can be substantiated','The related party is a subsidiary','Management believes it to be true'],a:1,ex:'独立第三者間と同等の条件だったと記述できるのは、それを裏付けられる場合に限られる。'},
+{q:'Disclosure of a concentration (for example, reliance on a single supplier) is required when it is at least reasonably possible that the concentration could cause a severe impact:',ja:'集中（例: 単一の仕入先への依存）の開示が求められるのは、集中が深刻な影響をもたらす合理的な可能性がいつまでにある場合か。',c:['At any time in the future','In the near term (generally within one year)','Within five years','Only if the impact has already occurred'],a:1,ex:'集中の開示は、近い将来（通常は財務諸表の日付から1年以内）に深刻な影響をもたらす合理的な可能性がある場合に求められる。'},
+{q:'A distillery ages its whisky for three years, which is its normal operating cycle. How should the aging whisky inventory be classified?',ja:'蒸留所はウイスキーを3年間熟成させ、これが通常の営業循環である。熟成中のウイスキーの在庫はどう分類するか。',c:['Noncurrent asset, because it will not be sold within one year','Current asset, because the operating cycle is longer than one year','Long-term investment','Other assets'],a:1,ex:'流動資産の判定は「1年」と「営業循環」の長い方による。営業循環が3年なので、3年以内に販売される在庫は流動資産である。'}]});
+
+ADD('u03',{moresecs:[
+S('総合問題: 比較貸借対照表から作る',
+PR(`TBSでは、2期分の貸借対照表と損益計算書、追加情報から、キャッシュ・フロー計算書の各区分を作る問題が出る。手順は、①貸借対照表の各科目の増減を出す、②営業・投資・財務のどれに属するかを決める、③追加情報で一つの増減を複数の取引に分解する、の順である。`),
+EX('比較貸借対照表からの作成（単位: 千ドル）',
+ TB(['科目','期首','期末','増減','区分'],[['現金','40','91','+51','（説明される側）'],['売掛金','80','95','+15','営業（減算）'],['棚卸資産','70','62','−8','営業（加算）'],['設備（原価）','300','350','+50','投資（取得80、売却原価30）'],['減価償却累計額','(120)','(140)','+20','営業（償却費35）、売却分15'],['買掛金','50','58','+8','営業（加算）'],['社債','100','150','+50','財務（発行）'],['資本金・APIC','100','100','0','—'],['利益剰余金','120','150','+30','純利益70 − 配当40']],[1,2,3]),
+ CALC(`追加情報: 純利益 70、原価 30・累計額 15（簿価 15）の設備を 20 で売却（売却益 5）
+設備の取得額: 300 + X − 30 = 350 → X = 80
+営業: 70 + 35 − 5 − 15 + 8 + 8 = 101
+投資: 設備の取得 −80、設備の売却 +20 → −60
+財務: 社債の発行 +50、配当の支払 −40 → +10
+合計: 101 − 60 + 10 = 51 ＝ 現金の増加 51`),
+ FIG(wf([{l:'営業',v:101,t:'s'},{l:'投資',v:-60},{l:'財務',v:10},{l:'現金の\n増加',t:'e'}],{label:'キャッシュ・フローの合計'}),'3区分の合計が貸借対照表の現金の増減と一致すれば、作成は正しい')),
+TIP(`検算のこつは、利益剰余金、設備、社債など「動きが複数ある科目」についてT勘定を描くことである。期首 + 増加 − 減少 = 期末 の式で、問題文にない取引（例: 償還、株式配当）が浮かび上がる。`))],
+qs:[
+{q:'Under the indirect method, amortization of discount on bonds payable is:',ja:'間接法において、社債の割引額（discount）の償却はどう扱うか。',c:['Added to net income','Subtracted from net income','Reported as a financing activity','Ignored'],a:0,ex:'discountの償却は利息費用のうち現金を払っていない部分なので、純利益に加算する。premiumの償却は減算する。'},
+{q:'An investor reports $12,000 of equity-method income and receives no dividends. Under the indirect method, the $12,000 is:',ja:'投資家は持分法による投資利益12,000を計上し、配当は受け取っていない。間接法でこの12,000はどう扱うか。',c:['Added to net income','Subtracted from net income','Reported as an investing inflow','Reported as a financing inflow'],a:1,ex:'持分法投資利益は現金を伴わないので、純利益から減算する。配当を受け取った場合は、その分だけ減算額が小さくなる。'},
+{q:'Cash paid to reacquire the company\'s own common stock is reported in the statement of cash flows as:',ja:'自社の普通株式を買い戻すために支払った現金は、キャッシュ・フロー計算書でどう報告するか。',c:['An operating outflow','An investing outflow','A financing outflow','A noncash transaction'],a:2,ex:'自己株式の取得は株主との資金のやり取りなので、財務活動の支出である。'},
+{q:'During the year a company issued common stock for $100,000, paid dividends of $30,000, repaid $50,000 of bank loan principal, and purchased equipment for $80,000. What is net cash provided by financing activities?',ja:'当期に普通株式を100,000で発行し、配当30,000を支払い、銀行借入金の元本50,000を返済し、設備を80,000で購入した。財務活動によるキャッシュ・フローはいくらか。',c:['$20,000','$(60,000)','$100,000','$50,000'],a:0,ex:'財務活動は 100,000 − 30,000 − 50,000 = 20,000。設備の購入は投資活動である。'}]});
+
+ADD('u04',{moresecs:[
+S('希薄化後EPSの総合例（潜在株式が複数ある場合）',
+PR(`潜在株式が複数あるときは、それぞれの<b>増分EPS</b>（分子の増加 ÷ 分母の増加）を計算し、<b>小さい順</b>（最も希薄化する順）に1つずつ加えていく。加えた結果EPSが上がる段階で止め、それ以降の証券は逆希薄化として除く。オプションは分子が増えないので増分EPSはゼロで、通常は最初に加える。`),
+EX('オプション・転換社債・転換優先株式',
+ `純利益1,000,000、優先配当（転換優先株式）80,000、普通株式の加重平均400,000株。オプションの自己株式法による増加10,000株。転換社債の税引後利息60,000（50,000株に転換）。転換優先株式は40,000株に転換。`,
+ TB(['証券','分子の増加','分母の増加','増分EPS'],[['オプション','0','10,000','0.00'],['転換社債','60,000','50,000','1.20'],['転換優先株式','80,000','40,000','2.00']],[1,2,3]),
+ CALC(`Basic EPS = (1,000,000 − 80,000) ÷ 400,000 = 2.30
++ オプション   : 920,000 ÷ 410,000 = 2.24（下がる → 含める）
++ 転換社債     : 980,000 ÷ 460,000 = 2.13（下がる → 含める）
++ 転換優先株式 : 1,060,000 ÷ 500,000 = 2.12（下がる → 含める）
+Diluted EPS = 2.12`),
+ FIG(gbars(['Basic','+オプション','+転換社債','+転換優先'],[{n:'EPS',c:'a',v:[2.30,2.24,2.13,2.12],f:v=>v.toFixed(2)}],{h:170,max:2.6,label:'希薄化の順番'}),'増分EPSが小さい順に加える。途中でEPSが上がる証券が出たら、そこで止める')),
+TIP(`転換優先株式を転換したと仮定すると、優先配当は支払わないことになるので、分子から差し引いていた優先配当を<b>足し戻す</b>。転換社債は利息を<b>税引後</b>で足し戻す。逆希薄化で除いた証券も、その存在は注記で開示する。`))],
+qs:[
+{q:'Net income is $1,000,000 and weighted-average common shares are 400,000. Convertible bonds, if converted, would add $60,000 of after-tax interest and 50,000 shares. There are no other potential common shares. What is diluted EPS?',ja:'純利益1,000,000、普通株式の加重平均400,000株。転換社債を転換すると、税引後利息60,000が加わり50,000株増える。ほかに潜在株式はない。希薄化後EPSはいくらか。',c:['$2.50','$2.36','$2.22','$2.65'],a:1,ex:'Basic EPS 2.50。増分EPS 60,000 ÷ 50,000 = 1.20はBasicより小さいので希薄化する。(1,000,000 + 60,000) ÷ 450,000 = 2.36。'},
+{q:'In computing diluted EPS using the if-converted method for convertible preferred stock, the numerator is adjusted by:',ja:'転換優先株式に転換仮定法を適用して希薄化後EPSを計算する際、分子はどう調整するか。',c:['Adding back after-tax interest','Adding back the preferred dividends deducted in basic EPS','Subtracting the preferred dividends','No adjustment'],a:1,ex:'転換を仮定すると優先配当は発生しないので、Basic EPSで差し引いた優先配当を足し戻す。税引後利息の足し戻しは転換社債の場合である。'},
+{q:'Potential common shares that would increase EPS if included are:',ja:'含めるとEPSが増加する潜在株式はどう扱うか。',c:['Included in diluted EPS','Excluded from diluted EPS but disclosed','Included in basic EPS','Reported as treasury stock'],a:1,ex:'逆希薄化（antidilutive）の証券は希薄化後EPSの計算から除く。ただし、将来希薄化しうる証券として注記で開示する。'},
+{q:'When a company has several potentially dilutive securities, they are included in diluted EPS in what order?',ja:'希薄化しうる証券が複数あるとき、希薄化後EPSにはどの順番で含めるか。',c:['In order of issuance date','From the largest to the smallest number of shares','From the most dilutive (lowest incremental EPS) to the least dilutive','All at once, regardless of effect'],a:2,ex:'増分EPSの小さい順（最も希薄化する順）に1つずつ加え、EPSが上がる段階で止める。'}]});
+
+ADD('u05',{moresecs:[
+S('取得後の連結: 公正価値修正の償却と非支配持分',
+PR(`取得日に子会社の資産を公正価値に修正した差額は、取得後の連結でも引き継がれる。修正した資産が償却資産なら追加の減価償却費が、棚卸資産なら販売時に追加の売上原価が発生する。これらは連結上の子会社の利益を減らし、<b>非支配持分に配分する利益</b>にも影響する。`),
+EX('取得1年目の連結純利益の配分',
+ `親会社Pは子会社Sの80%を保有する。取得日に、建物が公正価値より50,000過小（残存耐用年数10年）、棚卸資産が20,000過小（当期中にすべて販売）だった。Sの個別の純利益は200,000である。`,
+ FIG(wf([{l:'Sの個別\n純利益',v:200000,t:'s'},{l:'建物の\n追加償却',v:-5000},{l:'棚卸資産\nの修正',v:-20000},{l:'修正後の\n利益',t:'e'}],{min:150000,max:210000,label:'修正後の子会社利益'}),'修正後の子会社利益 175,000（縦軸は150,000から始まる）'),
+ CALC(`修正後の子会社利益 = 200,000 − 5,000 − 20,000 = 175,000
+NCIに帰属する純利益 = 175,000 × 20% = 35,000
+（建物の修正は2年目以降も毎年5,000ずつ償却が続く）`)),
+TIP(`のれんは公開企業では償却しないので、この調整には含めない。なお、NCIの残高は「取得日のNCIの公正価値 + NCIに帰属する利益 − NCIへの配当」で毎期更新される。`))],
+qs:[
+{q:'A subsidiary that is 80% owned reports net income of $200,000. On the acquisition date, a building was undervalued by $50,000 with a 10-year remaining life. What net income is attributable to the noncontrolling interest this year?',ja:'80%子会社の純利益は200,000。取得日に建物が50,000過小で、残存耐用年数は10年。当期の非支配持分に帰属する純利益はいくらか。',c:['$40,000','$39,000','$35,000','$41,000'],a:1,ex:'修正後の子会社利益 = 200,000 − 50,000 ÷ 10 = 195,000。NCIはその20%で39,000。'},
+{q:'In consolidation, a $50,000 receivable of the parent from its subsidiary should be:',ja:'連結において、親会社の子会社に対する債権50,000はどう処理するか。',c:['Eliminated in full against the subsidiary\'s payable','Eliminated only to the extent of the parent\'s ownership','Reported as a related party receivable','Reclassified to equity'],a:0,ex:'グループ内の債権債務は、持分比率にかかわらず全額を相殺消去する。'},
+{q:'Unrealized intercompany profit on sales from a subsidiary to its parent (upstream) is eliminated and allocated:',ja:'子会社から親会社への販売（upstream）の未実現利益は、消去したうえでどう配分するか。',c:['Entirely to the controlling interest','Entirely to the noncontrolling interest','Proportionately to the controlling and noncontrolling interests','Not eliminated'],a:2,ex:'upstreamの未実現利益は、子会社の利益に含まれるので、親会社株主とNCIに持分比率で負担させる。downstreamは全額を親会社株主が負担する。'},
+{q:'A parent increases its ownership in a subsidiary from 80% to 90% while retaining control. The difference between the price paid and the carrying amount of the NCI acquired is:',ja:'親会社が支配を維持したまま子会社の持分を80%から90%に増やした。支払額と取得したNCIの帳簿価額の差額はどう処理するか。',c:['Recognized as a gain or loss in net income','Recorded as goodwill','Recognized in equity (additional paid-in capital)','Deferred and amortized'],a:2,ex:'支配を維持したまま持分が変動する取引は資本取引であり、損益もののれんも計上せず、差額は資本剰余金（APIC）で調整する。'}]});
+
+ADD('u06',{moresecs:[
+S('NFPのキャッシュ・フローと寄付基金（endowment）',
+PR(`NFPのキャッシュ・フロー計算書の区分は営利企業とほぼ同じだが、NFP特有の論点がある。<b>長期的な目的（建物の取得、寄付基金の元本など）に使途を限定された現金の寄付</b>は、営業活動ではなく<b>財務活動</b>の収入とする。資金を外部から集める取引という性質が、株式の発行に近いためである。`),
+FIG(cols([{h:'営業活動',c:'a',items:['制約なしの寄付','会費・事業収入','職員への支払']},{h:'投資活動',c:'b',items:['設備の購入','投資証券の売買']},{h:'財務活動',c:'g',items:['長期目的に限定\nされた寄付','寄付基金の\n元本の寄付','借入れ・返済']}],{fs:10,label:'NFPのキャッシュ・フロー区分'}),'2025年版Blueprintでは、NFPについて直接法を前提とする記述が削除されている（Becker）'),
+TB(['寄付基金の種類','純資産の区分'],[['寄付者が元本の永久維持を求めた基金（perpetual）','With donor restrictions'],['一定期間後に使える基金（term endowment）','With donor restrictions（期間満了まで）'],['理事会が自ら基金に指定した資金（board-designated, quasi-endowment）','Without donor restrictions']]),
+TIP(`寄付者の制約がある寄付基金の運用益は、州法（UPMIFA）に基づき理事会が支出を決める（appropriate）までは、制約ありの純資産として扱うのが原則である。`))],
+qs:[
+{q:'An NFP receives a $500,000 cash gift that the donor restricts to construction of a new building. In the statement of cash flows, the receipt is reported as:',ja:'NFPが新しい建物の建設に使途を限定された現金500,000の寄付を受け取った。キャッシュ・フロー計算書ではどう報告するか。',c:['An operating activity','An investing activity','A financing activity','A noncash activity'],a:2,ex:'長期的な目的に使途を限定された現金の寄付は、財務活動の収入として報告する。'},
+{q:'Resources that an NFP\'s board designates to function as an endowment are reported as:',ja:'NFPの理事会が寄付基金として扱うと指定した資金は、どの純資産として報告するか。',c:['Net assets with donor restrictions','Net assets without donor restrictions','A liability','Temporarily restricted net assets'],a:1,ex:'理事会の指定は寄付者の制約ではないので、制約なしの純資産である（quasi-endowment）。'},
+{q:'An NFP records a multi-year unconditional promise to give at present value. Subsequent accretion of the discount is reported as:',ja:'NFPは複数年にわたる無条件の寄付の約束を現在価値で計上した。その後の割引の巻き戻しはどう報告するか。',c:['Interest income','Contribution revenue','A reduction of fundraising expense','Other comprehensive income'],a:1,ex:'寄付の約束の割引の巻き戻しは、受取利息ではなく寄付収益として計上する。'},
+{q:'Under UPMIFA, investment gains on a donor-restricted endowment fund are generally classified, until appropriated for expenditure, as:',ja:'UPMIFAのもとで、寄付者の制約がある寄付基金の運用益は、支出が決定されるまで一般にどう区分するか。',c:['Net assets without donor restrictions','Net assets with donor restrictions','Deferred revenue','A liability to the donor'],a:1,ex:'寄付者の制約がある寄付基金の運用益は、理事会が支出を決めるまで制約ありの純資産として扱う。'}]});
+
+</script>
+<script>
+"use strict";
+/* ===== 既存単元の深掘り（u07〜u12） ===== */
+ADD('u07',{moresecs:[
+S('基金間の取引と公営企業基金の要件',
+PR(`政府の基金同士の取引（interfund activity）は、性質によって4種類に分かれ、処理が違う。外部との取引と同じように扱うものと、資金の移し替えにすぎないものを見分けることが要点である。`),
+FIG(cols([{h:'相互的（交換）',c:'a',items:['基金間の貸借\n（返済予定あり）\nDue to / Due from','サービスの提供と利用\n（市価相当で売買）\n収益・支出として計上']},{h:'非相互的（移し替え）',c:'b',items:['振替（transfers）\n返済なし\nOther financing\nsources / uses','費用の立替の返還\n（reimbursements）\n支出を付け替える']}],{fs:9.5,label:'基金間取引の4分類'}),'例: 一般基金が水道事業（公営企業基金）に水道料金を払うのは「サービスの提供と利用」である'),
+TB(['取引','一般基金','相手の基金'],[['公営企業基金に水道料金を支払う','Expenditure','Revenue（公営企業基金）'],['債務返済基金に元利返済の資金を送る','Transfers out（OFU）','Transfers in（OFS）'],['特別収入基金に短期で資金を貸す','Due from（資産）','Due to（負債）'],['他の基金が立て替えた費用を返す','支出を計上','立替時の支出を取り消す']]),
+H4('公営企業基金を使わなければならない場合'),
+PR(`料金を取る事業でも、次のいずれかに当たれば公営企業基金（enterprise fund）で会計しなければならない。①事業の純収入（料金収入）だけを担保に借り入れた債務がある、②法令で料金により費用（資本費を含む）を回収することが求められている、③料金を費用の回収を目的に設定する方針がある。`),
+TIP(`期末に残った予約（encumbrance）は負債ではない。基金残高の区分（restricted、committed、assigned）のいずれかで表示し、必要に応じて注記する。`))],
+qs:[
+{q:'A city\'s general fund pays its water utility enterprise fund for water used by city offices. How is the payment reported in the general fund?',ja:'市の一般基金が、市役所の水道使用料を水道事業の公営企業基金に支払った。一般基金ではどう報告するか。',c:['As an expenditure','As a transfer out','As a due to other funds','As a reduction of revenue'],a:0,ex:'市価相当で行う基金間のサービスの提供と利用は、外部との取引と同じく、一般基金は支出、公営企業基金は収益として報告する。'},
+{q:'The general fund sends cash to the debt service fund to pay principal and interest on general obligation bonds. The general fund reports:',ja:'一般基金が、一般財源債の元利返済のために債務返済基金へ現金を送った。一般基金はどう報告するか。',c:['An expenditure for debt service','A transfer out (other financing use)','A loan receivable from the debt service fund','A reduction of fund balance with no entry'],a:1,ex:'返済予定のない資金の移し替えは振替（transfers）であり、送る側はOther financing uses、受ける側はOther financing sourcesとして報告する。'},
+{q:'An activity must be reported as an enterprise fund if:',ja:'ある事業を公営企業基金で報告しなければならないのはどの場合か。',c:['It receives any user fees','It is financed with debt secured solely by a pledge of the net revenues from fees','It serves only other departments of the government','Its expenditures exceed $1 million'],a:1,ex:'料金収入だけを担保にした債務がある場合は、公営企業基金が必要である。政府内部の部署へのサービスは内部サービス基金になる。'},
+{q:'In a governmental fund, encumbrances outstanding at year-end are reported as:',ja:'政府型基金で、期末に残っている予約（encumbrance）はどう報告するか。',c:['Liabilities','Expenditures of the current year','Part of restricted, committed, or assigned fund balance, as appropriate','Deferred inflows of resources'],a:2,ex:'予約は負債でも支出でもない。資源の性質に応じて、基金残高のrestricted、committed、assignedのいずれかに含めて表示する。'}]});
+
+ADD('u08',{moresecs:[
+S('受取手形の割引（discounting）',
+PR(`受取手形を満期前に銀行に持ち込み、割り引いて現金化することがある。銀行は満期に受け取る金額（<b>満期価額</b> = 元本 + 満期までの利息）から、割引期間の割引料を差し引いて現金を支払う。2級の手形の割引と同じ考え方だが、利付手形では満期価額を基準に計算する点に注意する。`),
+EX('利付手形の割引',
+ `1月1日に受け取った6か月・年利10%の手形10,000ドルを、3月1日に年12%で銀行に割り引いた。`,
+ FIG(tl([{a:'振出 1/1',b:'元本\n10,000'},{a:'割引 3/1',b:'受取\n10,080',c:'b'},{a:'満期 7/1',b:'満期価額\n10,500',c:'g'}],{bands:[{f:1,t:2,c:'r',l:'割引期間 4か月'}],fs:10,label:'手形の割引'}),'割引料は満期価額に銀行の割引率と割引期間を掛けて計算する'),
+ CALC(`満期価額   = 10,000 + 10,000 × 10% × 6/12 = 10,500
+割引料     = 10,500 × 12% × 4/12 = 420
+受取額     = 10,500 − 420 = 10,080
+割引時の簿価 = 10,000 + 経過利息 10,000 × 10% × 2/12 = 10,167
+割引による損失 = 10,167 − 10,080 = 87`)),
+TIP(`償還請求権付き（with recourse）の割引は、売却の要件（単元のファクタリングの節）を満たさなければ担保付借入れとして処理する。売却として処理しても、手形が不渡りになった場合の偶発債務を注記する。`))],
+qs:[
+{q:'A $10,000, 6-month, 10% note receivable dated January 1 is discounted at a bank on March 1 at 12%. What cash proceeds does the company receive?',ja:'1月1日付、6か月、年利10%の受取手形10,000を、3月1日に年12%で銀行に割り引いた。受け取る現金はいくらか。',c:['$10,000','$10,080','$10,500','$9,580'],a:1,ex:'満期価額 10,500。割引料 10,500 × 12% × 4/12 = 420。受取額 10,500 − 420 = 10,080。'},
+{q:'A previously written-off account receivable is collected under the allowance method. The entries to reinstate and collect the account have what effect on credit loss expense?',ja:'引当金法で、以前に貸倒処理した売掛金を回収した。復活と回収の仕訳は貸倒引当金繰入（費用）にどう影響するか。',c:['Increase','Decrease','No effect','Increase by twice the amount'],a:2,ex:'売掛金を復活させ（Dr 売掛金 / Cr 貸倒引当金）、回収する（Dr 現金 / Cr 売掛金）。費用は動かず、引当金が増える。'},
+{q:'A compensating balance that is legally restricted and relates to a long-term borrowing arrangement should be reported as:',ja:'法的に引出しが制限され、長期の借入契約に関連する拘束預金は、どう報告するか。',c:['Cash and cash equivalents','A noncurrent asset, separately from cash','A reduction of the long-term debt','A current liability'],a:1,ex:'長期の借入れに関連して引出しが制限された預金は、現金から区分し、非流動資産として表示する。'},
+{q:'Which method of estimating credit losses focuses on the net realizable value of receivables on the balance sheet?',ja:'貸倒れの見積方法のうち、貸借対照表上の売掛金の回収可能額に焦点を当てるものはどれか。',c:['Percentage-of-sales method','Aging-of-receivables method','Direct write-off method','Cash basis method'],a:1,ex:'年齢調べ（aging）は、期末に必要な引当金残高を求める貸借対照表アプローチである。売上高基準は当期の費用を求める損益計算書アプローチである。'}]});
+
+ADD('u09',{moresecs:[
+S('ドルバリューLIFO',
+PR(`個々の品目ごとにLIFOの層を管理するのは手間がかかる。<b>ドルバリューLIFO</b>は、在庫を金額（ドル）の塊として扱い、物価指数で物価の変動を取り除いてから、数量の増減（層の増減）を判定する方法である。`),
+CALC(`① 期末在庫（当期の原価）÷ 当期の物価指数 = 基準年価格の期末在庫
+② 基準年価格で前年と比べ、増えた分が新しい層
+③ 新しい層 × 当期の物価指数 = その層のLIFO原価
+④ 期末のドルバリューLIFO = 過去の層 + 新しい層`),
+EX('2年目のドルバリューLIFO',
+ `基準年（Year 1）の期末在庫は100,000ドル（物価指数1.00）。Year 2の期末在庫は当期の原価で132,000ドル、物価指数は1.10。`,
+ CALC(`基準年価格の期末在庫 = 132,000 ÷ 1.10 = 120,000
+新しい層（基準年価格）= 120,000 − 100,000 = 20,000
+新しい層のLIFO原価   = 20,000 × 1.10 = 22,000
+Year 2 のドルバリューLIFO = 100,000 + 22,000 = 122,000`),
+ FIG(sbar([{t:'Year 2 の期末在庫（ドルバリューLIFO） 122,000',segs:[{v:100000,c:'n',i:'基準層 100,000（指数1.00）'},{v:22000,c:'a',l:'Year 2 の層\n22,000'}]}],{label:'ドルバリューLIFOの層'}),'当期の原価132,000との差10,000は、物価上昇の分であり、LIFOでは在庫に含めない')),
+TIP(`基準年価格の在庫が前年より<b>減った</b>場合は、最も新しい層から取り崩す。取り崩した層は、その層ができた年の物価指数で評価されている。`))],
+qs:[
+{q:'Base-year dollar-value LIFO inventory is $100,000 (index 1.00). At the end of Year 2, inventory at current cost is $132,000 and the price index is 1.10. What is ending inventory under dollar-value LIFO?',ja:'ドルバリューLIFOの基準年の在庫は100,000（指数1.00）。Year 2末の在庫は当期の原価で132,000、物価指数は1.10。ドルバリューLIFOによる期末在庫はいくらか。',c:['$132,000','$120,000','$122,000','$110,000'],a:2,ex:'基準年価格 132,000 ÷ 1.10 = 120,000。新しい層 20,000 × 1.10 = 22,000。100,000 + 22,000 = 122,000。'},
+{q:'Under the lower of cost or net realizable value rule, net realizable value is:',ja:'低価法（LCNRV）における正味実現可能価額（NRV）とは何か。',c:['Current replacement cost','Estimated selling price less reasonably predictable costs of completion, disposal, and transportation','Selling price less a normal profit margin','Original cost less depreciation'],a:1,ex:'NRVは、見積売価から完成・処分・輸送に要する合理的に予測できる費用を差し引いた額である。再調達原価はLCMのmarketの原則値である。'},
+{q:'Goods shipped on consignment are held by the consignee at year-end. In whose inventory should the goods be included?',ja:'委託販売で出荷した商品が、期末に受託者のもとにある。誰の在庫に含めるか。',c:['The consignee\'s','The consignor\'s','Neither, until sold','Both, split equally'],a:1,ex:'委託品の所有権は販売されるまで委託者にあるため、委託者の在庫に含める。'},
+{q:'Freight-in on purchases of merchandise and freight-out on deliveries to customers are reported, respectively, as:',ja:'商品の仕入運賃（freight-in）と顧客への発送運賃（freight-out）は、それぞれどう報告するか。',c:['Inventory cost; selling expense','Selling expense; inventory cost','Both as inventory cost','Both as selling expense'],a:0,ex:'仕入運賃は販売可能な状態にするための支出なので棚卸資産の原価に含め、発送運賃は販売費とする。'}]});
+
+ADD('u10',{moresecs:[
+S('天然資源の減耗償却と総合償却',
+PR(`鉱山や油田などの天然資源は、採掘した量に応じて原価を配分する。これを<b>減耗償却（depletion）</b>という。減耗償却の基礎は「取得原価 + 開発費 + 採掘後の原状回復費（資産除去債務） − 残存価額」であり、推定埋蔵量で割って単位当たりの減耗率を求める。`),
+EX('鉱山の減耗償却',
+ `鉱山の取得原価5,000,000ドル、開発費1,000,000ドル、残存価額はゼロ。推定埋蔵量は2,000,000トンで、当期に300,000トンを採掘し、250,000トンを販売した。`,
+ CALC(`減耗率 = (5,000,000 + 1,000,000) ÷ 2,000,000トン = 3.00 / トン
+当期の減耗償却 = 300,000 × 3.00 = 900,000
+売上原価に含める額 = 250,000 × 3.00 = 750,000
+期末の棚卸資産に含める額 = 50,000 × 3.00 = 150,000`),
+ FIG(sbar([{t:'当期の減耗償却 900,000 の行き先',segs:[{v:750000,c:'a',i:'売上原価 750,000'},{v:150000,c:'b',l:'在庫\n150,000'}]}],{label:'減耗償却の配分'}),'減耗償却はまず採掘した資源（棚卸資産）の原価になり、販売した分だけが費用になる')),
+H4('総合償却（composite / group method）'),
+PR(`似た資産をまとめて1つの平均耐用年数・平均償却率で償却する方法である。個々の資産を除却しても<b>損益を認識せず</b>、取得原価と受取額の差額は減価償却累計額で吸収する。`),
+TIP(`埋蔵量の見積りを変更したときは、見積りの変更として将来に向けて処理する。残りの減耗償却の基礎を、見直した残りの埋蔵量で割って新しい減耗率を求める。`))],
+qs:[
+{q:'A mine cost $5,000,000 plus $1,000,000 of development costs, with no residual value. Estimated reserves are 2,000,000 tons, and 300,000 tons were extracted this year. What is depletion for the year?',ja:'鉱山の取得原価5,000,000と開発費1,000,000、残存価額なし。推定埋蔵量は2,000,000トンで、当期に300,000トンを採掘した。当期の減耗償却はいくらか。',c:['$750,000','$900,000','$600,000','$1,000,000'],a:1,ex:'減耗率 6,000,000 ÷ 2,000,000 = 3.00/トン。300,000 × 3.00 = 900,000。'},
+{q:'Under the composite depreciation method, when an asset is retired before the end of its useful life:',ja:'総合償却で、資産を耐用年数の途中で除却した場合はどうするか。',c:['A gain or loss is recognized','No gain or loss is recognized; the difference is charged to accumulated depreciation','The composite rate is recalculated retrospectively','The asset is written up to fair value'],a:1,ex:'総合償却では個々の資産の除却で損益を認識せず、原価と受取額の差額を減価償却累計額で調整する。'},
+{q:'Ordinary repairs and maintenance that keep an asset in normal operating condition should be:',ja:'資産を通常の稼働状態に保つための日常的な修繕・保守費はどう処理するか。',c:['Capitalized and depreciated','Expensed as incurred','Added to accumulated depreciation','Deferred and amortized over five years'],a:1,ex:'日常的な修繕は資産の効用を高めないので、発生時の費用とする（収益的支出）。'},
+{q:'When an asset retirement obligation is initially recognized, the entity:',ja:'資産除去債務を当初認識するとき、企業はどう処理するか。',c:['Expenses the present value of the obligation','Increases the carrying amount of the related asset by the same amount as the liability','Records only a note disclosure','Records the undiscounted amount as a liability'],a:1,ex:'将来の除去費用の現在価値を負債に計上し、同額を関連する資産の原価に加える。資産側は減価償却し、負債側は時の経過で利息相当額（accretion expense）を計上する。'}]});
+
+ADD('u11',{moresecs:[
+S('投資の分類変更と売却',
+PR(`債券投資の保有目的が変わった場合は、分類を変更する（transfer）。変更は<b>公正価値</b>で行い、その時点の未実現損益の扱いが、変更前と変更後の分類の組合せで決まる。売買目的（Trading）への・からの変更はまれとされる。`),
+TB(['分類の変更','未実現損益の扱い'],[['HTM → AFS','変更日の未実現損益をOCIに計上'],['AFS → Trading','AOCIに累積した未実現損益を直ちに純利益に振り替える'],['Trading → AFS / HTM','既に純利益に計上済みなので振替なし（戻さない）'],['AFS → HTM','AOCIの残高は満期までの期間にわたり償却する']]),
+FIG(flowV([{t:'AFS債券を売却する'},{t:'売却価額 − 償却原価 = 実現損益\n→ 純利益',c:'a'},{t:'AOCIに累積していた未実現損益を取り崩す\n（組替調整 → OCI）',c:'b'}],{fs:10,label:'AFS債券の売却'}),'実現損益は「公正価値の簿価」ではなく「償却原価」と比べて計算する'),
+EX('AFS債券の売却',`償却原価98,000、前期末の公正価値（帳簿価額）101,000のAFS債券を102,000で売却した（AOCIには3,000の未実現益がある）。実現益は102,000 − 98,000 = 4,000で純利益に計上し、AOCIの3,000を組替調整でOCIから差し引く。`),
+TIP(`持分法の投資先が損失を出し続け、投資勘定がゼロになった場合は、原則として持分法の適用を停止し、それ以上の損失は認識しない。ただし投資先の債務を保証しているなど追加の支援義務があれば、損失の認識を続ける。`))],
+qs:[
+{q:'An available-for-sale debt security with an accumulated unrealized holding gain of $8,000 in AOCI is transferred to the trading category. At the date of transfer, the $8,000 is:',ja:'AOCIに8,000の未実現保有利得が累積しているAFS債券を、売買目的に分類変更した。変更日にこの8,000はどう処理するか。',c:['Left in AOCI until the security is sold','Recognized immediately in net income','Amortized over the remaining life of the security','Reversed against the security\'s carrying amount'],a:1,ex:'AFSから売買目的への変更では、AOCIに累積した未実現損益を直ちに純利益に振り替える。'},
+{q:'An AFS debt security with an amortized cost of $98,000 is sold for $102,000. What realized gain is reported in net income?',ja:'償却原価98,000のAFS債券を102,000で売却した。純利益に計上する実現益はいくらか。',c:['$1,000','$3,000','$4,000','$102,000'],a:2,ex:'実現益は売却価額と償却原価の差 102,000 − 98,000 = 4,000。AOCIに残っていた未実現益は組替調整でOCIから差し引く。'},
+{q:'An equity-method investee incurs losses that reduce the investor\'s investment account to zero. The investor has no obligation to fund further losses. Additional losses are:',ja:'持分法の投資先の損失で、投資家の投資勘定がゼロになった。投資家に追加の支援義務はない。それ以上の損失はどう扱うか。',c:['Recognized as a liability','Not recognized; the equity method is suspended','Recognized in other comprehensive income','Recorded as a reduction of retained earnings'],a:1,ex:'追加の支援義務がなければ、投資勘定がゼロになった時点で持分法の適用を停止し、それ以上の損失は認識しない。投資先が利益に転じたら、未認識の損失を相殺した後で再開する。'},
+{q:'Dividends received on equity securities measured at fair value through net income (no significant influence) are reported as:',ja:'公正価値で測定し変動を純利益に計上する持分証券（重要な影響力なし）から受け取った配当は、どう報告するか。',c:['A reduction of the investment','Dividend income in net income','Other comprehensive income','A direct credit to retained earnings'],a:1,ex:'重要な影響力がない株式の配当は受取配当金として純利益に計上する。投資勘定を減らすのは持分法の場合である。'}]});
+
+ADD('u12',{moresecs:[
+S('企業結合で認識する無形資産',
+PR(`企業結合では、被取得企業の無形資産のうち、<b>識別可能</b>なものをのれんと区別して公正価値で計上する。識別可能とは、①契約その他の法的権利から生じる（contractual-legal）、または②企業から分離して売却・譲渡できる（separable）、のどちらかを満たすことである。`),
+FIG(dchain([{q:'契約その他の法的権利から\n生じるか（特許、商標、ライセンス）',y:'のれんと区別\nして計上',yc:'g'},{q:'企業から分離して売却・\n譲渡できるか（顧客リストなど）',y:'のれんと区別\nして計上',yc:'g'}],{t:'のれんに含める\n（例: 熟練した従業員の集団）',c:'r'},{label:'無形資産の識別'}),'熟練した従業員の集団（assembled workforce）は、契約上の権利でも分離可能でもないため、のれんに含まれる'),
+TB(['項目','企業結合での処理'],[['顧客リスト、受注残','識別可能（分離可能・契約）なので計上'],['商標（更新が容易）','計上し、耐用年数を確定できなければ償却しない'],['仕掛中の研究開発（IPR&amp;D）','耐用年数を確定できない無形資産として計上し、完成・中止まで償却しない'],['熟練した従業員の集団','のれんに含める']]),
+TIP(`企業結合ではなく、個別に購入したIPR&amp;Dは、他の用途がなければ取得時に研究開発費として費用処理する。同じIPR&amp;Dでも、企業結合か個別の取得かで処理が異なる点が問われる。`))],
+qs:[
+{q:'In a business combination, the value of an acquiree\'s assembled workforce is:',ja:'企業結合において、被取得企業の熟練した従業員の集団の価値はどう扱うか。',c:['Recognized as a separate intangible asset','Included in goodwill','Expensed as compensation','Recognized as a prepaid asset'],a:1,ex:'熟練した従業員の集団は、契約上の権利でも分離可能でもないため識別可能ではなく、のれんに含める。'},
+{q:'In-process research and development acquired in a business combination is initially:',ja:'企業結合で取得した仕掛中の研究開発（IPR&D）は、当初どう処理するか。',c:['Expensed immediately','Recognized as an indefinite-lived intangible asset until completion or abandonment','Recognized as goodwill','Amortized over five years'],a:1,ex:'企業結合で取得したIPR&Dは、耐用年数を確定できない無形資産として計上し、完成または中止まで償却しない。'},
+{q:'A trademark acquired in a business combination can be renewed indefinitely at little cost and is expected to generate cash flows indefinitely. It should be:',ja:'企業結合で取得した商標は、わずかな費用で無期限に更新でき、無期限にキャッシュ・フローを生むと見込まれる。どう処理するか。',c:['Amortized over 40 years','Amortized over its legal life','Not amortized but tested for impairment at least annually','Expensed at acquisition'],a:2,ex:'耐用年数を確定できない無形資産は償却せず、少なくとも年1回減損テストを行う。'},
+{q:'Legal and incorporation costs incurred to form a new corporation (organization costs) should be:',ja:'新会社の設立のための法務費用・登記費用（創立費）はどう処理するか。',c:['Capitalized and amortized over 15 years','Expensed as incurred','Deducted from common stock','Capitalized as goodwill'],a:1,ex:'創立費や開業費は、発生時に費用処理する。'}]});
+
+</script>
+<script>
+"use strict";
+/* ===== 既存単元の深掘り（u13〜u18） ===== */
+ADD('u13',{moresecs:[
+S('債務の条件変更・ゼロクーポン債・新株予約権付社債',
+PR(`借入金の条件（利率、満期など）を貸手と交渉して変えた場合、それが実質的に新しい借入れなのか、単なる条件の修正なのかを判定する。新しい条件のキャッシュ・フローの現在価値（元の実効金利で割引）が、元の残りのキャッシュ・フローの現在価値と<b>10%以上</b>違えば「実質的に異なる」として、旧債務の消滅（extinguishment）と新債務の発行として処理し、損益を認識する。10%未満なら条件の修正（modification）として、新しい実効金利で将来に向けて処理する。`),
+FIG(dchain([{q:'新旧のキャッシュ・フローの\n現在価値の差は10%以上か\n（元の実効金利で割引）',y:'消滅として処理\n損益を認識',yc:'b'}],{t:'条件の修正として処理（損益なし）\n新しい実効金利で将来に向けて',c:'a'},{label:'債務の条件変更'}),'財務的に困難な借手への譲歩（troubled debt restructuring）は別のルールによる'),
+H4('ゼロクーポン債'),
+PR(`利息を払わず、額面より大きく割り引いて発行する社債である。毎期の利息費用はすべて割引額の償却であり、簿価は満期に向けて額面まで増えていく。実効金利法の考え方は通常の割引社債と同じである。`),
+EX('ゼロクーポン債の利息費用',`額面1,000,000ドル、5年満期のゼロクーポン債を、利回り8%となる680,580ドルで発行した（8%・5年の現価係数0.68058）。1年目の利息費用は680,580 × 8% = 54,446で、現金の支払はないため、全額が簿価に加わる。`),
+H4('新株予約権付社債（分離型）'),
+PR(`社債と、分離して売買できる新株予約権（detachable warrants）を一緒に発行した場合は、払込金額を<b>それぞれの公正価値の比率</b>で配分する。予約権に配分した額は資本剰余金（APIC – warrants）とし、社債の割引額が増える。`))],
+qs:[
+{q:'A borrower and lender modify the terms of a debt instrument. The present value of the cash flows under the new terms differs by 15% from the present value of the remaining cash flows under the original terms. How is the modification accounted for?',ja:'借手と貸手が債務の条件を変更した。新しい条件のキャッシュ・フローの現在価値は、元の条件の残りのキャッシュ・フローの現在価値と15%異なる。どう処理するか。',c:['As a modification, with a new effective interest rate prospectively','As an extinguishment of the old debt and issuance of new debt, with a gain or loss','As a troubled debt restructuring in all cases','No accounting is required'],a:1,ex:'現在価値の差が10%以上なので「実質的に異なる」とされ、旧債務の消滅と新債務の発行として処理し、損益を認識する。'},
+{q:'A five-year, $1,000,000 zero-coupon bond is issued for $680,580 to yield 8%. What is interest expense in Year 1?',ja:'額面1,000,000、5年満期のゼロクーポン債を、利回り8%となる680,580で発行した。1年目の利息費用はいくらか。',c:['$0','$80,000','$54,446','$63,884'],a:2,ex:'利息費用 = 期首簿価 × 実効金利 = 680,580 × 8% = 54,446。現金の支払はなく、全額が割引額の償却として簿価に加わる。'},
+{q:'Bonds are issued with detachable stock warrants. The proceeds are allocated between the bonds and the warrants based on:',ja:'分離型の新株予約権付社債を発行した。払込金額は社債と予約権にどう配分するか。',c:['The face amount of the bonds','Their relative fair values','The par value of the stock','Entirely to the bonds'],a:1,ex:'分離して売買できる予約権が付いている場合は、社債と予約権の公正価値の比率で配分し、予約権分は資本剰余金とする。'},
+{q:'Under U.S. GAAP, debt issuance costs are generally presented as:',ja:'USGAAPで、社債発行費は一般にどう表示するか。',c:['An expense when incurred','A deferred charge (asset)','A direct deduction from the carrying amount of the debt','A reduction of equity'],a:2,ex:'社債発行費は負債の帳簿価額から直接控除し、実効金利法で利息費用として配分する。'}]});
+
+ADD('u14',{moresecs:[
+S('株主資本等変動計算書の作成',
+PR(`株主資本等変動計算書（statement of changes in stockholders' equity）は、株主資本の各構成要素の期首から期末への動きを一覧にする。TBSでは、取引の一覧から表を完成させる問題が出る。各取引がどの列に影響するか、合計が変わるかを押さえる。`),
+EX('株主資本等変動計算書（単位: 千ドル）',
+ TB(['','普通株式','APIC','利益剰余金','AOCI','自己株式','合計'],[['期首残高','100','400','500','20','(50)','970'],['過年度修正（税引後）','','','(15)','','','(15)'],['純利益','','','120','','','120'],['その他の包括利益','','','','10','','10'],['現金配当','','','(40)','','','(40)'],['10%株式配当（時価）','10','140','(150)','','','0'],['自己株式の取得','','','','','(30)','(30)'],['**期末残高','110','540','415','30','(80)','1,015']],[1,2,3,4,5,6]),
+ FIG(wf([{l:'期首',v:970,t:'s'},{l:'過年度\n修正',v:-15},{l:'純利益',v:120},{l:'OCI',v:10},{l:'配当',v:-40},{l:'自己\n株式',v:-30},{l:'期末',t:'e'}],{min:850,max:1080,label:'株主資本の増減'}),'株式配当は列の間の振替なので、合計は変わらない（縦軸は850から始まる）')),
+TIP(`利益剰余金の留保（appropriation）も、株式配当と同じく株主資本の中の振替であり、合計は変わらない。清算配当（liquidating dividend）は、利益剰余金ではなく払込資本（APIC）を減らす。`))],
+qs:[
+{q:'A company with 10,000 shares of $10 par stock outstanding declares a 2-for-1 stock split. After the split:',ja:'額面10ドルの株式10,000株が流通している会社が、2対1の株式分割を行った。分割後はどうなるか。',c:['20,000 shares of $10 par; total par doubles','20,000 shares of $5 par; total par unchanged','10,000 shares of $20 par','20,000 shares of $10 par; retained earnings decreases'],a:1,ex:'株式分割は株数を2倍、1株の額面を半分にするだけで、額面総額も株主資本の合計も変わらず、仕訳は不要である。'},
+{q:'Beginning retained earnings are $500,000. During the year, net income is $120,000, cash dividends declared are $40,000, and a prior period adjustment (net of tax) reduces retained earnings by $15,000. What is ending retained earnings?',ja:'期首利益剰余金500,000。当期の純利益120,000、宣言した現金配当40,000、過年度修正（税引後）による減少15,000。期末の利益剰余金はいくらか。',c:['$580,000','$565,000','$595,000','$545,000'],a:1,ex:'500,000 − 15,000 + 120,000 − 40,000 = 565,000。過年度修正は期首残高を修正する。'},
+{q:'A board of directors appropriates $200,000 of retained earnings for plant expansion. The effect on total stockholders\' equity is:',ja:'取締役会が工場拡張のために利益剰余金200,000を留保した。株主資本の合計への影響はどれか。',c:['Decrease of $200,000','Increase of $200,000','No effect','Decrease, with an equal increase in liabilities'],a:2,ex:'留保は利益剰余金の中で区分を変えるだけで、資産を取り分けるわけではない。株主資本の合計は変わらない。'},
+{q:'A liquidating dividend is recorded as a reduction of:',ja:'清算配当（liquidating dividend）はどの減少として記録するか。',c:['Retained earnings','Additional paid-in capital','Common stock at par','Treasury stock'],a:1,ex:'清算配当は利益の分配ではなく払込資本の払戻しであるため、資本剰余金（APIC）を減らす。'}]});
+
+ADD('u15',{moresecs:[
+S('収益認識の個別論点',
+PR(`5ステップの考え方を、よく出る取引の型に当てはめておく。どれも「いつ顧客が支配を得るか」「何が別個の履行義務か」の判断に帰着する。`),
+FIG(cols([{h:'委託販売',c:'a',items:['委託者は\n受託者が最終顧客に\n販売した時に収益','出荷時には\n収益にしない']},{h:'ライセンス',c:'b',items:['アクセスする権利\n（ブランドなど）\n→ 期間にわたり','使用する権利\n（ソフトなど）\n→ 一時点']},{h:'ギフトカード',c:'g',items:['販売時は\n契約負債','未使用見込み分\n（breakage）は\n使用割合に応じて']}],{fs:9.5,label:'収益認識の個別論点'}),'いずれも、顧客が支配を得る時点を見極めることが出発点である'),
+TB(['論点','処理'],[['請求済未出荷（bill-and-hold）','顧客の要請による保管で、商品が特定・分離され、出荷可能で、他に転用できないなどの要件を満たせば、出荷前でも収益'],['契約の変更（別個の財を独立販売価格で追加）','別の新しい契約として処理'],['顧客のオプション（重要な権利）','将来の割引など、契約がなければ得られない重要な権利は別個の履行義務として取引価格を配分'],['再購入契約（先渡し・コール）','顧客は支配を得ていないため、リースまたは金融取引として処理']]),
+EX('ギフトカードの未使用見込み（breakage）',`100ドルのギフトカードを販売した。過去の実績から10%は使用されないと見込む。顧客が45ドル分を使った時点で、使用された割合（45 ÷ 90 = 50%）に応じて未使用見込み分10ドルの50%（5ドル）も収益に認識する。収益の合計は50ドルとなる。`))],
+qs:[
+{q:'A consignor ships goods to a consignee. When does the consignor generally recognize revenue?',ja:'委託者が受託者に商品を発送した。委託者は一般にいつ収益を認識するか。',c:['When the goods are shipped to the consignee','When the consignee sells the goods to an end customer','When the consignee pays the consignor','At the end of the consignment period'],a:1,ex:'委託品の支配は委託者に残っているため、受託者が最終顧客に販売した時点で収益を認識する。'},
+{q:'A software company grants a customer a license to use its existing software (functional intellectual property) with no significant ongoing updates. Revenue for the license is recognized:',ja:'ソフトウェア会社が、既存のソフトウェアを使用するライセンス（機能的な知的財産、重要な継続的更新なし）を顧客に付与した。ライセンスの収益はいつ認識するか。',c:['Over the license term','At the point in time the customer can use and benefit from the license','When cash is collected','At the end of the license term'],a:1,ex:'使用する権利（right to use）のライセンスは、顧客が使用して便益を得られる時点で一時点の収益とする。ブランドなどアクセスする権利は期間にわたり認識する。'},
+{q:'A retailer sells a $100 gift card and expects 10% breakage based on reliable history. The customer redeems $45. How much total revenue is recognized?',ja:'小売業者が100のギフトカードを販売し、信頼できる実績から10%は使われないと見込む。顧客が45分を使用した。認識する収益の合計はいくらか。',c:['$45','$50','$55','$100'],a:1,ex:'使用見込み額は90。そのうち45（50%）が使用されたので、未使用見込み分10の50%（5）も認識する。45 + 5 = 50。'},
+{q:'A contract is modified to add distinct goods at their standalone selling price. The modification is accounted for as:',ja:'契約を変更し、別個の財を独立販売価格で追加した。この変更はどう処理するか。',c:['A cumulative catch-up adjustment to the original contract','A separate contract','A termination of the original contract','A change in accounting estimate'],a:1,ex:'別個の財を独立販売価格で追加する変更は、元の契約とは別の新しい契約として処理する。'}]});
+
+ADD('u16',{moresecs:[
+S('リース負債の再測定と変動リース料',
+PR(`リース開始後に状況が変わると、リース負債を測り直す（remeasurement）。再測定による負債の増減は、原則として使用権資産で調整する。どの変化で再測定するかを押さえておく。`),
+FIG(flowV([{t:'借手の支配下にある重要な事象\n（例: 大規模な改装で、延長\nオプションの行使が合理的に確実に）'},{t:'リース期間・購入オプションの評価を見直す',c:'b'},{t:'新しい割引率でリース負債を再測定し、\n差額を使用権資産で調整する',c:'a'}],{fs:10,label:'リース負債の再測定'}),'指数・レートに連動するリース料の変動だけでは、原則として再測定しない'),
+TB(['リース料の種類','処理'],[['固定リース料','リース負債に含める'],['指数・レート（CPIなど）に連動','開始日の指数でリース負債に含め、その後の変動分は発生時の費用'],['売上高や使用量に連動','リース負債に含めず、発生時の費用'],['行使が合理的に確実な購入オプション','行使価格をリース負債に含める']]),
+TIP(`ファイナンス・リースの使用権資産の償却期間は、所有権が移転するか、購入オプションの行使が合理的に確実なら<b>資産の耐用年数</b>、そうでなければ<b>リース期間と耐用年数の短い方</b>である。`))],
+qs:[
+{q:'A store lease requires fixed rent of $10,000 per month plus 2% of sales. How is the 2% of sales payment treated?',ja:'店舗のリースは月額固定10,000に加え、売上高の2%の賃料を求める。売上高の2%の支払はどう扱うか。',c:['Included in the lease liability at commencement using expected sales','Expensed as incurred and excluded from the lease liability','Capitalized as part of the right-of-use asset when paid','Recognized as a reduction of revenue'],a:1,ex:'売上高や使用量に連動する変動リース料は、リース負債に含めず、発生時の費用とする。'},
+{q:'Lease payments increase annually based on the consumer price index (CPI). At commencement, the lease liability is measured using:',ja:'リース料は毎年、消費者物価指数（CPI）に連動して増える。開始日のリース負債はどう測定するか。',c:['The CPI expected for each future year','The CPI at the commencement date','The highest CPI over the past five years','Only the first year\'s payment'],a:1,ex:'指数に連動するリース料は、開始日の指数でリース負債に含める。その後の指数の変動による増加分は、発生時の費用とする。'},
+{q:'After commencement, a significant event within the lessee\'s control makes exercise of a renewal option reasonably certain. The lessee should:',ja:'リース開始後、借手の支配下にある重要な事象により、更新オプションの行使が合理的に確実になった。借手はどうするか。',c:['Make no change until the option is exercised','Remeasure the lease liability and adjust the right-of-use asset','Recognize a gain in net income','Reclassify the lease as short-term'],a:1,ex:'リース期間の評価が変わったので、リース負債を新しい割引率で再測定し、差額を使用権資産で調整する。'},
+{q:'Under a finance lease in which ownership transfers to the lessee at the end of the lease, the right-of-use asset is amortized over:',ja:'リース終了時に所有権が借手に移転するファイナンス・リースでは、使用権資産をどの期間で償却するか。',c:['The lease term','The useful life of the underlying asset','The shorter of the lease term and five years','The lessor\'s depreciation period'],a:1,ex:'所有権が移転する（または購入オプションの行使が合理的に確実な）場合は、資産の耐用年数で償却する。それ以外は、リース期間と耐用年数の短い方である。'}]});
+
+ADD('u17',{moresecs:[
+S('実効税率の差異分析',
+PR(`財務諸表の注記では、法定税率で計算した税額と、実際に計上した法人税等の費用との差を説明する（実効税率の差異分析、rate reconciliation）。差の原因は、永久差異、州税、税額控除などであり、一時差異は差の原因にならない（税率が一定なら、繰延税金で相殺されるため）。`),
+EX('法定税率21%から実効税率へ',
+ `税引前利益1,000,000ドル。地方債の受取利息（非課税）50,000、損金不算入の罰金20,000、研究開発の税額控除15,000、州税（連邦税の効果控除後）30,000。`,
+ TB(['項目','税額','税率'],[['法定税率による税額 1,000,000 × 21%','210,000','21.0%'],['地方債の受取利息 50,000 × 21%','(10,500)','(1.05)%'],['罰金 20,000 × 21%','4,200','0.42%'],['研究開発の税額控除','(15,000)','(1.5)%'],['州税（純額）','30,000','3.0%'],['**法人税等の費用','218,700','21.87%']],[1,2]),
+ FIG(wf([{l:'法定\n21%',v:210000,t:'s'},{l:'地方債\n利息',v:-10500},{l:'罰金',v:4200},{l:'税額\n控除',v:-15000},{l:'州税',v:30000},{l:'実効\n21.87%',t:'e'}],{min:180000,max:245000,label:'実効税率の差異'}),'永久差異・税額控除・州税が、法定税率と実効税率の差を生む（縦軸は180,000から始まる）')),
+TIP(`前受収益のように「税務では先に課税され、会計では後で収益になる」項目は、将来減算一時差異として繰延税金資産を生む。逆に、税務の加速償却は将来加算一時差異として繰延税金負債を生む。`))],
+qs:[
+{q:'Pretax income is $1,000,000, including $50,000 of tax-exempt municipal interest. The statutory rate is 21% and there are no other differences. What is the effective tax rate?',ja:'税引前利益1,000,000には非課税の地方債利息50,000が含まれる。法定税率21%で、ほかに差異はない。実効税率はいくらか。',c:['21.00%','19.95%','22.05%','20.50%'],a:1,ex:'税額 = (1,000,000 − 50,000) × 21% = 199,500。実効税率 = 199,500 ÷ 1,000,000 = 19.95%。'},
+{q:'Rent received in advance is taxable when received but is recognized as revenue for book purposes when earned. This creates:',ja:'前受家賃は受取時に課税されるが、会計上は役務提供時に収益となる。これにより何が生じるか。',c:['A deferred tax liability','A deferred tax asset','A permanent difference','No difference'],a:1,ex:'税務で先に課税されるので、将来の税金を減らす効果があり、将来減算一時差異として繰延税金資産を生む。'},
+{q:'Under current federal tax law, a net operating loss arising in tax years beginning after 2017 can generally be:',ja:'現行の連邦税法では、2018年以降の課税年度に生じた欠損金は、一般にどう扱えるか。',c:['Carried back 2 years and forward 20 years','Carried forward indefinitely, limited to 80% of taxable income in each year','Carried forward 5 years with no limitation','Neither carried back nor forward'],a:1,ex:'2018年以降に生じた欠損金は原則として繰戻しできず、期限なく繰り越せるが、各年の控除額は課税所得の80%までに制限される。'},
+{q:'How are deferred tax liabilities classified on a classified balance sheet under U.S. GAAP?',ja:'USGAAPの分類された貸借対照表で、繰延税金負債はどう分類するか。',c:['Current','Noncurrent','Based on the classification of the related asset','Split between current and noncurrent'],a:1,ex:'繰延税金資産・負債はすべて非流動に分類する。同じ納税主体・税務当局の分は相殺して純額で表示する。'}]});
+
+ADD('u18',{moresecs:[
+S('債務保証とコミットメント',
+PR(`<b>債務保証</b>（guarantee）は、他者が債務を払えなかった場合に代わりに払う約束である。保証には、①将来支払う可能性という偶発的な面と、②保証期間中に待機する義務（stand-ready obligation）という面がある。ASC 460は、保証の開始時に、待機する義務の<b>公正価値</b>を負債に計上することを求める。支払の可能性がremoteでも、この負債と注記は必要である。`),
+FIG(cols([{h:'保証の開始時',c:'a',items:['待機義務の\n公正価値を\n負債に計上','可能性がremote\nでも計上する']},{h:'その後',c:'b',items:['保証人が支払う\n可能性が高くなれば\n偶発損失として追加計上','注記: 保証の内容、\n最大支払額']}],{fs:10,label:'債務保証の処理'}),'子会社の債務を親会社が保証する場合などは、公正価値での当初認識の例外がある'),
+H4('コミットメント（契約上の約束）'),
+PR(`<b>解約できない長期の購入契約</b>（unconditional purchase obligation）は、契約時点では資産も負債も計上しないが、内容と今後の支払額を注記する。契約価格より市場価格が下がり、損失が見込まれる場合は、その損失を発生した期に計上する。`),
+EX('購入契約の損失',`来年、原材料を1トン500ドルで10,000トン買う解約不能の契約を結んでいる。期末に市場価格が1トン450ドルに下落し、回復は見込めない。損失（500 − 450）× 10,000 = 500,000を当期に計上し、同額を負債（estimated loss on purchase commitments）とする。`))],
+qs:[
+{q:'A company issues a guarantee of another entity\'s debt in an arm\'s-length transaction. Payment under the guarantee is considered remote. At inception, the guarantor should:',ja:'独立第三者間の取引で、他の企業の債務を保証した。保証に基づく支払の可能性はほとんどない（remote）。保証の開始時に保証人はどうするか。',c:['Make no entry and no disclosure','Disclose the guarantee only','Recognize a liability for the fair value of the stand-ready obligation and disclose the guarantee','Recognize a liability for the maximum potential payment'],a:2,ex:'ASC 460により、保証の開始時に待機する義務の公正価値を負債に計上し、注記する。支払の可能性がremoteでも同じである。'},
+{q:'A company has a noncancelable contract to purchase raw materials next year at $500 per ton. At year-end, the market price falls to $450 per ton and is not expected to recover. The company should:',ja:'翌年に原材料を1トン500で購入する解約不能の契約がある。期末に市場価格が1トン450に下がり、回復は見込めない。企業はどうするか。',c:['Disclose the commitment only','Recognize a loss for the decline in the current period','Recognize the loss when the materials are received','Record the materials as inventory at $450'],a:1,ex:'解約不能の購入契約で損失が見込まれる場合は、損失を当期に計上し、同額を負債とする。'},
+{q:'A company is the plaintiff in a lawsuit and expects to receive a substantial settlement. How should the probable gain be reported?',ja:'企業が訴訟の原告で、多額の和解金を受け取る見込みである。その可能性が高い利得はどう報告するか。',c:['Recognized as a receivable and gain','Recognized in other comprehensive income','Not recognized until realized; may be disclosed','Recognized net of estimated legal costs'],a:2,ex:'偶発利得は実現するまで認識しない。注記での開示はできるが、実現の可能性について誤解を招かないようにする。'},
+{q:'A lawsuit pending at year-end is settled after year-end, but before the statements are issued, for an amount greater than the liability accrued. The company should:',ja:'期末に係争中だった訴訟が、期末日後・財務諸表の発行前に、計上済みの負債より多い金額で和解した。企業はどうするか。',c:['Disclose the settlement only','Adjust the year-end liability to the settlement amount','Record the additional amount in the next year','Make no change'],a:1,ex:'訴訟の原因は期末日に既に存在していたため、修正後発事象として期末の負債を和解額に修正する。'},
+{q:'A loss contingency is reasonably possible and can be estimated. The company should:',ja:'偶発損失の可能性は合理的にある（reasonably possible）程度で、金額は見積もれる。企業はどうするか。',c:['Accrue the loss','Disclose the contingency but not accrue it','Neither accrue nor disclose','Accrue half of the estimate'],a:1,ex:'計上するのはprobableかつ見積可能な場合だけである。reasonably possibleなら注記のみとする。'},
+{q:'Which loss contingency generally requires disclosure even if the likelihood of loss is remote?',ja:'損失の可能性がほとんどない（remote）場合でも、一般に開示が必要な偶発事象はどれか。',c:['A pending lawsuit','A guarantee of another entity\'s debt','Possible future product warranty claims','The risk of uninsured property damage'],a:1,ex:'他の企業の債務の保証は、可能性がremoteでも開示する。その他の偶発損失は、remoteなら原則として開示不要である。'},
+{q:'After year-end, but before the statements are issued, a company issues $5 million of bonds. This event should be:',ja:'期末日後、財務諸表の発行前に、5百万ドルの社債を発行した。この事象はどう扱うか。',c:['Recognized by adjusting the year-end balance sheet','Disclosed in the notes if material, without adjusting the statements','Ignored','Recorded as a prior period adjustment'],a:1,ex:'社債の発行は期末日後に生じた事象であり、財務諸表は修正せず、重要であれば注記で開示する（開示後発事象）。'}]});
+
+</script>
+<script>
+"use strict";
+/* ===== 決算ボス戦のTBS（エリアごとに2問） ===== */
+BOSSTBS={
+I:[
+{type:'tbs',area:'Area I',topic:'Statement of cash flows',title:'Operating cash flows – indirect method',
+ exhibits:[{title:'Selected data for Year 2',text:'Net income: $120,000\nDepreciation expense: $25,000\nGain on sale of equipment: $6,000\nIncrease in accounts receivable: $10,000\nDecrease in inventory: $8,000\nIncrease in accounts payable: $4,000\nCash dividends paid: $30,000\nInterest paid: $9,000'}],
+ question:'Complete the following items for the Year 2 statement of cash flows.',
+ items:[{label:'Net cash provided by operating activities',type:'numeric',answer:141000,tolerance:0},
+  {label:'Classification of cash dividends paid',type:'choice',choices:['Operating','Investing','Financing'],answer:2},
+  {label:'Classification of interest paid',type:'choice',choices:['Operating','Investing','Financing'],answer:0}],
+ explanation:'営業CF = 120,000 + 25,000 − 6,000 − 10,000 + 8,000 + 4,000 = 141,000。売却益は投資活動に含まれるため減算する。USGAAPでは支払配当金は財務活動、支払利息は営業活動である。'},
+{type:'tbs',area:'Area I',topic:'Earnings per share',title:'Basic EPS with a stock split',
+ exhibits:[{title:'Year 1 data',text:'Net income: $600,000\nCumulative preferred dividends for the year: $40,000 (not declared)\nCommon shares outstanding January 1: 200,000\nApril 1: 40,000 shares issued for cash\nOctober 1: 2-for-1 stock split'}],
+ question:'Compute the following for Year 1.',
+ items:[{label:'Preferred dividends deducted in computing basic EPS',type:'numeric',answer:40000,tolerance:0},
+  {label:'Weighted-average common shares outstanding',type:'numeric',answer:460000,tolerance:0},
+  {label:'Basic EPS (round to two decimals)',type:'numeric',answer:1.22,tolerance:0.01}],
+ explanation:'累積的優先株式の当期分40,000は未宣言でも控除する。株式分割は遡及修正: (200,000 + 40,000 × 9/12) × 2 = 460,000株。Basic EPS = (600,000 − 40,000) ÷ 460,000 = 1.22。'}],
+II:[
+{type:'tbs',area:'Area II',topic:'Bonds payable',title:'Bonds issued at a discount',
+ exhibits:[{title:'Bond terms',text:'Issue date: January 1, Year 1\nFace amount: $1,000,000\nStated rate: 5%, paid annually on December 31\nTerm: 5 years\nMarket rate at issuance: 6%\nPV factors at 6% for 5 periods: single sum 0.74726, ordinary annuity 4.21236'}],
+ question:'Using the effective interest method, complete the following. Round to the nearest dollar.',
+ items:[{label:'Issue price of the bonds',type:'numeric',answer:957878,tolerance:2},
+  {label:'Interest expense for Year 1',type:'numeric',answer:57473,tolerance:2},
+  {label:'Carrying amount at December 31, Year 1',type:'numeric',answer:965351,tolerance:3}],
+ explanation:'発行価格 = 1,000,000 × 0.74726 + 50,000 × 4.21236 = 747,260 + 210,618 = 957,878。利息費用 = 957,878 × 6% = 57,473。現金支払50,000との差7,473が割引額の償却で、期末簿価は965,351。'},
+{type:'tbs',area:'Area II',topic:'Inventory',title:'FIFO and LIFO under a periodic system',
+ exhibits:[{title:'Inventory records',text:'Beginning inventory: 200 units at $5\nPurchase 1: 300 units at $6\nPurchase 2: 500 units at $7\nUnits sold during the year: 700\nThe company uses a periodic inventory system.'}],
+ question:'Compute the following.',
+ items:[{label:'Cost of goods sold under FIFO',type:'numeric',answer:4200,tolerance:0},
+  {label:'Ending inventory under LIFO',type:'numeric',answer:1600,tolerance:0},
+  {label:'In a period of rising prices, which method reports higher net income?',type:'choice',choices:['FIFO','LIFO','Both are the same'],answer:0}],
+ explanation:'FIFOの売上原価 = 200×5 + 300×6 + 200×7 = 4,200。LIFOの期末在庫は古い層が残る: 200×5 + 100×6 = 1,600。物価上昇時はFIFOの売上原価が小さく、純利益が大きくなる。'}],
+III:[
+{type:'tbs',area:'Area III',topic:'Income taxes',title:'Current and deferred income taxes',
+ exhibits:[{title:'Year 1 information',text:'Pretax financial income: $400,000\nInterest on municipal bonds (tax-exempt): $20,000\nTax depreciation exceeds book depreciation by: $60,000\nEnacted tax rate for all years: 25%\nNo deferred taxes existed at the beginning of the year.'}],
+ question:'Compute the following for Year 1.',
+ items:[{label:'Taxable income',type:'numeric',answer:320000,tolerance:0},
+  {label:'Current income tax expense',type:'numeric',answer:80000,tolerance:0},
+  {label:'Total income tax expense',type:'numeric',answer:95000,tolerance:0}],
+ explanation:'課税所得 = 400,000 − 20,000（永久差異）− 60,000（一時差異）= 320,000。当期税金 = 320,000 × 25% = 80,000。繰延税金負債 = 60,000 × 25% = 15,000。法人税等の合計 = 95,000。'},
+{type:'tbs',area:'Area III',topic:'Leases',title:'Lessee accounting for a lease',
+ exhibits:[{title:'Lease terms',text:'Commencement: January 1, Year 1\nAnnual payment: $20,000 at the end of each year for 4 years\nLessee\'s discount rate: 6% (PV factor of an ordinary annuity, 4 periods: 3.46511)\nFair value of the equipment: $72,000\nEconomic life of the equipment: 6 years\nNo transfer of ownership or purchase option; the equipment is not specialized.'}],
+ question:'Complete the following. Round to the nearest dollar.',
+ items:[{label:'Lease classification by the lessee',type:'choice',choices:['Finance lease','Operating lease','Short-term lease'],answer:0},
+  {label:'Lease liability at commencement',type:'numeric',answer:69302,tolerance:2},
+  {label:'Interest expense for Year 1',type:'numeric',answer:4158,tolerance:2},
+  {label:'Lease liability at December 31, Year 1',type:'numeric',answer:53460,tolerance:3}],
+ explanation:'リース負債 = 20,000 × 3.46511 = 69,302。現在価値は公正価値の96%で「ほぼすべて」（目安90%）に当たるのでファイナンス・リース（期間は耐用年数の67%で75%に届かない）。利息 = 69,302 × 6% = 4,158。期末の負債 = 69,302 + 4,158 − 20,000 = 53,460。'}]};
+
+</script>
+<script>
+"use strict";
+/* ============ 単元の並び順 ============ */
+const ORDER=['u01','u02','u03','u04','u21','u05','u06','u07','u19','u20','u08','u09','u10','u11','u12','u22','u13','u14','u15','u16','u17','u18','u23','u24'];
+UNITS.sort((a,b)=>{const x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y);});
+
 /* ============ 状態 ============ */
 const QMAP={}, ALLQ=[], TERMS=[];
-UNITS.forEach((u,ui)=>{u.no=ui+1;u.qs.forEach((q,i)=>{q.id=u.id+'q'+(i+1);QMAP[q.id]={q,u};ALLQ.push(q.id);});u.terms.forEach(t=>TERMS.push({en:t[0],ja:t[1],u}));});
+UNITS.forEach((u,ui)=>{u.no=ui+1;_qid(u);u.qs.forEach(q=>{QMAP[q.id]={q,u};ALLQ.push(q.id);});u.terms.forEach(t=>TERMS.push({en:t[0],ja:t[1],u}));});
 const SAMPLE=JSON.parse(document.getElementById('sample-mock').textContent);
 const LS='far-gakushucho-v1';
-let P={lessons:{},q:{},cards:{},results:{},del:{},ts:0};
+const PDEF=()=>({lessons:{},q:{},cards:{},results:{},del:{},ts:0});
+let P=PDEF();
 let MOCKS={};
-let V={tab:'home',unit:null,quiz:null,run:null,result:null,cards:null,imp:null,ask:null};
-let cloud=null, pushT=null, chain=Promise.resolve();
+let V={tab:'home',unit:null,quiz:null,run:null,result:null,imp:null,ask:null,bk:null,mapArea:null,bossIntro:null,boss:null,bres:null};
+const cloud=null;
+function pushProgress(){} function pushMock(){} function dropMock(){}
 
-
-function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LS)||'null');if(r){P=Object.assign(P,r.P||{});MOCKS=r.M||{};}}catch(e){}}
+function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LS)||'null');if(r){P=Object.assign(PDEF(),r.P||{});MOCKS=r.M||{};}}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({P:P,M:MOCKS}));}catch(e){}}
-function setSync(s){const el=$('#sync');if(!el)return;const off=(typeof navigator!=='undefined'&&navigator.onLine===false)?'・オフライン':'';el.textContent=(s==='cloud'?'アカウントに保存':s==='saving'?'保存中…':s==='err'?'保存に失敗（端末には保存済み）':'この端末に保存')+off;}
-function touch(){P.ts=Date.now();saveLocal();if(cloud){setSync('saving');clearTimeout(pushT);pushT=setTimeout(pushProgress,1500);}}
-function pushProgress(){if(!cloud)return;const body={json:JSON.stringify(P),ts:P.ts};chain=chain.then(()=>cloud.doc('progress').set(body)).then(()=>setSync('cloud')).catch(()=>setSync('err'));}
-function pushMock(id){if(!cloud)return;const body={json:JSON.stringify(MOCKS[id]),ts:Date.now()};chain=chain.then(()=>cloud.doc('mock_'+id).set(body)).then(()=>setSync('cloud')).catch(()=>{setSync('err');});}
-function dropMock(id){if(!cloud)return;chain=chain.then(()=>cloud.doc('mock_'+id).delete()).catch(()=>{});}
-function timeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);}
-async function initCloud(){
-  try{
-    if(!window.claude||typeof window.claude.use!=='function')return;
-    const res=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
-    const db=res[0],user=res[1];
-    if(!db||!user)return;
-    const uid=await user.id();
-    if(!uid)return;
-    const col=db.collection('data/users/'+uid);
-    const snap=await timeout(col.get(),10000);
-    let cp=null;const cm={};
-    snap.docs.forEach(d=>{const v=d.data();if(!v||typeof v.json!=='string')return;try{if(d.id==='progress')cp=JSON.parse(v.json);else if(d.id.indexOf('mock_')===0)cm[d.id.slice(5)]=JSON.parse(v.json);}catch(e){}});
-    cloud=col;
-    const localNewer=P.ts>((cp&&cp.ts)||0);
-    if(cp&&!localNewer)P=Object.assign({lessons:{},q:{},cards:{},results:{},del:{},ts:0},cp);
-    const localOnly=[];
-    Object.keys(MOCKS).forEach(id=>{if(!cm[id])localOnly.push(id);});
-    Object.keys(cm).forEach(id=>{MOCKS[id]=cm[id];});
-    Object.keys(P.del||{}).forEach(id=>{if(MOCKS[id]){delete MOCKS[id];dropMock(id);}});
-    saveLocal();
-    localOnly.forEach(id=>{if(MOCKS[id])pushMock(id);});
-    if(localNewer)pushProgress();else setSync('cloud');
-    render();
-  }catch(e){/* 端末保存のまま続行 */}
+function touch(){P.ts=Date.now();saveLocal();}
+
+/* ============ 日付（深夜3時で日付が変わる） ============ */
+const CUT_H=3;
+const keyOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayKey=t=>keyOf(new Date((t||Date.now())-CUT_H*3600e3));
+const keyDate=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]);};
+const addDays=(k,n)=>{const d=keyDate(k);d.setDate(d.getDate()+n);return keyOf(d);};
+const dayDiff=(a,b)=>Math.round((keyDate(b)-keyDate(a))/864e5);
+const weekStart=k=>{const d=keyDate(k);d.setDate(d.getDate()-((d.getDay()+6)%7));return keyOf(d);};
+
+/* ============ ゲームの状態 ============ */
+const RANKS=[['Staff',0],['Senior',1000],['Manager',4000],['Director',10000],['Partner',20000]];
+const IVL=[1,1,3,7,14,30];
+const AREA_BOSS={I:'財務諸表の門番',II:'貸借対照表の番人',III:'取引の審判者'};
+function gdef(){return {v:1,xp:0,goal:10,mode:'daily',wdays:5,freezes:1,frzWeek:'',days:{},srs:{},tsrs:{},badges:{},boss:{},lessonXP:{},exam:'',sound:true,vib:true,theme:'dark',maxCombo:0,best:0,stats:{ans:0,ok:0,mocks:0,mock75:0,early:0},migrated:false};}
+function ensureG(){const d=gdef();P.g=Object.assign(d,P.g||{});P.g.stats=Object.assign(gdef().stats,P.g.stats||{});
+  const g=P.g,t=dayKey();
+  if(!g.migrated){let xp=0;
+    Object.keys(P.q).forEach(id=>{const r=P.q[id];g.srs[id]={b:r.last?1:0,d:t};xp+=(r.ok||0)*10+((r.n||0)-(r.ok||0))*2;g.stats.ans+=r.n||0;g.stats.ok+=r.ok||0;});
+    Object.keys(P.cards).forEach(en=>{g.tsrs[en]={b:1,d:addDays(t,1)};});
+    Object.keys(P.lessons).forEach(id=>{g.lessonXP[id]=1;xp+=30;});
+    g.xp+=xp;g.migrated=true;}
+}
+const dayRec=k=>{const g=P.g;return g.days[k]||(g.days[k]={n:0,ok:0,xp:0,done:false});};
+const okDay=k=>{const d=P.g.days[k];return !!(d&&(d.done||d.frz));};
+function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[1])i=k;});return {i,name:RANKS[i][0],next:RANKS[i+1]||null,cur:RANKS[i][1],lv:Math.floor(xp/500)+1};}
+function weekCount(ws){let c=0;for(let i=0;i<7;i++)if(okDay(addDays(ws,i)))c++;return c;}
+function streakNow(){const g=P.g,t=dayKey();
+  if(g.mode==='weekly'){let ws=weekStart(t),c=0;if(weekCount(ws)<g.wdays)ws=addDays(ws,-7);while(weekCount(ws)>=g.wdays){c++;ws=addDays(ws,-7);}return c;}
+  let k=okDay(t)?t:addDays(t,-1),c=0;while(okDay(k)){c++;k=addDays(k,-1);}return c;}
+function bestStreak(){const ks=Object.keys(P.g.days).filter(okDay).sort();let best=0,run=0,prev=null;ks.forEach(k=>{run=(prev&&dayDiff(prev,k)===1)?run+1:1;best=Math.max(best,run);prev=k;});return best;}
+function applyFreezes(){const g=P.g;if(g.mode!=='daily')return;const t=dayKey();const ks=Object.keys(g.days).filter(okDay).sort();if(!ks.length)return;
+  const last=ks[ks.length-1];const gap=dayDiff(last,t)-1;
+  if(gap>0&&gap<=g.freezes){for(let i=1;i<=gap;i++){const k=addDays(last,i);g.days[k]=Object.assign(g.days[k]||{n:0,ok:0,xp:0,done:false},{frz:true});}g.freezes-=gap;touch();toast('お休み券を'+gap+'枚使い、連続記録を守った');}}
+function unitStars(u){if(!u.qs.length)return 0;let s=0;u.qs.forEach(q=>{const r=P.g.srs[q.id];s+=r?r.b:0;});return Math.round(s/u.qs.length);}
+function readiness(){let s=0;ALLQ.forEach(id=>{const r=P.g.srs[id];s+=r?Math.min(r.b,3)/3:0;});return Math.round(100*s/ALLQ.length);}
+function coverage(){return Math.round(100*ALLQ.filter(id=>P.q[id]).length/ALLQ.length);}
+const dueIds=()=>{const t=dayKey(),g=P.g;return ALLQ.filter(id=>g.srs[id]&&g.srs[id].d<=t).sort((a,b)=>g.srs[a].b-g.srs[b].b||(g.srs[a].d<g.srs[b].d?-1:1));};
+function curStage(){return UNITS.find(u=>!P.lessons[u.id]||unitStars(u)<2)||UNITS[UNITS.length-1];}
+const ivlText=n=>({1:'明日',3:'3日後',7:'1週間後',14:'2週間後',30:'1か月後'}[n]||n+'日後');
+const starHTML=n=>'<span class="stars" aria-label="定着度 '+n+' / 5"><b>'+'★'.repeat(n)+'</b><s>'+'★'.repeat(5-n)+'</s></span>';
+
+/* ============ 効果音・振動・通知 ============ */
+let AC=null;
+function snd(type){if(!P.g||!P.g.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const seq={ok:[[660,.07],[990,.12]],ng:[[196,.2]],combo:[[660,.05],[880,.05],[1175,.12]],goal:[[523,.1],[659,.1],[784,.1],[1047,.3]],up:[[392,.1],[523,.1],[659,.1],[784,.1],[1047,.35]],hit:[[300,.05],[180,.12]],badge:[[880,.08],[1175,.08],[1568,.2]]}[type]||[];
+  let t=AC.currentTime+.01;seq.forEach(([f,d])=>{const o=AC.createOscillator(),gn=AC.createGain();o.type='triangle';o.frequency.value=f;gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(.16,t+.012);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn);gn.connect(AC.destination);o.start(t);o.stop(t+d+.03);t+=d*.92;});}catch(e){}}
+function buzz(p){if(P.g&&P.g.vib&&navigator.vibrate){try{navigator.vibrate(p);}catch(e){}}}
+let toastT=null;
+function toast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3200);}
+
+/* ============ XP・回答の記録 ============ */
+function addXP(n,part){const g=P.g,before=rankOf(g.xp);g.xp+=n;dayRec(dayKey()).xp+=n;const after=rankOf(g.xp);
+  if(after.i>before.i){setTimeout(()=>{snd('up');toast('昇進: '+after.name+' になった');},400);}return n;}
+function checkGoal(){const g=P.g,t=dayKey(),d=dayRec(t);
+  if(!d.done&&d.n>=g.goal){d.done=true;addXP(50);const s=streakNow();if(s>g.best)g.best=s;
+    const ws=weekStart(t);if(g.mode==='daily'&&weekCount(ws)>=5&&g.frzWeek!==ws&&g.freezes<3){g.freezes++;g.frzWeek=ws;setTimeout(()=>toast('週の目標を達成し、お休み券を1枚もらった'),1800);}
+    return true;}return false;}
+function answerQ(id,ok){const g=P.g,t=dayKey();const r=P.q[id]||{n:0,ok:0};r.n++;if(ok)r.ok++;r.last=ok?1:0;P.q[id]=r;
+  const had=g.srs[id];const s=had?Object.assign({},had):{b:0,d:t};const before=had?had.b:0;
+  s.b=ok?Math.min(5,had?s.b+1:1):0;s.d=addDays(t,IVL[s.b]);g.srs[id]=s;
+  const d=dayRec(t);d.n++;if(ok)d.ok++;g.stats.ans++;if(ok)g.stats.ok++;
+  if(new Date().getHours()<7&&new Date().getHours()>=CUT_H)g.stats.early=1;
+  const u=QMAP[id].u;if(!P.lessons[u.id]&&u.qs.every(q=>P.q[q.id]&&P.q[q.id].last))P.lessons[u.id]=1;
+  return {before,after:s.b,next:IVL[s.b]};}
+function answerT(en,known){const g=P.g,t=dayKey();const had=g.tsrs[en];const s={b:known?Math.min(5,had?had.b+1:1):0,d:''};s.d=addDays(t,IVL[s.b]);g.tsrs[en]=s;
+  if(known)P.cards[en]=1;else delete P.cards[en];}
+
+/* ============ 実績バッジ ============ */
+const IC={check:'<path d="M5 12l5 5 9-10"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',flame:'<path d="M12 3c.8 3.2 4.8 5 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.2 1-3.7 2.4-4.8 0 1.8.7 3 1.8 3.6.4-3.1-.6-6.2.6-8.8z"/>',
+ bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',stack:'<path d="M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M16 6h3v2a3 3 0 0 1-3 3M8 6H5v2a3 3 0 0 0 3 3"/>',cards:'<path d="M7 4h11v14H7zM4 7v14h11"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',up:'<path d="M5 15l7-7 7 7M12 8v13"/>'};
+const svgI=(k)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||IC.check)+'</svg>';
+const BADGES=[
+ {id:'first',t:'はじめの一歩',d:'最初の1問に答える',ic:'check',f:g=>g.stats.ans>=1},
+ {id:'goal1',t:'今日の目標達成',d:'今日の目標を初めて達成する',ic:'target',f:g=>Object.values(g.days).some(d=>d.done)},
+ {id:'s3',t:'3日連続',d:'3日続けて目標を達成する',ic:'flame',f:()=>bestStreak()>=3},
+ {id:'s7',t:'7日連続',d:'7日続けて目標を達成する',ic:'flame',f:()=>bestStreak()>=7},
+ {id:'s30',t:'30日連続',d:'30日続けて目標を達成する',ic:'flame',f:()=>bestStreak()>=30},
+ {id:'s100',t:'100日連続',d:'100日続けて目標を達成する',ic:'flame',f:()=>bestStreak()>=100},
+ {id:'c5',t:'コンボ5',d:'5問連続で正解する',ic:'bolt',f:g=>g.maxCombo>=5},
+ {id:'c10',t:'コンボ10',d:'10問連続で正解する',ic:'bolt',f:g=>g.maxCombo>=10},
+ {id:'q100',t:'100問',d:'延べ100問に答える',ic:'stack',f:g=>g.stats.ans>=100},
+ {id:'q500',t:'500問',d:'延べ500問に答える',ic:'stack',f:g=>g.stats.ans>=500},
+ {id:'q1000',t:'1000問',d:'延べ1000問に答える',ic:'stack',f:g=>g.stats.ans>=1000},
+ {id:'star3',t:'定着の芽',d:'いずれかの単元で★3にする',ic:'star',f:()=>UNITS.some(u=>unitStars(u)>=3)},
+ {id:'star5',t:'完全定着',d:'いずれかの単元で★5にする',ic:'star',f:()=>UNITS.some(u=>unitStars(u)>=5)},
+ {id:'lessons',t:'全単元読了',d:'すべての単元の解説を読む',ic:'book',f:()=>UNITS.every(u=>P.lessons[u.id])},
+ {id:'bossI',t:'Area I 制覇',d:'財務報告の決算ボスを倒す',ic:'shield',f:g=>!!(g.boss.I&&g.boss.I.won)},
+ {id:'bossII',t:'Area II 制覇',d:'貸借対照表の決算ボスを倒す',ic:'shield',f:g=>!!(g.boss.II&&g.boss.II.won)},
+ {id:'bossIII',t:'Area III 制覇',d:'個別の取引の決算ボスを倒す',ic:'shield',f:g=>!!(g.boss.III&&g.boss.III.won)},
+ {id:'mock1',t:'模試完走',d:'模試を最後まで解く',ic:'flag',f:g=>g.stats.mocks>=1},
+ {id:'mock75',t:'合格ライン',d:'模試で75%以上をとる',ic:'trophy',f:g=>g.stats.mock75>=1},
+ {id:'t50',t:'用語50語',d:'用語を50語覚える',ic:'cards',f:()=>Object.keys(P.cards).length>=50},
+ {id:'tall',t:'用語マスター',d:'すべての用語を覚える',ic:'cards',f:()=>TERMS.every(t=>P.cards[t.en])},
+ {id:'early',t:'朝の会計士',d:'朝7時前に問題を解く',ic:'sun',f:g=>g.stats.early>=1},
+ {id:'mgr',t:'Manager昇進',d:'Managerに昇進する',ic:'up',f:g=>g.xp>=4000},
+ {id:'ptn',t:'Partner就任',d:'Partnerに昇進する',ic:'up',f:g=>g.xp>=20000}];
+function checkBadges(){const g=P.g,got=[];BADGES.forEach(b=>{if(!g.badges[b.id]){let ok=false;try{ok=b.f(g);}catch(e){}if(ok){g.badges[b.id]=dayKey();got.push(b);}}});
+  if(got.length)setTimeout(()=>{snd('badge');toast('実績を解除: '+got.map(b=>b.t).join('、'));},700);return got;}
+function onMockDone(gr){const g=P.g,p=gr.mx?gr.s/gr.mx:0;g.stats.mocks++;if(p>=.75)g.stats.mock75=1;addXP(100+Math.round(p*100));checkBadges();touch();}
+
+/* ============ 今日のFAR ============ */
+function planToday(){const g=P.g,t=dayKey(),rec=dayRec(t);const size=rec.done?Math.max(5,Math.ceil(g.goal/2)):Math.max(g.goal-rec.n,Math.min(5,g.goal));
+  const due=dueIds();const nR=Math.min(due.length,Math.ceil(size*.6));const rev=due.slice(0,nR);
+  const used=new Set(rev);const fresh=[];
+  const unitsPref=UNITS.filter(u=>P.lessons[u.id]).concat(UNITS.filter(u=>!P.lessons[u.id]));
+  for(const u of unitsPref){for(const q of u.qs){if(fresh.length+rev.length>=size)break;if(!P.q[q.id]&&!used.has(q.id)){fresh.push(q.id);used.add(q.id);}}if(fresh.length+rev.length>=size)break;}
+  let extra=[];if(rev.length+fresh.length<size){extra=shuffle(ALLQ.filter(id=>!used.has(id))).slice(0,size-rev.length-fresh.length);}
+  const tdue=TERMS.map((x,i)=>i).filter(i=>{const s=g.tsrs[TERMS[i].en];return s&&s.d<=t;});
+  const tnew=TERMS.map((x,i)=>i).filter(i=>!g.tsrs[TERMS[i].en]&&P.lessons[TERMS[i].u.id]);
+  const tnew2=TERMS.map((x,i)=>i).filter(i=>!g.tsrs[TERMS[i].en]);
+  const terms=tdue.concat(tnew,tnew2.filter(i=>tnew.indexOf(i)<0)).slice(0,5);
+  return {rev,fresh:fresh.concat(extra),terms,min:Math.max(1,Math.round((rev.length+fresh.length+extra.length)*0.7+terms.length*0.2))};}
+function startSession(kind,title,qids,tix,opt){opt=opt||{};const items=shuffle(qids).map(id=>({t:'q',id,rev:!!(opt.rev&&opt.rev.has(id))})).concat((tix||[]).map(ix=>({t:'t',ix})));
+  if(!items.length){toast('出題できる問題がない');return;}
+  V.quiz={kind,title,items,ord:{},i:0,picked:null,ja:false,show:false,done:false,ok:0,nq:items.filter(x=>x.t==='q').length,combo:0,maxCombo:0,xp:0,parts:{ok:0,combo:0,goal:0,wrong:0,terms:0},miss:[],last:null,newBadges:[],goalHit:false,t0:Date.now()};
+  render();window.scrollTo(0,0);}
+function startToday(){const p=planToday();startSession('today','今日のFAR',p.rev.concat(p.fresh),p.terms,{rev:new Set(p.rev)});}
+
+/* ============ 画面: ホーム ============ */
+function hdrChip(){const r=rankOf(P.g.xp);const off=navigator.onLine===false?'<span class="chip red">オフライン</span> ':'';return off+'<a class="chip acc" href="#career">'+r.name+' <span class="mono">Lv.'+r.lv+'</span></a>';}
+function vHome(){const g=P.g,t=dayKey(),rec=dayRec(t),s=streakNow(),r=rankOf(g.xp),plan=planToday();
+  const ws=weekStart(t);const wd=['月','火','水','木','金','土','日'];
+  const week=wd.map((w,i)=>{const k=addDays(ws,i);const d=g.days[k];const cls=[k===t?'today':'',d&&d.done?'done':'',d&&d.frz&&!d.done?'frz':'',k>t?'fut':''].join(' ');return '<div class="'+cls+'">'+w+'<i></i></div>';}).join('');
+  const unit=g.mode==='weekly'?'週':'日';
+  const sMsg=g.mode==='weekly'?('今週は '+weekCount(ws)+' / '+g.wdays+' 日達成。週'+g.wdays+'日で記録が続く'):(rec.done?'今日の目標は達成済み。明日も続けて記録を伸ばそう':(s>0?'今日の目標を達成すると '+(s+1)+'日に伸びる':'今日の目標を達成すると連続記録が始まる'));
+  const pct=Math.min(1,rec.n/g.goal),C=2*Math.PI*34;
+  const ring='<svg class="ring" width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="今日の目標 '+g.goal+'問中'+rec.n+'問"><circle class="bg" cx="44" cy="44" r="34"/><circle class="fg" cx="44" cy="44" r="34" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'"/><text x="44" y="43" text-anchor="middle" font-size="19">'+Math.min(rec.n,999)+'/'+g.goal+'</text><text class="sub" x="44" y="60" text-anchor="middle" font-size="10">問</text></svg>';
+  const nxt=r.next?('<div class="rowx"><div class="grow"><b>'+r.name+' → '+r.next[0]+'</b></div><div class="mono small muted">'+fmt(g.xp)+' / '+fmt(r.next[1])+' XP</div></div><div class="meter gold"><i style="width:'+Math.min(100,Math.round(100*(g.xp-r.cur)/(r.next[1]-r.cur)))+'%"></i></div><div class="small muted">あと '+fmt(r.next[1]-g.xp)+' XP で昇進</div>'):'<div class="rowx"><b class="grow">Partner</b><span class="mono small muted">'+fmt(g.xp)+' XP</span></div><div class="small muted">最高位に到達した</div>';
+  let exam;if(g.exam){const left=dayDiff(t,g.exam);const rd=readiness();
+    exam='<div class="card"><div class="rowx"><div class="grow"><b>FAR 試験まで</b></div><div style="font-size:22px;font-weight:700"><span class="mono">'+(left>=0?left:0)+'</span>日</div></div><div class="meter"><i style="width:'+rd+'%"></i><span class="mark" style="left:75%"></span></div><div class="rowx small muted"><span class="grow">到達度 <b class="mono" style="color:var(--ink)">'+rd+'</b>（全問題の定着度の平均）</span><span style="color:var(--bad)">目安 75</span></div>'+(left>0&&rd<75?'<div class="small muted">1日あたりの目安: 新しい問題 '+Math.max(1,Math.ceil(ALLQ.filter(id=>!P.q[id]).length/Math.max(1,left-7)))+'問 ＋ 復習</div>':'')+'</div>';}
+  else exam='<div class="card"><b>試験日を設定する</b><p class="small muted">試験日を入れると、残り日数と到達度ゲージ（75点ラインとの距離）が表示される。</p><a class="btn" href="#career" style="text-decoration:none">実績タブの設定で入力する</a></div>';
+  const cs=curStage();
+  return '<div class="card"><div class="streak">'+svgI('flame').replace('<svg','<svg')+'<div class="grow"><div class="num"><span class="mono">'+s+'</span>'+unit+'連続</div><div class="small muted">最長 '+Math.max(g.best,bestStreak())+'日 ・ お休み券 '+g.freezes+'枚</div></div></div><div class="week">'+week+'</div><div class="small muted">'+sMsg+'</div></div>'+
+  '<div class="card"><div class="goal">'+ring+'<div class="grow"><div class="small muted">今日の目標（'+({5:'気軽',10:'標準',20:'本気'}[g.goal]||g.goal+'問')+'）</div><div style="font-size:18px;font-weight:700">'+(rec.done?'達成済み':'あと'+(g.goal-rec.n)+'問で達成')+'</div><div class="small muted">'+(rec.done?'今日の獲得 '+fmt(rec.xp)+' XP':'達成で +50 XP ボーナス')+'</div></div></div>'+
+  '<button class="bigbtn" data-act="today"><b>'+(rec.done?'もう1セット解く':'今日のFARを始める')+'</b><span>復習 '+plan.rev.length+' ・ 新しい問題 '+plan.fresh.length+' ・ 用語 '+plan.terms.length+' ・ 約'+plan.min+'分</span></button></div>'+
+  '<div class="card">'+nxt+'</div>'+exam+
+  '<div class="card"><div class="rowx"><div class="grow"><div class="small muted">マップの現在地</div><b>'+cs.no+'. '+esc(cs.t)+'</b></div>'+starHTML(unitStars(cs))+'</div><button class="btn wide" data-act="unit" data-id="'+cs.id+'">この単元の解説を読む</button></div>';
 }
 
-/* ============ 集計 ============ */
-function qStats(ids){let tried=0,ok=0;ids.forEach(id=>{const r=P.q[id];if(r){tried++;if(r.last)ok++;}});return {n:ids.length,tried,ok};}
-const wrongIds=()=>ALLQ.filter(id=>P.q[id]&&!P.q[id].last);
-const newIds=()=>ALLQ.filter(id=>!P.q[id]);
-
-/* ============ 画面 ============ */
-function vHome(){
-  const done=UNITS.filter(u=>P.lessons[u.id]).length, st=qStats(ALLQ), next=UNITS.find(u=>!P.lessons[u.id]);
-  const areaRows=Object.keys(AREAS).map(a=>{const us=UNITS.filter(u=>u.area===a);const d=us.filter(u=>P.lessons[u.id]).length;const s=qStats(us.flatMap(u=>u.qs.map(q=>q.id)));
-    return '<div><div class="row small"><span class="grow"><b>'+AREAS[a]+'</b></span><span class="muted">学習 '+d+'/'+us.length+'・正答 '+s.ok+'/'+s.n+'</span></div><div class="bar"><i style="width:'+pct(d,us.length)+'%"></i></div></div>';}).join('');
-  return '<h1>簿記2級から始めるUSCPA FAR</h1>'+
-  '<p class="muted small">各単元は「要点 → 簿記2級との違い → 図解つきの詳細解説 → 英語の確認問題」の順に進む。詳細解説は概念の説明のあとに数値例と図を置いている。問題文は本試験と同じ英語で、和訳と日本語解説を付けている。</p>'+
-  '<div class="stats"><div class="stat"><b>'+done+'<span class="small muted">/'+UNITS.length+'</span></b><span>学習済み単元</span></div><div class="stat"><b>'+st.tried+'<span class="small muted">/'+st.n+'</span></b><span>解いた問題</span></div><div class="stat"><b>'+(st.tried?pct(st.ok,st.tried)+'%':'–')+'</b><span>直近の正答率</span></div></div>'+
-  (next?'<div class="card"><h3>次に学ぶ単元</h3><div class="row"><div class="grow"><div class="row"><span class="pill area">'+next.area+'</span><span class="pill '+next.lv+'">'+LV[next.lv]+'</span></div><h2>'+next.no+'. '+esc(next.t)+'</h2><div class="en muted small">'+esc(next.en)+'</div></div></div><button class="btn pri wide" data-act="unit" data-id="'+next.id+'">この単元を学ぶ</button></div>':'<div class="card"><h2>全単元を学習済みである</h2><p class="small muted">演習タブで間違えた問題を解き直し、模試タブで時間を計って確認するとよい。</p></div>')+
-  '<div class="card"><h3>領域別の進捗</h3>'+areaRows+'</div>'+
-  '<div class="card"><h3>FAR試験の概要（2026年Blueprint）</h3><dl class="facts"><dt>試験時間</dt><dd>4時間</dd><dt>出題形式</dt><dd>MCQ 50問 ＋ TBS 7問</dd><dt>合格点</dt><dd>75（0〜99の換算スコア）</dd><dt>Area I</dt><dd>Financial Reporting 30–40%</dd><dt>Area II</dt><dd>Select Balance Sheet Accounts 30–40%</dd><dt>Area III</dt><dd>Select Transactions 25–35%</dd></dl>'+
-  '<p class="small muted">出題範囲と配点はAICPAのCPA Exam Blueprintsによる。本アプリの解説は学習用の要約であり、基準の改訂や範囲の変更は公式資料で確認すること。参考: <a href="https://www.becker.com/blog/cpa/new-cpa-exam-exposure-draft" target="_blank" rel="noopener">Becker「2026 CPA Exam blueprint」</a>、<a href="https://accounting.uworld.com/cpa-review/cpa-exam/far/" target="_blank" rel="noopener">UWorld「FAR Exam Overview」</a></p></div>'+
-  '<div class="card"><h3>ラベルの意味</h3><div class="row"><span class="pill same">2級と共通</span><span class="small">2級の知識でほぼ解ける</span></div><div class="row"><span class="pill ext">2級の発展</span><span class="small">2級の処理に米国固有の論点が加わる</span></div><div class="row"><span class="pill new">新規論点</span><span class="small">2級では扱わない</span></div></div>'+vBackup();
+/* ============ 画面: 今日のFAR・演習セッション ============ */
+function vQuiz(z){
+  if(z.done)return vSessionEnd(z);
+  const it=z.items[z.i],nTot=z.items.length;
+  const top='<div class="sess-top"><button class="iconbtn" data-act="back" aria-label="終了する"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b class="grow">'+esc(z.title)+'</b><span class="mono small muted">'+(z.i+1)+' / '+nTot+'</span></div><div class="bar"><i style="width:'+pct(z.i+((z.picked!=null||z.show)?1:0),nTot)+'%"></i></div>';
+  if(it.t==='t'){const tm=TERMS[it.ix];
+    return top+'<div class="row"><span class="chip gold">用語カード</span><span class="small muted">'+esc(tm.u.t)+'</span></div><button class="flash" data-act="t-flip"><span class="f-en">'+esc(tm.en)+'</span>'+(z.show?'<span class="f-ja">'+esc(tm.ja)+'</span>':'<span class="f-hint">意味を思い出してからタップ</span>')+'</button>'+
+    (z.show?'<div class="row"><button class="btn grow" data-act="t-mark" data-k="0">まだ</button><button class="btn pri grow" data-act="t-mark" data-k="1">覚えた</button></div>':'');}
+  const id=it.id,q=QMAP[id].q,u=QMAP[id].u,ans=z.picked!=null;const ord=z.ord[z.i]||(z.ord[z.i]=shuffle(q.c.map((_,k)=>k)));
+  const L=z.last;
+  return top+'<div class="row">'+(z.combo>=2?'<span class="chip gold'+(ans&&L&&L.ok?' pop':'')+'">コンボ <span class="mono">×'+z.combo+'</span></span>':'')+(it.rev?'<span class="chip acc">復習の問題</span>':'')+'<span class="grow"></span>'+(ans&&L?'<span class="xpgain pop">+'+L.gain+' XP</span>':'')+'</div>'+
+  '<div class="card'+(ans&&L&&!L.ok?' shake':'')+'"><div class="row"><span class="pill area">Area '+u.area+'</span><span class="small muted">'+esc(u.t)+'</span></div>'+
+  '<p class="qtext eng">'+esc(q.q)+'</p>'+(z.ja?'<p class="small" style="border-left:3px solid var(--line);padding-left:10px">'+esc(q.ja)+'</p>':'<div><button class="btn sm ghost" data-act="quiz-ja">和訳を表示</button></div>')+
+  '<div class="choices">'+ord.map((i,pos)=>'<button class="choice'+(ans?(i===q.a?' ok':(i===z.picked?' ng':'')):'')+'" data-act="quiz-pick" data-i="'+i+'"'+(ans?' disabled':'')+'><span class="k">'+'ABCD'[pos]+'</span><span class="en">'+esc(q.c[i])+'</span></button>').join('')+'</div>'+
+  (ans?'<div class="fb '+(L.ok?'ok':'ng')+'"><b class="'+(L.ok?'ok':'ng')+'">'+(L.ok?'正解'+(z.combo>=2?' ・ '+z.combo+'問連続':''):'不正解（正解は '+'ABCD'[ord.indexOf(q.a)]+'）')+'</b><p>'+esc(q.ex)+'</p>'+(z.ja?'':'<p class="small muted" style="margin-top:6px">和訳: '+esc(q.ja)+'</p>')+'</div>':'')+'</div>'+
+  (ans?'<div class="srsbox"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><div class="grow"><b>定着度 ★'+L.srs.before+' → ★'+L.srs.after+'</b><br><span class="muted">この問題は'+ivlText(L.srs.next)+'にもう一度出題する</span></div></div><button class="btn pri wide" data-act="quiz-next">'+(z.i+1<nTot?'次へ':'結果を見る')+'</button>':'');
 }
-function unitRow(u){const s=qStats(u.qs.map(q=>q.id));
-  return '<li><button class="uitem" data-act="unit" data-id="'+u.id+'"><span class="no">'+String(u.no).padStart(2,'0')+'</span><span class="grow"><span class="tt">'+esc(u.t)+'</span><br><span class="sub">'+esc(u.en)+'</span><br><span class="pill '+u.lv+'">'+LV[u.lv]+'</span> '+(P.lessons[u.id]?'<span class="pill done">学習済み</span> ':'')+'<span class="small muted">問題 '+s.ok+'/'+s.n+'</span></span><span class="chev" aria-hidden="true">›</span></button></li>';}
-function vLearn(){
-  return '<h1>学習</h1><p class="small muted">上から順に進めると、財務諸表の全体像 → 個別の勘定 → 個別の取引の順に積み上がる。</p>'+
-  Object.keys(AREAS).map(a=>'<div class="card"><h3>'+AREAS[a]+'</h3><ul class="ulist">'+UNITS.filter(u=>u.area===a).map(unitRow).join('')+'</ul></div>').join('');
+function vSessionEnd(z){const g=P.g,t=dayKey(),rec=dayRec(t),s=streakNow();const mins=Math.max(1,Math.round((Date.now()-z.t0)/60000));
+  const head=z.goalHit||(z.kind==='today'&&rec.done)?'今日の目標を達成':'セット完了';
+  const parts=[['正解 '+z.ok+'問',z.parts.ok],['コンボ倍率',z.parts.combo],['不正解（挑戦ボーナス）',z.parts.wrong],['用語カード',z.parts.terms],['今日の目標ボーナス',z.parts.goal]].filter(p=>p[1]>0);
+  return '<div class="okmark"><svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="'+head+'"><circle cx="48" cy="48" r="40" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="10"/><path d="M31 49l11 11 23-25" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>'+head+'</h1><p class="small muted">'+z.nq+'問 ・ 正解 '+z.ok+' ・ 約'+mins+'分</p></div>'+
+  '<div class="tiles"><div><b style="color:var(--good)">+'+z.xp+'</b><span>獲得 XP</span></div><div><b>'+z.ok+'/'+z.nq+'</b><span>正解数</span></div><div><b style="color:var(--bridge)">×'+z.maxCombo+'</b><span>最大コンボ</span></div></div>'+
+  (parts.length?'<div class="card"><h3>XP の内訳</h3>'+parts.map(p=>'<div class="rowx"><span class="grow">'+p[0]+'</span><span class="mono">+'+p[1]+'</span></div>').join('')+'</div>':'')+
+  '<div class="card"><div class="streak">'+svgI('flame')+'<div class="grow"><div style="font-size:16px;font-weight:700"><span class="mono">'+s+'</span>'+(g.mode==='weekly'?'週':'日')+'連続</div><div class="small muted">'+(rec.done?'今日の目標を達成している。':'今日の目標まであと'+(g.goal-rec.n)+'問。')+' お休み券 '+g.freezes+'枚</div></div></div></div>'+
+  z.newBadges.map(b=>'<div class="newbadge"><div class="b">'+svgI(b.ic)+'</div><div><div class="small" style="color:var(--bridge);font-weight:700">新しい実績</div><b>'+esc(b.t)+'</b><div class="small">'+esc(b.d)+'</div></div></div>').join('')+
+  (z.kind==='today'?'<button class="btn pri wide" data-act="today">続けてもう1セット</button>':'')+
+  (z.miss.length?'<button class="btn wide" data-act="quiz-retry">間違えた'+z.miss.length+'問を解き直す</button>':'')+
+  '<button class="btn wide" data-act="back">'+(z.kind==='unit'?'単元に戻る':'ホームへ戻る')+'</button>';
+}
+
+/* ============ 画面: マップ・単元 ============ */
+function vMap(){const cs=curStage();const area=V.mapArea||cs.area;const us=UNITS.filter(u=>u.area===area);const offs=[0,56,112,56];
+  const tot=us.reduce((s,u)=>s+unitStars(u),0);const bo=P.g.boss[area]||{};
+  return '<div class="rowx"><h1 class="grow">冒険マップ</h1><span class="small muted">Area '+area+' の星 <b class="mono" style="color:var(--bridge)">'+tot+'</b> / '+(us.length*5)+'</span></div>'+
+  '<div class="seg">'+['I','II','III'].map(a=>'<button class="'+(a===area?'on':'')+'" data-act="map-area" data-a="'+a+'">'+{I:'I 財務報告',II:'II 貸借対照表',III:'III 個別の取引'}[a]+'</button>').join('')+'</div>'+
+  '<div class="card" style="gap:14px">'+us.map((u,i)=>{const st=unitStars(u),cur=u===cs,tried=u.qs.some(q=>P.q[q.id]);
+    return '<button class="stage'+(cur?' cur':(tried||P.lessons[u.id]?' st':''))+'" style="--off:'+offs[i%4]+'px" data-act="unit" data-id="'+u.id+'"><span class="dot">'+String(u.no).padStart(2,'0')+'</span><span><span class="tt">'+esc(u.t)+'</span><br>'+(cur?'<span class="sub">挑戦中 ・ '+(P.lessons[u.id]?'問題で★を増やす':'まず解説を読む')+'</span><br>':(!tried&&!P.lessons[u.id]?'<span class="sub">未挑戦</span><br>':''))+starHTML(st)+(P.lessons[u.id]?' <span class="small muted">読了</span>':'')+'</span></button>';}).join('')+'</div>'+
+  '<button class="bosscard'+(bo.won?' won':'')+'" data-act="boss-intro" data-a="'+area+'"><span class="bossicon">'+svgI('shield')+'</span><span class="grow"><span class="small" style="color:'+(bo.won?'var(--good)':'var(--bad)')+';font-weight:700">'+(bo.won?'撃破済み ・ 最高 '+bo.best+'%':'エリアの決算ボス')+'</span><br><b style="font-size:15px">'+AREA_BOSS[area]+'</b><br><span class="small muted">MCQ 10問 + TBS 1問 ・ 20分 ・ いつでも挑戦できる</span></span></button>'+
+  '<details class="card"><summary>FAR試験の概要（2026年Blueprint）</summary><dl class="facts" style="margin-top:10px"><dt>試験時間</dt><dd>4時間</dd><dt>出題形式</dt><dd>MCQ 50問 ＋ TBS 7問</dd><dt>合格点</dt><dd>75（0〜99の換算スコア）</dd><dt>Area I</dt><dd>Financial Reporting 30–40%</dd><dt>Area II</dt><dd>Select Balance Sheet Accounts 30–40%</dd><dt>Area III</dt><dd>Select Transactions 25–35%</dd></dl><p class="small muted">出題範囲と配点はAICPAのCPA Exam Blueprintsによる。解説は学習用の要約であり、基準の改訂や範囲の変更は公式資料で確認すること。</p><div class="row" style="margin-top:6px"><span class="pill same">2級と共通</span><span class="pill ext">2級の発展</span><span class="pill new">新規論点</span></div></details>';
 }
 function vUnit(u){
-  const s=qStats(u.qs.map(q=>q.id)), idx=UNITS.indexOf(u), nx=UNITS[idx+1], secs=u.secs||[];
-  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ 単元一覧</button></div>'+
-  '<div><div class="row"><span class="pill area">Area '+u.area+'</span><span class="pill '+u.lv+'">'+LV[u.lv]+'</span>'+(P.lessons[u.id]?'<span class="pill done">学習済み</span>':'')+'</div><h1>'+u.no+'. '+esc(u.t)+'</h1><div class="en muted">'+esc(u.en)+'</div></div>'+
+  const s=qStats(u.qs.map(q=>q.id)),idx=UNITS.indexOf(u),nx=UNITS[idx+1],secs=u.secs||[];
+  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ マップ</button></div>'+
+  '<div><div class="row"><span class="pill area">Area '+u.area+'</span><span class="pill '+u.lv+'">'+LV[u.lv]+'</span>'+(P.lessons[u.id]?'<span class="pill done">読了</span>':'')+starHTML(unitStars(u))+'</div><h1>'+u.no+'. '+esc(u.t)+'</h1><div class="en muted">'+esc(u.en)+'</div></div>'+
   '<div class="card"><h3>この単元の要点</h3><ul class="pts">'+u.pts.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>'+
   '<div class="callout"><h3>簿記2級との違い</h3><p>'+u.boki+'</p></div>'+
   (secs.length?'<div class="card"><h3>詳細解説（全'+secs.length+'節）</h3><ol class="toc">'+secs.map((x,i)=>'<li><button class="tocb" data-act="goto" data-i="'+i+'"><span class="secno">'+(i+1)+'</span><span>'+x.h+'</span></button></li>').join('')+'</ol></div>'+
     secs.map((x,i)=>'<section class="card sec" id="sec-'+i+'"><h2><span class="secno">'+(i+1)+'</span><span>'+x.h+'</span></h2>'+x.b+'</section>').join(''):'')+
   (u.je?'<div class="card"><h3>'+(u.id==='u03'?'計算例のまとめ（間接法）':'仕訳例のまとめ')+'</h3>'+jeTable(u.je)+'</div>':'')+
-  '<div class="card"><h3>重要用語</h3><div class="scroll"><table><tbody>'+u.terms.map(t=>'<tr><td class="en">'+esc(t[0])+'</td><td>'+esc(t[1])+'</td></tr>').join('')+'</tbody></table></div></div>'+
-  '<div class="card"><h3>確認問題</h3><p class="small muted">全'+s.n+'問・直近正答 '+s.ok+'問</p><button class="btn pri wide" data-act="quiz-unit" data-id="'+u.id+'">確認問題を解く</button>'+
-  '<button class="btn wide" data-act="toggle-done" data-id="'+u.id+'">'+(P.lessons[u.id]?'学習済みを取り消す':'学習済みにする')+'</button>'+
+  (u.terms.length?'<div class="card"><h3>重要用語</h3><div class="scroll"><table><tbody>'+u.terms.map(t=>'<tr><td class="en">'+esc(t[0])+'</td><td>'+esc(t[1])+'</td></tr>').join('')+'</tbody></table></div></div>':'')+
+  '<div class="card"><h3>確認問題</h3><p class="small muted">全'+s.n+'問・直近正答 '+s.ok+'問 ・ 正解を重ねると★が増える</p><button class="btn pri wide" data-act="quiz-unit" data-id="'+u.id+'">確認問題を解く</button>'+
+  (P.lessons[u.id]?'<button class="btn wide" data-act="toggle-done" data-id="'+u.id+'">読了を取り消す</button>':'<button class="btn wide" data-act="toggle-done" data-id="'+u.id+'">解説を読み終えた'+(P.g.lessonXP[u.id]?'':'（+30 XP）')+'</button>')+
   (nx?'<button class="btn ghost wide" data-act="unit" data-id="'+nx.id+'">次の単元: '+esc(nx.t)+' ›</button>':'')+'</div>';
 }
-function vPractice(){
-  const w=wrongIds().length, n=newIds().length;
-  return '<h1>問題演習</h1><p class="small muted">英語の四択問題。解答するとその場で日本語の解説を表示する。</p>'+
-  '<div class="card"><button class="btn pri wide" data-act="quiz-rand">全範囲からランダムに10問</button><button class="btn wide" data-act="quiz-wrong"'+(w?'':' disabled')+'>間違えた問題を解き直す（'+w+'問）</button><button class="btn wide" data-act="quiz-new"'+(n?'':' disabled')+'>まだ解いていない問題（'+n+'問）</button></div>'+
-  Object.keys(AREAS).map(a=>'<div class="card"><h3>'+AREAS[a]+'</h3><ul class="ulist">'+UNITS.filter(u=>u.area===a).map(u=>{const s=qStats(u.qs.map(q=>q.id));return '<li><button class="uitem" data-act="quiz-unit" data-id="'+u.id+'"><span class="no">'+String(u.no).padStart(2,'0')+'</span><span class="grow"><span class="tt">'+esc(u.t)+'</span><br><span class="small muted">'+s.n+'問・直近正答 '+s.ok+'・未回答 '+(s.n-s.tried)+'</span></span><span class="chev" aria-hidden="true">›</span></button></li>';}).join('')+'</ul></div>').join('');
-}
-function vQuiz(z){
-  if(z.done){
-    return '<h1>結果</h1><div class="card"><div class="big">'+z.ok+'<span class="small muted"> / '+z.ids.length+'</span></div><p class="muted">'+esc(z.title)+'</p>'+
-    (z.miss.length?'<button class="btn pri wide" data-act="quiz-retry">間違えた'+z.miss.length+'問をもう一度</button>':'<p>全問正解である。</p>')+
-    '<button class="btn wide" data-act="back">戻る</button></div>'+
-    (z.miss.length?'<div class="card"><h3>復習する単元</h3><ul class="ulist">'+Array.from(new Set(z.miss.map(id=>QMAP[id].u))).map(unitRow).join('')+'</ul></div>':'');
-  }
-  const id=z.ids[z.i], it=QMAP[id], q=it.q, ans=z.picked!=null, ord=z.ord[z.i]||q.c.map((_,k)=>k);
-  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ 終了</button><span class="grow small muted">'+esc(z.title)+'</span><span class="en small">'+(z.i+1)+' / '+z.ids.length+'</span></div>'+
-  '<div class="bar"><i style="width:'+pct(z.i+(ans?1:0),z.ids.length)+'%"></i></div>'+
-  '<div class="card"><div class="row"><span class="pill area">Area '+it.u.area+'</span><span class="small muted">'+esc(it.u.t)+'</span></div>'+
-  '<p class="qtext eng">'+esc(q.q)+'</p>'+
-  (z.ja?'<p class="small" style="border-left:3px solid var(--line);padding-left:10px">'+esc(q.ja)+'</p>':'<div><button class="btn sm ghost" data-act="quiz-ja">和訳を表示</button></div>')+
-  '<div class="choices">'+ord.map((i,pos)=>'<button class="choice'+(ans?(i===q.a?' ok':(i===z.picked?' ng':'')):'')+'" data-act="quiz-pick" data-i="'+i+'"'+(ans?' disabled':'')+'><span class="k">'+'ABCD'[pos]+'</span><span class="en">'+esc(q.c[i])+'</span></button>').join('')+'</div>'+
-  (ans?'<div class="fb '+(z.picked===q.a?'ok':'ng')+'"><b class="'+(z.picked===q.a?'ok':'ng')+'">'+(z.picked===q.a?'正解':'不正解（正解は '+'ABCD'[ord.indexOf(q.a)]+'）')+'</b><p>'+esc(q.ex)+'</p>'+(z.ja?'':'<p class="small muted" style="margin-top:6px">和訳: '+esc(q.ja)+'</p>')+'</div><button class="btn pri wide" data-act="quiz-next">'+(z.i+1<z.ids.length?'次の問題へ':'結果を見る')+'</button>':'')+'</div>';
-}
+
+/* ============ 画面: 演習 ============ */
+function qStats(ids){let tried=0,ok=0;ids.forEach(id=>{const r=P.q[id];if(r){tried++;if(r.last)ok++;}});return {n:ids.length,tried,ok};}
+const wrongIds=()=>ALLQ.filter(id=>P.q[id]&&!P.q[id].last);
+const newIds=()=>ALLQ.filter(id=>!P.q[id]);
 function termRows(f){f=(f||'').toLowerCase();const rows=TERMS.filter(t=>!f||t.en.toLowerCase().indexOf(f)>=0||t.ja.indexOf(f)>=0);
   return rows.length?'<div class="scroll"><table><tbody>'+rows.map(t=>'<tr><td class="en">'+esc(t.en)+'</td><td>'+esc(t.ja)+(P.cards[t.en]?' <span class="pill same">覚えた</span>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted small">該当する用語がない。</p>';}
-function vTerms(){
-  const known=TERMS.filter(t=>P.cards[t.en]).length;
-  return '<h1>英語の会計用語</h1><p class="small muted">全'+TERMS.length+'語・覚えた '+known+'語。本試験は英語のみのため、勘定科目は英語のまま反応できる状態を目指す。</p>'+
-  '<div class="card"><button class="btn pri wide" data-act="cards-start" data-mode="todo"'+(known<TERMS.length?'':' disabled')+'>まだ覚えていない語をカードで練習</button><button class="btn wide" data-act="cards-start" data-mode="all">全部の語をカードで練習</button></div>'+
-  '<div class="card"><label for="term-q" class="small muted">用語を検索（英語・日本語）</label><input class="field" id="term-q" type="search" placeholder="例: allowance / 引当" autocomplete="off"><div id="term-list">'+termRows('')+'</div></div>';
+function vPractice(){const d=dueIds().length,w=wrongIds().length,n=newIds().length,known=TERMS.filter(t=>P.cards[t.en]).length;
+  return '<h1>演習</h1><p class="small muted">英語の四択問題 全'+ALLQ.length+'問。ここで解いた問題も、今日の目標・XP・定着度に反映される。</p>'+
+  '<div class="card"><button class="btn pri wide" data-act="quiz-due"'+(d?'':' disabled')+'>期限が来た復習問題（'+d+'問）</button><button class="btn wide" data-act="quiz-rand">全範囲からランダムに10問</button><button class="btn wide" data-act="quiz-wrong"'+(w?'':' disabled')+'>直近で間違えた問題（'+w+'問）</button><button class="btn wide" data-act="quiz-new"'+(n?'':' disabled')+'>まだ解いていない問題から10問（残り'+n+'問）</button></div>'+
+  ['I','II','III'].map(a=>'<details class="card"><summary>'+AREAS[a]+' の単元別</summary><ul class="ulist" style="margin-top:6px">'+UNITS.filter(u=>u.area===a).map(u=>{const s=qStats(u.qs.map(q=>q.id));return '<li><button class="uitem" data-act="quiz-unit" data-id="'+u.id+'"><span class="no">'+String(u.no).padStart(2,'0')+'</span><span class="grow"><span class="tt">'+esc(u.t)+'</span><br><span class="small muted">'+s.n+'問 ・ 未回答 '+(s.n-s.tried)+'</span> '+starHTML(unitStars(u))+'</span><span class="chev" aria-hidden="true">›</span></button></li>';}).join('')+'</ul></details>').join('')+
+  '<div class="card"><h3>英語の会計用語</h3><p class="small muted">全'+TERMS.length+'語 ・ 覚えた '+known+'語</p><button class="btn wide" data-act="cards-start" data-mode="todo"'+(known<TERMS.length?'':' disabled')+'>まだ覚えていない語をカードで練習</button><button class="btn wide" data-act="cards-start" data-mode="all">全部の語から20語</button>'+
+  '<label for="term-q" class="small muted">用語を検索（英語・日本語）</label><input class="field" id="term-q" type="search" placeholder="例: allowance / 引当" autocomplete="off"><div id="term-list">'+termRows('')+'</div></div>';
 }
-function vCards(c){
-  if(c.i>=c.list.length)return '<h1>カード練習</h1><div class="card"><p>'+c.list.length+'語を一巡した。</p><button class="btn pri wide" data-act="back">用語一覧に戻る</button></div>';
-  const t=TERMS[c.list[c.i]];
-  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ 終了</button><span class="grow"></span><span class="en small">'+(c.i+1)+' / '+c.list.length+'</span></div>'+
-  '<button class="flash" data-act="cards-flip"><span class="f-en">'+esc(t.en)+'</span>'+(c.show?'<span class="f-ja">'+esc(t.ja)+'</span><span class="small muted">'+esc(t.u.t)+'</span>':'<span class="small muted">タップして日本語を表示</span>')+'</button>'+
-  (c.show?'<div class="row"><button class="btn grow" data-act="cards-mark" data-k="0">まだ</button><button class="btn pri grow" data-act="cards-mark" data-k="1">覚えた</button></div>':'');
+
+/* ============ 画面: 実績・設定 ============ */
+function vCareer(){const g=P.g,r=rankOf(g.xp),t=dayKey();
+  const lad=RANKS.map((x,i)=>{const cls=i<r.i?'got':i===r.i?'got now':i===r.i+1?'next':'far';return '<div class="'+cls+'"><i></i><span class="grow"><b>'+x[0]+'</b>'+(i===r.i?' <span class="small" style="color:var(--accent)">現在 ・ Lv.'+r.lv+'</span>':i===r.i+1?' <span class="small" style="color:var(--bridge)">あと '+fmt(x[1]-g.xp)+' XP</span>':'')+'</span><span class="mono small muted">'+fmt(x[1])+' XP</span></div>';}).join('');
+  const start=addDays(weekStart(t),-77);let cells='',cnt=0,act=0;for(let i=0;i<84;i++){const k=addDays(start,i);const d=g.days[k];if(k<=t){cnt++;if(d&&(d.done||d.frz))act++;}
+    const c=k>t?'':d&&d.done?'d':d&&d.frz?'f':d&&d.n>0?'p':'';cells+='<i class="'+c+(k===t?' t':'')+'" title="'+k+'"></i>';}
+  const acc=g.stats.ans?Math.round(100*g.stats.ok/g.stats.ans):0;const nb=Object.keys(g.badges).length;
+  return '<div class="rowx"><h1 class="grow">キャリアと実績</h1><span class="mono small muted">累計 '+fmt(g.xp)+' XP</span></div>'+
+  '<div class="card"><h3>職位（監査法人のキャリア）</h3><div class="ladder">'+lad+'</div></div>'+
+  '<div class="tiles"><div><b>'+fmt(g.stats.ans)+'</b><span>解いた問題</span></div><div><b>'+acc+'%</b><span>正答率</span></div><div><b>'+Math.max(g.best,bestStreak())+'</b><span>最長連続</span></div></div>'+
+  '<div class="card"><div class="rowx"><h3 class="grow">学習した日（直近12週）</h3><span class="small muted">'+cnt+'日中 '+act+'日</span></div><div class="row" style="align-items:flex-end;gap:14px"><div class="heat" role="img" aria-label="直近12週の学習カレンダー">'+cells+'</div><div class="small muted" style="display:flex;flex-direction:column;gap:4px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent)"></i> 目標達成</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent-soft);outline:1px solid var(--accent)"></i> 一部</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--bridge-soft);outline:1px dashed var(--bridge)"></i> お休み券</span></div></div></div>'+
+  '<div class="card"><div class="rowx"><h3 class="grow">実績バッジ</h3><span class="small muted">'+nb+' / '+BADGES.length+'</span></div><div class="badges">'+BADGES.map(b=>{const on=!!g.badges[b.id];return '<div class="badge'+(on?'':' off')+'"><div class="b">'+svgI(b.ic)+'</div><b>'+esc(b.t)+'</b><span class="muted">'+esc(b.d)+'</span></div>';}).join('')+'</div></div>'+
+  '<div class="card"><h3>設定</h3>'+
+  '<div class="setrow"><label for="s-goal">1日の目標</label><select id="s-goal" data-set="goal"><option value="5"'+(g.goal===5?' selected':'')+'>気軽（5問）</option><option value="10"'+(g.goal===10?' selected':'')+'>標準（10問）</option><option value="20"'+(g.goal===20?' selected':'')+'>本気（20問）</option></select></div>'+
+  '<div class="setrow"><label for="s-mode">連続記録の数え方</label><select id="s-mode" data-set="mode"><option value="daily"'+(g.mode==='daily'?' selected':'')+'>毎日</option><option value="weekly"'+(g.mode==='weekly'?' selected':'')+'>週◯日</option></select></div>'+
+  (g.mode==='weekly'?'<div class="setrow"><label for="s-wd">週に学習する日数</label><select id="s-wd" data-set="wdays">'+[3,4,5,6].map(n=>'<option value="'+n+'"'+(g.wdays===n?' selected':'')+'>'+n+'日</option>').join('')+'</select></div>':'')+
+  '<div class="setrow"><label for="s-exam">試験日</label><input id="s-exam" type="date" data-set="exam" value="'+esc(g.exam)+'"></div>'+
+  '<div class="setrow"><label for="s-theme">画面の色</label><select id="s-theme" data-set="theme"><option value="dark"'+(g.theme==='dark'?' selected':'')+'>ダーク</option><option value="light"'+(g.theme==='light'?' selected':'')+'>ライト</option><option value="system"'+(g.theme==='system'?' selected':'')+'>端末の設定に合わせる</option></select></div>'+
+  '<div class="setrow"><label for="s-snd">効果音</label><span class="sw"><input id="s-snd" type="checkbox" data-set="sound"'+(g.sound?' checked':'')+'><span></span></span></div>'+
+  '<div class="setrow"><label for="s-vib">振動（対応端末のみ）</label><span class="sw"><input id="s-vib" type="checkbox" data-set="vib"'+(g.vib?' checked':'')+'><span></span></span></div>'+
+  '<p class="small muted">日付は深夜3時に切り替わる。毎日モードでは、週に5日目標を達成するとお休み券が1枚もらえる（最大3枚）。目標を達成できなかった日があると自動で使われる。</p></div>'+
+  vBackup();
 }
+
+/* ============ 決算ボス ============ */
+function vBossIntro(a){const bo=P.g.boss[a]||{};const us=UNITS.filter(u=>u.area===a);
+  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ マップ</button></div><div class="bosshead"><div class="row"><span class="bossicon" style="background:#40201d">'+svgI('shield').replace('<svg','<svg style="stroke:#f08a80"')+'</span><div><div class="small muted">Area '+a+' の決算ボス</div><b style="font-size:20px">'+AREA_BOSS[a]+'</b></div></div></div>'+
+  '<div class="card"><h3>ルール</h3><ul class="pts"><li>Area '+a+'（'+us.length+'単元）からMCQを10問、最後にTBSを1問出題する。制限時間は20分。</li><li>正解するとボスにダメージを与える。MCQは1問8、TBSは全問正解で20。</li><li>体力の75%以上を削れば撃破となる。試験の合格点75と同じ水準である。</li><li>間違えても途中で終わらない。終了後に解説で振り返る。</li><li>撃破すると +300 XP と、エリアの実績バッジがもらえる。</li></ul>'+(bo.tries?'<p class="small muted">これまでの挑戦 '+bo.tries+'回 ・ 最高 '+(bo.best||0)+'%'+(bo.won?' ・ 撃破済み':'')+'</p>':'')+'<button class="btn danger wide" style="background:var(--bad);color:#fff;border-color:var(--bad)" data-act="boss-start" data-a="'+a+'">挑戦する</button></div>';}
+function startBoss(a){const pool=shuffle(UNITS.filter(u=>u.area===a).flatMap(u=>u.qs.map(q=>q.id)));const tb=BOSSTBS[a]||[];const tbs=tb.length?tb[Math.floor(Math.random()*tb.length)]:null;
+  V.boss={a,ids:pool.slice(0,10),ord:{},tbs,i:0,picked:null,hp:100,ok:0,tbsOk:0,tbsAns:tbs?tbs.items.map(()=>null):[],phase:'q',end:Date.now()+20*60000,last:null,miss:[],combo:0,xp:0};
+  clearInterval(V.bossTm);V.bossTm=setInterval(()=>{const el=document.getElementById('btimer');const left=V.boss?V.boss.end-Date.now():0;if(el){el.textContent=clock(left);}if(V.boss&&left<=0)finishBoss();},1000);
+  render();window.scrollTo(0,0);}
+function vBoss(b){const nQ=b.ids.length,step=b.phase==='q'?b.i+1:nQ+1;
+  const head='<div class="bosshead"><div class="row"><span class="small grow" style="font-weight:700">Area '+b.a+' 決算ボス戦</span><span class="mono" id="btimer" style="border:1px solid #93a9a8;border-radius:6px;padding:2px 8px">'+clock(b.end-Date.now())+'</span></div><div class="row" style="flex-wrap:nowrap"><span class="bossicon" style="background:#40201d">'+svgI('shield').replace('<svg','<svg style="stroke:#f08a80"')+'</span><div class="grow" style="display:flex;flex-direction:column;gap:6px"><div class="rowx"><b class="grow">'+AREA_BOSS[b.a]+'</b><span class="mono small muted">HP '+Math.max(0,b.hp)+' / 100</span></div><div class="meter"><i style="width:'+Math.max(0,b.hp)+'%"></i><span class="mark" style="left:25%;background:#fff" title="撃破ライン"></span></div><div class="small muted">ターン '+step+' / '+(nQ+1)+' ・ 白線まで削れば撃破</div></div></div></div>';
+  const L=b.last;const dmg=L?'<div class="dmg '+(L.ok?'ok':'ng')+'"><b class="mono" style="color:'+(L.ok?'var(--good)':'var(--bad)')+'">'+(L.ok?'−'+L.d:'0')+'</b><span>'+(L.ok?'正解し、ボスにダメージを与えた':'不正解。ボスは無傷だった')+'</span></div>':'';
+  if(b.phase==='tbs'&&b.tbs){const t=b.tbs;
+    return head+dmg+'<div class="card"><div class="row"><span class="pill ext">TBS</span><span class="small muted">'+esc(t.topic||'')+'</span></div>'+(t.title?'<h2>'+esc(t.title)+'</h2>':'')+exhibits(t)+'<p class="qtext">'+esc(t.question)+'</p>'+
+    t.items.map((it,j)=>'<div><div class="small"><b>'+esc(it.label)+'</b></div>'+(it.type==='choice'?'<div class="choices">'+it.choices.map((c,i)=>'<button class="choice'+(b.tbsAns[j]===i?' sel':'')+'" data-act="boss-item" data-j="'+j+'" data-i="'+i+'"><span>'+esc(c)+'</span></button>').join('')+'</div>':'<input class="field en" inputmode="decimal" autocomplete="off" data-in="bossitem" data-j="'+j+'" value="'+esc(b.tbsAns[j]||'')+'" aria-label="'+esc(it.label)+'">')+'</div>').join('')+
+    '<button class="btn wide" style="background:var(--bad);color:#fff;border-color:var(--bad)" data-act="boss-tbs">回答して最後の一撃</button></div>';}
+  const id=b.ids[b.i],q=QMAP[id].q,ans=b.picked!=null;const ord=b.ord[b.i]||(b.ord[b.i]=shuffle(q.c.map((_,k)=>k)));
+  return head+dmg+'<div class="card"><div class="row"><span class="pill area">Area '+b.a+'</span><span class="small muted">'+esc(QMAP[id].u.t)+'</span></div><p class="qtext eng">'+esc(q.q)+'</p>'+
+  '<div class="choices">'+ord.map((i,pos)=>'<button class="choice'+(ans?(i===q.a?' ok':(i===b.picked?' ng':'')):'')+'" data-act="boss-pick" data-i="'+i+'"'+(ans?' disabled':'')+'><span class="k">'+'ABCD'[pos]+'</span><span class="en">'+esc(q.c[i])+'</span></button>').join('')+'</div>'+
+  (ans?'<button class="btn pri wide" data-act="boss-next">'+(b.i+1<nQ?'次のターンへ':(b.tbs?'最後のTBSへ':'結果を見る'))+'</button>':'')+'</div>'+
+  '<p class="small muted">解説は戦いのあとにまとめて表示する。</p>';}
+function finishBoss(){const b=V.boss;if(!b)return;clearInterval(V.bossTm);
+  if(b.phase==='tbs'&&b.tbs&&!b.tbsDone)gradeBossTbs(b);
+  const g=P.g;const dealt=100-Math.max(0,b.hp);const won=dealt>=75;const bo=g.boss[b.a]||{tries:0,best:0,won:false};bo.tries=(bo.tries||0)+1;bo.best=Math.max(bo.best||0,dealt);let bonus=0;
+  if(won){if(!bo.won)bonus=300;else bonus=100;bo.won=true;}g.boss[b.a]=bo;if(bonus)addXP(bonus);const nb=checkBadges();touch();
+  V.bres={a:b.a,won,dealt,ok:b.ok,n:b.ids.length,tbs:b.tbs,tbsAns:b.tbsAns,tbsRes:b.tbsRes||[],miss:b.miss,bonus,nb,xp:b.xp+bonus};V.boss=null;if(won){snd('goal');buzz([30,60,30]);}render();window.scrollTo(0,0);}
+function gradeBossTbs(b){const t=b.tbs;const res=t.items.map((it,j)=>{const v=b.tbsAns[j];return it.type==='choice'?v===it.answer:numOk(v,it.answer,it.tolerance);});const c=res.filter(Boolean).length;const d=Math.round(20*c/t.items.length);b.hp-=d;b.tbsOk=c;b.tbsRes=res;b.tbsDone=true;b.last={ok:c>0,d};}
+function vBossResult(r){const t=r.tbs;
+  return '<div class="okmark"><span class="bossicon" style="width:72px;height:72px;'+(r.won?'background:var(--good-soft)':'')+'">'+svgI(r.won?'trophy':'shield').replace('<svg','<svg style="width:40px;height:40px;stroke:'+(r.won?'var(--good)':'var(--bad)')+'"')+'</span><h1>'+(r.won?AREA_BOSS[r.a]+'を撃破':'あと一歩、撃破ならず')+'</h1><p class="small muted">与えたダメージ '+r.dealt+'%（撃破ライン 75%）</p></div>'+
+  '<div class="tiles"><div><b>'+r.ok+'/'+r.n+'</b><span>MCQ 正解</span></div><div><b>'+(t?(r.tbsRes.filter(Boolean).length+'/'+t.items.length):'—')+'</b><span>TBS 正解</span></div><div><b style="color:var(--good)">+'+r.xp+'</b><span>獲得 XP</span></div></div>'+
+  r.nb.map(b=>'<div class="newbadge"><div class="b">'+svgI(b.ic)+'</div><div><div class="small" style="color:var(--bridge);font-weight:700">新しい実績</div><b>'+esc(b.t)+'</b></div></div>').join('')+
+  (r.miss.length?'<div class="card"><h3>間違えたMCQの解説</h3>'+r.miss.map(id=>{const q=QMAP[id].q;return '<div class="rule"><div><p class="small en">'+esc(q.q)+'</p><p class="small">正解: <b class="en">'+esc(q.c[q.a])+'</b></p><p class="small muted">'+esc(q.ex)+'</p></div></div>';}).join('')+'</div>':'')+
+  (t?'<div class="card"><h3>TBSの答え合わせ</h3><div class="scroll"><table><thead><tr><th>解答欄</th><th>解答</th><th>正解</th><th></th></tr></thead><tbody>'+t.items.map((it,j)=>{const v=r.tbsAns[j];return '<tr><td>'+esc(it.label)+'</td><td class="en">'+(v==null||v===''?'–':(it.type==='choice'?esc(it.choices[v]):esc(v)))+'</td><td class="en"><b>'+(it.type==='choice'?esc(it.choices[it.answer]):fmt(it.answer))+'</b></td><td>'+(r.tbsRes[j]?'○':'×')+'</td></tr>';}).join('')+'</tbody></table></div>'+(t.explanation?'<p class="small" style="white-space:pre-wrap">'+esc(t.explanation)+'</p>':'')+'</div>':'')+
+  '<button class="btn pri wide" data-act="boss-start" data-a="'+r.a+'">もう一度挑戦する</button><button class="btn wide" data-act="back">マップへ戻る</button>';}
 
 /* ============ 模試 ============ */
 function allMocks(){const o={sample:SAMPLE};Object.keys(MOCKS).forEach(k=>o[k]=MOCKS[k]);return o;}
@@ -1986,7 +2881,7 @@ function startMock(id){
 function finishMock(){
   const r=V.run;if(!r)return;clearInterval(r.tm);
   const g=grade(r.m,r.ans);
-  const arr=(P.results[r.id]=P.results[r.id]||[]);arr.push({d:Date.now(),s:g.s,m:g.mx});while(arr.length>5)arr.shift();touch();
+  const arr=(P.results[r.id]=P.results[r.id]||[]);arr.push({d:Date.now(),s:g.s,m:g.mx});while(arr.length>5)arr.shift();touch();if(typeof onMockDone==='function')onMockDone(g);
   V.result={m:r.m,ans:r.ans,g};V.run=null;render();window.scrollTo(0,0);
 }
 function exhibits(q){return (q.exhibits||[]).map(x=>'<div><div class="small muted">'+esc(x.title||'Exhibit')+'</div><div class="exh">'+esc(x.text)+'</div></div>').join('');}
@@ -2017,6 +2912,7 @@ function vResult(R){
   '<div class="scroll"><table><thead><tr><th>分野</th><th class="n">得点</th><th class="n">正答率</th></tr></thead><tbody>'+Object.keys(g.areas).map(k=>'<tr><td>'+esc(k)+'</td><td class="n">'+g.areas[k].s+'/'+g.areas[k].m+'</td><td class="n">'+pct(g.areas[k].s,g.areas[k].m)+'%</td></tr>').join('')+'</tbody></table></div>'+
   '<button class="btn pri wide" data-act="back">模試一覧に戻る</button></div><h3>問題ごとの振り返り</h3>'+rev;
 }
+
 
 
 /* ============ バックアップ ============ */
@@ -2052,40 +2948,67 @@ function readBackup(text){
   const ms={};Object.keys(o.mocks||{}).forEach(k=>{if(!validateMock(o.mocks[k]).length)ms[k]=o.mocks[k];});
   o.mocks=ms;V.bk={pending:o};render();
 }
-/* ============ 描画と操作 ============ */
+
+/* ============ 描画 ============ */
+function applyTheme(){const th=P.g.theme||'dark';const el=document.documentElement;if(th==='system')el.removeAttribute('data-theme');else el.setAttribute('data-theme',th);
+  try{localStorage.setItem('far-theme',th);}catch(e){}
+  const dark=th==='dark'||(th==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#18272a':'#ffffff');}
 function render(){
-  let h;
+  let h;const full=!!(V.run||V.quiz||V.boss);
   if(V.run)h=vRun(V.run);
+  else if(V.boss)h=vBoss(V.boss);
+  else if(V.bres)h=vBossResult(V.bres);
   else if(V.result)h=vResult(V.result);
   else if(V.quiz)h=vQuiz(V.quiz);
-  else if(V.cards)h=vCards(V.cards);
+  else if(V.bossIntro)h=vBossIntro(V.bossIntro);
   else if(V.unit)h=vUnit(V.unit);
-  else h=({home:vHome,learn:vLearn,practice:vPractice,terms:vTerms,mock:vMock}[V.tab]||vHome)();
+  else h=({home:vHome,map:vMap,practice:vPractice,career:vCareer,mock:vMock}[V.tab]||vHome)();
   $('#app').innerHTML=h;
-  $('#tabs').style.display=V.run?'none':'';
-  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===V.tab));
+  $('#tabs').style.display=full?'none':'';
+  const hr=$('#hdr-right');if(hr)hr.innerHTML=hdrChip();
+  document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.tab===V.tab;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 }
-function startQuiz(ids,title,max){ids=shuffle(ids);if(max)ids=ids.slice(0,max);if(!ids.length)return;V.quiz={ids,ord:ids.map(id=>shuffle(QMAP[id].q.c.map((_,k)=>k))),title,i:0,picked:null,ok:0,miss:[],ja:false,done:false};render();window.scrollTo(0,0);}
+function startQuiz(ids,title,max,kind){ids=shuffle(ids);if(max)ids=ids.slice(0,max);startSession(kind||'practice',title,ids,[]);}
+
+/* ============ 操作 ============ */
 const ACT={
   goto(d){const el=document.getElementById('sec-'+d.i);if(el){let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}},
-  unit(d){V.unit=UNITS.find(u=>u.id===d.id);V.quiz=null;V.tab='learn';render();window.scrollTo(0,0);},
-  back(){if(V.quiz){V.quiz=null;}else if(V.cards){V.cards=null;}else if(V.result){V.result=null;}else if(V.unit){V.unit=null;}render();window.scrollTo(0,0);},
-  'toggle-done'(d){if(P.lessons[d.id])delete P.lessons[d.id];else P.lessons[d.id]=1;touch();render();},
-  'quiz-unit'(d){const u=UNITS.find(x=>x.id===d.id);startQuiz(u.qs.map(q=>q.id),u.t);},
+  today(){startToday();},
+  unit(d){V.unit=UNITS.find(u=>u.id===d.id);V.quiz=null;V.tab='map';V.mapArea=V.unit.area;render();window.scrollTo(0,0);},
+  back(){if(V.quiz){const k=V.quiz.kind;V.quiz=null;if(k!=='unit')V.unit=null;}else if(V.bres){V.bres=null;}else if(V.result){V.result=null;}else if(V.bossIntro){V.bossIntro=null;}else if(V.unit){V.unit=null;}render();window.scrollTo(0,0);},
+  'map-area'(d){V.mapArea=d.a;render();},
+  'toggle-done'(d){const g=P.g;if(P.lessons[d.id])delete P.lessons[d.id];else{P.lessons[d.id]=1;if(!g.lessonXP[d.id]){g.lessonXP[d.id]=1;addXP(30);snd('ok');toast('解説を読み終えた（+30 XP）');}checkBadges();}touch();render();},
+  'quiz-unit'(d){const u=UNITS.find(x=>x.id===d.id);V.unit=u;startQuiz(u.qs.map(q=>q.id),u.t,0,'unit');},
+  'quiz-due'(){const ids=dueIds();startSession('practice','期限が来た復習',ids.slice(0,20),[],{rev:new Set(ids)});},
   'quiz-rand'(){startQuiz(ALLQ,'全範囲ランダム',10);},
-  'quiz-wrong'(){startQuiz(wrongIds(),'間違えた問題');},
+  'quiz-wrong'(){startQuiz(wrongIds(),'間違えた問題',20);},
   'quiz-new'(){startQuiz(newIds(),'未回答の問題',10);},
-  'quiz-retry'(){startQuiz(V.quiz.miss,'解き直し');},
+  'quiz-retry'(){const z=V.quiz;startSession(z.kind==='today'?'practice':z.kind,'解き直し',z.miss,[]);},
   'quiz-ja'(){V.quiz.ja=true;render();},
-  'quiz-pick'(d){const z=V.quiz;if(z.picked!=null)return;z.picked=+d.i;const id=z.ids[z.i],ok=z.picked===QMAP[id].q.a;const r=P.q[id]||{n:0,ok:0};r.n++;if(ok){r.ok++;z.ok++;}else z.miss.push(id);r.last=ok?1:0;P.q[id]=r;
-    const u=QMAP[id].u;if(!P.lessons[u.id]&&u.qs.every(q=>P.q[q.id]&&P.q[q.id].last))P.lessons[u.id]=1;touch();render();},
-  'quiz-next'(){const z=V.quiz;if(z.i+1<z.ids.length){z.i++;z.picked=null;z.ja=false;}else z.done=true;render();window.scrollTo(0,0);},
-  'cards-start'(d){let l=TERMS.map((t,i)=>i);if(d.mode==='todo')l=l.filter(i=>!P.cards[TERMS[i].en]);if(!l.length)return;V.cards={list:shuffle(l),i:0,show:false};render();window.scrollTo(0,0);},
-  'cards-flip'(){V.cards.show=!V.cards.show;render();},
-  'cards-mark'(d){const c=V.cards,t=TERMS[c.list[c.i]];if(d.k==='1')P.cards[t.en]=1;else delete P.cards[t.en];touch();c.i++;c.show=false;render();},
+  'quiz-pick'(d){const z=V.quiz;if(z.picked!=null)return;z.picked=+d.i;const id=z.items[z.i].id,ok=z.picked===QMAP[id].q.a;
+    let gain=0;if(ok){z.ok++;z.combo++;z.maxCombo=Math.max(z.maxCombo,z.combo);if(z.combo>P.g.maxCombo)P.g.maxCombo=z.combo;const cb=z.combo>=3?Math.min(10,(z.combo-2)*2):0;gain=10+cb;z.parts.ok+=10;z.parts.combo+=cb;}
+    else{z.combo=0;gain=2;z.parts.wrong+=2;z.miss.push(id);}
+    const srs=answerQ(id,ok);addXP(gain);z.xp+=gain;
+    if(checkGoal()){z.goalHit=true;z.parts.goal+=50;z.xp+=50;setTimeout(()=>{snd('goal');buzz([30,60,30]);toast('今日の目標を達成（+50 XP）');},350);}
+    z.newBadges=z.newBadges.concat(checkBadges());
+    z.last={ok,gain,srs};if(ok){snd(z.combo>=3?'combo':'ok');buzz(15);}else{snd('ng');buzz([40,40,40]);}
+    touch();render();},
+  'quiz-next'(){const z=V.quiz;if(z.i+1<z.items.length){z.i++;z.picked=null;z.ja=false;z.show=false;z.last=null;}else z.done=true;render();window.scrollTo(0,0);},
+  't-flip'(){V.quiz.show=!V.quiz.show;render();},
+  't-mark'(d){const z=V.quiz,tm=TERMS[z.items[z.i].ix];const k=d.k==='1';answerT(tm.en,k);const gain=k?2:1;addXP(gain);z.xp+=gain;z.parts.terms+=gain;if(k)snd('ok');z.newBadges=z.newBadges.concat(checkBadges());touch();ACT['quiz-next']();},
+  'cards-start'(d){let l=TERMS.map((t,i)=>i);if(d.mode==='todo')l=l.filter(i=>!P.cards[TERMS[i].en]);l=shuffle(l).slice(0,20);if(!l.length)return;startSession('terms','用語カード',[],l);},
+  'boss-intro'(d){V.bossIntro=d.a;render();window.scrollTo(0,0);},
+  'boss-start'(d){V.bres=null;V.bossIntro=null;startBoss(d.a);},
+  'boss-pick'(d){const b=V.boss;if(b.picked!=null)return;b.picked=+d.i;const id=b.ids[b.i],ok=b.picked===QMAP[id].q.a;answerQ(id,ok);
+    if(ok){b.ok++;b.hp-=8;b.combo++;const gain=10+(b.combo>=3?Math.min(10,(b.combo-2)*2):0);addXP(gain);b.xp+=gain;snd('hit');buzz(25);}else{b.combo=0;b.miss.push(id);addXP(2);b.xp+=2;snd('ng');buzz([40,40,40]);}
+    if(checkGoal())setTimeout(()=>{snd('goal');toast('今日の目標を達成（+50 XP）');},400);
+    b.last={ok,d:8};checkBadges();touch();render();},
+  'boss-next'(){const b=V.boss;b.last=null;if(b.i+1<b.ids.length){b.i++;b.picked=null;}else if(b.tbs){b.phase='tbs';}else{finishBoss();return;}render();window.scrollTo(0,0);},
+  'boss-item'(d){const b=V.boss;b.tbsAns[+d.j]=b.tbsAns[+d.j]===+d.i?null:+d.i;render();},
+  'boss-tbs'(){const b=V.boss;gradeBossTbs(b);if(b.tbsOk)snd('hit');finishBoss();},
   'mock-start'(d){startMock(d.id);},
   'mock-ask'(d){V.ask=d.id||null;render();},
-  'mock-del'(d){delete MOCKS[d.id];delete P.results[d.id];P.del=P.del||{};P.del[d.id]=1;V.ask=null;dropMock(d.id);touch();render();},
+  'mock-del'(d){delete MOCKS[d.id];delete P.results[d.id];P.del=P.del||{};P.del[d.id]=1;V.ask=null;touch();render();},
   'mock-paste'(){const t=$('#mock-paste').value.trim();if(!t){V.imp={ok:false,msgs:['貼り付け欄が空である。']};render();return;}importText(t);},
   'copy-tpl'(){const ta=$('#tpl'),msg=$('#copy-msg');const done=()=>{msg.textContent='コピーした';};const fb=()=>{ta.focus();ta.select();msg.textContent='選択した。長押しまたは Ctrl+C でコピーできる';};
     try{navigator.clipboard.writeText(ta.value).then(done,fb);}catch(e){fb();}},
@@ -2099,26 +3022,33 @@ const ACT={
   'run-quit'(){V.run.quit=true;render();},
   'run-cancel'(){V.run.confirm=V.run.quit=false;render();},
   'run-submit'(){finishMock();},
+  'run-quit-yes'(){clearInterval(V.run.tm);V.run=null;render();window.scrollTo(0,0);},
   'bk-export'(){exportBackup();},
   'bk-show'(){V.bk={ok:false,msg:'',txt:JSON.stringify(backupData())};render();},
   'bk-copy'(){const ta=$('#bk-txt');try{navigator.clipboard.writeText(ta.value).then(()=>{V.bk.msg='コピーした。';V.bk.ok=true;render();},()=>{ta.focus();ta.select();});}catch(e){ta.focus();ta.select();}},
   'bk-cancel'(){V.bk=null;render();},
-  'bk-apply'(){const o=V.bk.pending;P=Object.assign({lessons:{},q:{},cards:{},results:{},del:{},ts:0},o.progress);P.ts=Date.now();MOCKS=o.mocks||{};saveLocal();if(cloud){pushProgress();Object.keys(MOCKS).forEach(pushMock);}V.bk={ok:true,msg:'バックアップを読み込んだ。'};render();},
-  'run-quit-yes'(){clearInterval(V.run.tm);V.run=null;render();window.scrollTo(0,0);}
+  'bk-apply'(){const o=V.bk.pending;P=Object.assign(PDEF(),o.progress);P.ts=Date.now();MOCKS=o.mocks||{};ensureG();applyTheme();saveLocal();V.bk={ok:true,msg:'バックアップを読み込んだ。'};render();}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=ACT[el.dataset.act];if(f)f(el.dataset);});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='term-q'){$('#term-list').innerHTML=termRows(t.value.trim());}
   else if(t.dataset.in==='num'&&V.run){V.run.ans[V.run.i]=t.value;}
-  else if(t.dataset.in==='item'&&V.run){V.run.ans[V.run.i][+t.dataset.j]=t.value;}});
+  else if(t.dataset.in==='item'&&V.run){V.run.ans[V.run.i][+t.dataset.j]=t.value;}
+  else if(t.dataset.in==='bossitem'&&V.boss){V.boss.tbsAns[+t.dataset.j]=t.value;}});
 document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.set){const g=P.g,k=t.dataset.set;let v=t.type==='checkbox'?t.checked:t.value;if(k==='goal'||k==='wdays')v=+v;g[k]=v;if(k==='theme')applyTheme();if(k==='goal'){const d=dayRec(dayKey());if(!d.done&&d.n>=g.goal)checkGoal();}touch();if(k==='sound'&&v)snd('ok');render();return;}
   if(t.id==='bk-file'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>readBackup(String(fr.result));fr.onerror=()=>{V.bk={ok:false,msg:'ファイルを読み込めなかった。'};render();};fr.readAsText(t.files[0]);t.value='';return;}
   if(t.id==='mock-file'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>importText(String(fr.result));fr.onerror=()=>{V.imp={ok:false,msgs:['ファイルを読み込めなかった。貼り付け欄を使う方法もある。']};render();};fr.readAsText(t.files[0]);}});
-function route(){const t=(location.hash||'').replace('#','');if(V.run)return;V.tab=['home','learn','practice','terms','mock'].indexOf(t)>=0?t:'home';V.unit=V.quiz=V.cards=V.result=null;V.imp=null;V.ask=null;V.bk=null;render();window.scrollTo(0,0);}
+const TABS=['home','map','practice','career','mock'],ALIAS={learn:'map',terms:'practice'};
+function route(){let t=(location.hash||'').replace('#','');t=ALIAS[t]||t;if(V.run||V.quiz||V.boss)return;V.tab=TABS.indexOf(t)>=0?t:'home';V.unit=V.result=V.bres=V.bossIntro=null;V.imp=null;V.ask=null;V.bk=null;render();window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);
-loadLocal();route();initCloud();
-window.addEventListener('online',()=>setSync(cloud?'cloud':'local'));window.addEventListener('offline',()=>setSync(cloud?'cloud':'local'));setSync('local');
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&P.g){applyFreezes();if(!V.quiz&&!V.run&&!V.boss)render();}});
+window.addEventListener('online',()=>{const hr=$('#hdr-right');if(hr)hr.innerHTML=hdrChip();});window.addEventListener('offline',()=>{const hr=$('#hdr-right');if(hr)hr.innerHTML=hdrChip();});
+
+/* ============ 起動 ============ */
+loadLocal();ensureG();applyTheme();applyFreezes();checkBadges();saveLocal();route();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+
 </script>
 </body>
 </html>

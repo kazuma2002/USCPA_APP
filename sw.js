@@ -1,5 +1,5 @@
 // FAR学習帳のサービスワーカー（src/build.js が生成する。直接編集しない）
-const VERSION = 'far-285debe83c';
+const VERSION = 'far-f5f69b16c0';
 const FONT_CACHE = 'far-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './mock/far-mock-sample.json'];

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FAR 学習帳</title>
+<script>try{var __t=localStorage.getItem("far-theme")||"dark";if(__t!=="system")document.documentElement.setAttribute("data-theme",__t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="description" content="簿記2級レベルから学ぶUSCPA FAR（財務会計）の学習アプリ。図解つきの解説、英語の確認問題、JSONで追加できる模試。">
-<meta name="theme-color" content="#0d7663">
+<meta name="theme-color" content="#18272a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -129,7 +130,7 @@ textarea.field{min-height:120px;font-family:var(--f-mono);font-size:13px;line-he
 .big{font-family:var(--f-mono);font-size:44px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 11px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;border-top:3px solid transparent}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 10px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;border-top:3px solid transparent}
 .tabs a b{font-family:var(--f-mono);font-size:11px;font-weight:500}
 .tabs a.on{color:var(--accent);border-top-color:var(--accent)}
 .flash{border:1px solid var(--line);background:var(--surface);border-radius:12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;cursor:pointer;width:100%}
@@ -172,20 +173,107 @@ table.tb tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .dg .pt.a{fill:var(--accent)} .dg .pt.b{fill:var(--bridge)} .dg .pt.r{fill:var(--bad)} .dg .pt.g{fill:var(--good)}
 .dg .dot{fill:var(--surface);stroke:var(--accent);stroke-width:2} .dg .dot.b{stroke:var(--bridge)} .dg .dot.r{stroke:var(--bad)} .dg .dot.g{stroke:var(--good)}
 .dg .band.a{fill:var(--accent-soft)} .dg .band.b{fill:var(--bridge-soft)} .dg .band.r{fill:var(--bad-soft)} .dg .band.g{fill:var(--good-soft)}
+/* ---- ゲーム要素 ---- */
+.tabs a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;white-space:nowrap;text-decoration:none;min-height:30px;box-sizing:border-box;border:0;cursor:pointer;font-family:inherit}
+.chip.acc{background:var(--accent-soft);color:var(--accent)} .chip.gold{background:var(--bridge-soft);color:var(--bridge)} .chip.red{background:var(--bad-soft);color:var(--bad)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.streak{display:flex;align-items:center;gap:12px}
+.streak svg{width:40px;height:40px;flex:none;fill:none;stroke:var(--bridge);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.streak .num{font-size:26px;font-weight:700;line-height:1.2}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:11px;color:var(--muted)}
+.week>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.week i{display:block;width:30px;height:30px;border-radius:50%;background:var(--line);box-sizing:border-box}
+.week .done i{background:var(--accent)} .week .frz i{background:var(--bridge-soft);border:2px dashed var(--bridge)} .week .today{color:var(--ink);font-weight:700} .week .today i{background:transparent;border:2px solid var(--accent)} .week .today.done i{background:var(--accent)} .week .fut i{opacity:.45}
+.goal{display:flex;align-items:center;gap:16px}
+.ring{flex:none}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--accent-soft)} .ring .fg{stroke:var(--accent);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:var(--ink);font-family:var(--f-mono);font-weight:600}
+.ring .sub{fill:var(--muted);font-family:var(--f-body);font-weight:400}
+.bigbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px 16px;min-height:66px;width:100%;cursor:pointer;font-family:inherit}
+.bigbtn b{font-size:18px} .bigbtn span{font-size:12px;opacity:.9}
+.meter{position:relative;height:12px;background:var(--line);border-radius:99px}
+.meter>i{display:block;height:100%;border-radius:99px;background:var(--accent)} .meter.gold>i{background:var(--bridge)} .meter.red>i{background:var(--bad)}
+.meter .mark{position:absolute;top:-4px;width:2px;height:20px;background:var(--bad)}
+.rowx{display:flex;align-items:baseline;gap:8px} .rowx>.grow{flex:1}
+.sess-top{display:flex;align-items:center;gap:10px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;margin-left:-10px}
+.iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xpgain{font-family:var(--f-mono);font-size:18px;font-weight:600;color:var(--good)}
+.srsbox{display:flex;align-items:center;gap:10px;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+.srsbox svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stars{letter-spacing:2px;font-size:13px;white-space:nowrap} .stars b{color:var(--bridge);font-weight:400} .stars s{color:var(--muted);opacity:.55;text-decoration:none}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stage{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;width:calc(100% - var(--off,0px));margin-left:var(--off,0px)}
+.stage .dot{width:52px;height:52px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-weight:600;background:var(--surface);border:2px solid var(--line);color:var(--muted);box-sizing:border-box}
+.stage.st .dot{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.stage.cur .dot{width:58px;height:58px;background:var(--accent);border:0;color:var(--accent-ink);box-shadow:0 0 0 6px var(--accent-soft);font-size:17px}
+.stage .tt{font-size:14px;font-weight:700;line-height:1.4} .stage .sub{font-size:12px;color:var(--muted)} .stage.cur .sub{color:var(--accent);font-weight:700}
+.bosscard{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--bad);border-radius:12px;padding:10px 12px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.bosscard.won{border-color:var(--good)}
+.bossicon{width:52px;height:52px;flex:none;border-radius:12px;background:var(--bad-soft);display:flex;align-items:center;justify-content:center}
+.bossicon svg{width:30px;height:30px;fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bosshead{background:#13272b;color:#fff;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+:root[data-theme="dark"] .bosshead{background:#0a1214;border:1px solid var(--line)}
+.bosshead .meter{background:#2c4044} .bosshead .meter>i{background:#f08a80}
+.bosshead .muted{color:#c9d6d4}
+.dmg{display:flex;align-items:center;gap:8px;border-radius:8px;padding:8px 12px;font-size:13px}
+.dmg.ok{background:var(--good-soft)} .dmg.ng{background:var(--bad-soft)}
+.ladder{display:flex;flex-direction:column;gap:4px}
+.ladder>div{display:flex;align-items:center;gap:10px;min-height:36px}
+.ladder i{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid var(--line);box-sizing:border-box}
+.ladder .got i{background:var(--accent);border-color:var(--accent)} .ladder .now{background:var(--accent-soft);border-radius:8px;padding:0 8px;margin:0 -8px} .ladder .next i{border-color:var(--bridge)} .ladder .far{color:var(--muted)}
+.heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px}
+.heat i{border-radius:3px;background:var(--line)} .heat .p{background:var(--accent-soft);outline:1px solid var(--accent)} .heat .d{background:var(--accent)} .heat .f{background:var(--bridge-soft);outline:1px dashed var(--bridge)} .heat .t{outline:2px solid var(--ink)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;text-align:center}
+.badge{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:1.4}
+.badge .b{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bridge)}
+.badge .b svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge.off{color:var(--muted)} .badge.off .b{background:transparent;border:2px dashed var(--line)} .badge.off .b svg{stroke:var(--muted)}
+.newbadge{display:flex;align-items:center;gap:12px;background:var(--bridge-soft);border:1px solid var(--bridge);border-radius:12px;padding:12px 14px}
+.newbadge .b{width:46px;height:46px;flex:none;border-radius:50%;background:var(--bridge);display:flex;align-items:center;justify-content:center}
+.newbadge .b svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.tiles b{display:block;font-family:var(--f-mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.tiles span{font-size:11px;color:var(--muted)}
+.setrow{display:flex;align-items:center;gap:10px;min-height:48px;flex-wrap:wrap}
+.setrow label{flex:1;font-size:14px;min-width:120px}
+.setrow select,.setrow input[type=date]{min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:0 10px;font:inherit}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:background .2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);transition:transform .2s}
+.sw input:checked+span{background:var(--accent)} .sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.flash .f-hint{font-size:12px;color:var(--muted)}
+.okmark{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#hdr-right .chip{font-size:12px}
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);z-index:20;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;max-width:min(90vw,420px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:no-preference){
+ .pop{animation:pop .5s ease-out} @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+ .shake{animation:shake .35s} @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+ .ring .fg{transition:stroke-dasharray .6s ease-out}
+}
 @media (max-width:400px){.stats{grid-template-columns:1fr 1fr}.big{font-size:38px}}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><div class="brand"><span>FAR</span>学習帳</div><div class="sync" id="sync">この端末に保存</div></div></header>
+<header class="top"><div class="top-in"><div class="brand"><span>FAR</span>学習帳</div><div id="hdr-right"></div></div></header>
 <main id="app"></main>
 <nav class="tabs" id="tabs" aria-label="メニュー"><div class="tabs-in">
-<a href="#home" data-tab="home">ホーム<b>Home</b></a>
-<a href="#learn" data-tab="learn">学習<b>Learn</b></a>
-<a href="#practice" data-tab="practice">演習<b>MCQ</b></a>
-<a href="#terms" data-tab="terms">用語<b>Terms</b></a>
-<a href="#mock" data-tab="mock">模試<b>Mock</b></a>
+<a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>ホーム</a>
+<a href="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l6 2 5-2v16l-5 2-6-2-5 2V6zM9 4v16M15 6v16"/></svg>マップ</a>
+<a href="#practice" data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>演習</a>
+<a href="#career" data-tab="career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M16 6h3v2a3 3 0 0 1-3 3M8 6H5v2a3 3 0 0 0 3 3"/></svg>実績</a>
+<a href="#mock" data-tab="mock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>模試</a>
 </div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script type="application/json" id="sample-mock">
 {
@@ -675,348 +763,20 @@ qs:[
 {q:'Quoted prices in active markets for identical assets are which level of the fair value hierarchy?',ja:'活発な市場における同一資産の相場価格は、公正価値ヒエラルキーのどのレベルか。',c:['Level 1','Level 2','Level 3','Not part of the hierarchy'],a:0,ex:'Level 1が最も信頼性が高い。類似資産の相場価格などはLevel 2、観察不能なインプットはLevel 3である。'}]}
 ];
 
-function ADD(id,d){const u=UNITS.find(x=>x.id===id);if(!u)return;if(d.secs)u.secs=d.secs;if(d.qs)u.qs=u.qs.concat(d.qs);}
+const USEDQ=new Set();
+function _qid(u){u.qs.forEach((q,i)=>{if(!q.id){let k=i+1;while(USEDQ.has(u.id+'q'+k))k++;q.id=u.id+'q'+k;}USEDQ.add(q.id);});}
+function _u(id){return UNITS.find(x=>x.id===id);}
+/* 既存単元に解説・問題を追加する。既存の問題IDは変えない */
+function ADD(id,d){const u=_u(id);if(!u)return;_qid(u);if(d.secs)u.secs=d.secs;if(d.moresecs)u.secs=(u.secs||[]).concat(d.moresecs);if(d.patch)Object.assign(u,d.patch);if(d.qs){u.qs=u.qs.concat(d.qs);_qid(u);}}
+/* 新しい単元を追加する */
+function ADDUNIT(u){u.qs=u.qs||[];u.terms=u.terms||[];u.secs=u.secs||[];UNITS.push(u);_qid(u);}
+/* 問題をIDを保ったまま別の単元へ移す */
+function MOVEQ(from,to,ids){const a=_u(from),b=_u(to);_qid(a);_qid(b);ids.forEach(id=>{const i=a.qs.findIndex(q=>q.id===id);if(i>=0)b.qs.push(a.qs.splice(i,1)[0]);});}
+/* 解説の節を見出しで指定して別の単元へ移す */
+function MOVESEC(from,to,heads){const a=_u(from),b=_u(to);heads.forEach(hd=>{const i=(a.secs||[]).findIndex(s=>s.h===hd);if(i>=0)b.secs=(b.secs||[]).concat(a.secs.splice(i,1));});}
+let BOSSTBS={I:[],II:[],III:[]};
 </script>
 <!--CONTENT-->
-<script>
-"use strict";
-/* ============ 状態 ============ */
-const QMAP={}, ALLQ=[], TERMS=[];
-UNITS.forEach((u,ui)=>{u.no=ui+1;u.qs.forEach((q,i)=>{q.id=u.id+'q'+(i+1);QMAP[q.id]={q,u};ALLQ.push(q.id);});u.terms.forEach(t=>TERMS.push({en:t[0],ja:t[1],u}));});
-const SAMPLE=JSON.parse(document.getElementById('sample-mock').textContent);
-const LS='far-gakushucho-v1';
-let P={lessons:{},q:{},cards:{},results:{},del:{},ts:0};
-let MOCKS={};
-let V={tab:'home',unit:null,quiz:null,run:null,result:null,cards:null,imp:null,ask:null};
-let cloud=null, pushT=null, chain=Promise.resolve();
-
-
-function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LS)||'null');if(r){P=Object.assign(P,r.P||{});MOCKS=r.M||{};}}catch(e){}}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({P:P,M:MOCKS}));}catch(e){}}
-function setSync(s){const el=$('#sync');if(!el)return;const off=(typeof navigator!=='undefined'&&navigator.onLine===false)?'・オフライン':'';el.textContent=(s==='cloud'?'アカウントに保存':s==='saving'?'保存中…':s==='err'?'保存に失敗（端末には保存済み）':'この端末に保存')+off;}
-function touch(){P.ts=Date.now();saveLocal();if(cloud){setSync('saving');clearTimeout(pushT);pushT=setTimeout(pushProgress,1500);}}
-function pushProgress(){if(!cloud)return;const body={json:JSON.stringify(P),ts:P.ts};chain=chain.then(()=>cloud.doc('progress').set(body)).then(()=>setSync('cloud')).catch(()=>setSync('err'));}
-function pushMock(id){if(!cloud)return;const body={json:JSON.stringify(MOCKS[id]),ts:Date.now()};chain=chain.then(()=>cloud.doc('mock_'+id).set(body)).then(()=>setSync('cloud')).catch(()=>{setSync('err');});}
-function dropMock(id){if(!cloud)return;chain=chain.then(()=>cloud.doc('mock_'+id).delete()).catch(()=>{});}
-function timeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);}
-async function initCloud(){
-  try{
-    if(!window.claude||typeof window.claude.use!=='function')return;
-    const res=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
-    const db=res[0],user=res[1];
-    if(!db||!user)return;
-    const uid=await user.id();
-    if(!uid)return;
-    const col=db.collection('data/users/'+uid);
-    const snap=await timeout(col.get(),10000);
-    let cp=null;const cm={};
-    snap.docs.forEach(d=>{const v=d.data();if(!v||typeof v.json!=='string')return;try{if(d.id==='progress')cp=JSON.parse(v.json);else if(d.id.indexOf('mock_')===0)cm[d.id.slice(5)]=JSON.parse(v.json);}catch(e){}});
-    cloud=col;
-    const localNewer=P.ts>((cp&&cp.ts)||0);
-    if(cp&&!localNewer)P=Object.assign({lessons:{},q:{},cards:{},results:{},del:{},ts:0},cp);
-    const localOnly=[];
-    Object.keys(MOCKS).forEach(id=>{if(!cm[id])localOnly.push(id);});
-    Object.keys(cm).forEach(id=>{MOCKS[id]=cm[id];});
-    Object.keys(P.del||{}).forEach(id=>{if(MOCKS[id]){delete MOCKS[id];dropMock(id);}});
-    saveLocal();
-    localOnly.forEach(id=>{if(MOCKS[id])pushMock(id);});
-    if(localNewer)pushProgress();else setSync('cloud');
-    render();
-  }catch(e){/* 端末保存のまま続行 */}
-}
-
-/* ============ 集計 ============ */
-function qStats(ids){let tried=0,ok=0;ids.forEach(id=>{const r=P.q[id];if(r){tried++;if(r.last)ok++;}});return {n:ids.length,tried,ok};}
-const wrongIds=()=>ALLQ.filter(id=>P.q[id]&&!P.q[id].last);
-const newIds=()=>ALLQ.filter(id=>!P.q[id]);
-
-/* ============ 画面 ============ */
-function vHome(){
-  const done=UNITS.filter(u=>P.lessons[u.id]).length, st=qStats(ALLQ), next=UNITS.find(u=>!P.lessons[u.id]);
-  const areaRows=Object.keys(AREAS).map(a=>{const us=UNITS.filter(u=>u.area===a);const d=us.filter(u=>P.lessons[u.id]).length;const s=qStats(us.flatMap(u=>u.qs.map(q=>q.id)));
-    return '<div><div class="row small"><span class="grow"><b>'+AREAS[a]+'</b></span><span class="muted">学習 '+d+'/'+us.length+'・正答 '+s.ok+'/'+s.n+'</span></div><div class="bar"><i style="width:'+pct(d,us.length)+'%"></i></div></div>';}).join('');
-  return '<h1>簿記2級から始めるUSCPA FAR</h1>'+
-  '<p class="muted small">各単元は「要点 → 簿記2級との違い → 図解つきの詳細解説 → 英語の確認問題」の順に進む。詳細解説は概念の説明のあとに数値例と図を置いている。問題文は本試験と同じ英語で、和訳と日本語解説を付けている。</p>'+
-  '<div class="stats"><div class="stat"><b>'+done+'<span class="small muted">/'+UNITS.length+'</span></b><span>学習済み単元</span></div><div class="stat"><b>'+st.tried+'<span class="small muted">/'+st.n+'</span></b><span>解いた問題</span></div><div class="stat"><b>'+(st.tried?pct(st.ok,st.tried)+'%':'–')+'</b><span>直近の正答率</span></div></div>'+
-  (next?'<div class="card"><h3>次に学ぶ単元</h3><div class="row"><div class="grow"><div class="row"><span class="pill area">'+next.area+'</span><span class="pill '+next.lv+'">'+LV[next.lv]+'</span></div><h2>'+next.no+'. '+esc(next.t)+'</h2><div class="en muted small">'+esc(next.en)+'</div></div></div><button class="btn pri wide" data-act="unit" data-id="'+next.id+'">この単元を学ぶ</button></div>':'<div class="card"><h2>全単元を学習済みである</h2><p class="small muted">演習タブで間違えた問題を解き直し、模試タブで時間を計って確認するとよい。</p></div>')+
-  '<div class="card"><h3>領域別の進捗</h3>'+areaRows+'</div>'+
-  '<div class="card"><h3>FAR試験の概要（2026年Blueprint）</h3><dl class="facts"><dt>試験時間</dt><dd>4時間</dd><dt>出題形式</dt><dd>MCQ 50問 ＋ TBS 7問</dd><dt>合格点</dt><dd>75（0〜99の換算スコア）</dd><dt>Area I</dt><dd>Financial Reporting 30–40%</dd><dt>Area II</dt><dd>Select Balance Sheet Accounts 30–40%</dd><dt>Area III</dt><dd>Select Transactions 25–35%</dd></dl>'+
-  '<p class="small muted">出題範囲と配点はAICPAのCPA Exam Blueprintsによる。本アプリの解説は学習用の要約であり、基準の改訂や範囲の変更は公式資料で確認すること。参考: <a href="https://www.becker.com/blog/cpa/new-cpa-exam-exposure-draft" target="_blank" rel="noopener">Becker「2026 CPA Exam blueprint」</a>、<a href="https://accounting.uworld.com/cpa-review/cpa-exam/far/" target="_blank" rel="noopener">UWorld「FAR Exam Overview」</a></p></div>'+
-  '<div class="card"><h3>ラベルの意味</h3><div class="row"><span class="pill same">2級と共通</span><span class="small">2級の知識でほぼ解ける</span></div><div class="row"><span class="pill ext">2級の発展</span><span class="small">2級の処理に米国固有の論点が加わる</span></div><div class="row"><span class="pill new">新規論点</span><span class="small">2級では扱わない</span></div></div>'+vBackup();
-}
-function unitRow(u){const s=qStats(u.qs.map(q=>q.id));
-  return '<li><button class="uitem" data-act="unit" data-id="'+u.id+'"><span class="no">'+String(u.no).padStart(2,'0')+'</span><span class="grow"><span class="tt">'+esc(u.t)+'</span><br><span class="sub">'+esc(u.en)+'</span><br><span class="pill '+u.lv+'">'+LV[u.lv]+'</span> '+(P.lessons[u.id]?'<span class="pill done">学習済み</span> ':'')+'<span class="small muted">問題 '+s.ok+'/'+s.n+'</span></span><span class="chev" aria-hidden="true">›</span></button></li>';}
-function vLearn(){
-  return '<h1>学習</h1><p class="small muted">上から順に進めると、財務諸表の全体像 → 個別の勘定 → 個別の取引の順に積み上がる。</p>'+
-  Object.keys(AREAS).map(a=>'<div class="card"><h3>'+AREAS[a]+'</h3><ul class="ulist">'+UNITS.filter(u=>u.area===a).map(unitRow).join('')+'</ul></div>').join('');
-}
-function vUnit(u){
-  const s=qStats(u.qs.map(q=>q.id)), idx=UNITS.indexOf(u), nx=UNITS[idx+1], secs=u.secs||[];
-  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ 単元一覧</button></div>'+
-  '<div><div class="row"><span class="pill area">Area '+u.area+'</span><span class="pill '+u.lv+'">'+LV[u.lv]+'</span>'+(P.lessons[u.id]?'<span class="pill done">学習済み</span>':'')+'</div><h1>'+u.no+'. '+esc(u.t)+'</h1><div class="en muted">'+esc(u.en)+'</div></div>'+
-  '<div class="card"><h3>この単元の要点</h3><ul class="pts">'+u.pts.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>'+
-  '<div class="callout"><h3>簿記2級との違い</h3><p>'+u.boki+'</p></div>'+
-  (secs.length?'<div class="card"><h3>詳細解説（全'+secs.length+'節）</h3><ol class="toc">'+secs.map((x,i)=>'<li><button class="tocb" data-act="goto" data-i="'+i+'"><span class="secno">'+(i+1)+'</span><span>'+x.h+'</span></button></li>').join('')+'</ol></div>'+
-    secs.map((x,i)=>'<section class="card sec" id="sec-'+i+'"><h2><span class="secno">'+(i+1)+'</span><span>'+x.h+'</span></h2>'+x.b+'</section>').join(''):'')+
-  (u.je?'<div class="card"><h3>'+(u.id==='u03'?'計算例のまとめ（間接法）':'仕訳例のまとめ')+'</h3>'+jeTable(u.je)+'</div>':'')+
-  '<div class="card"><h3>重要用語</h3><div class="scroll"><table><tbody>'+u.terms.map(t=>'<tr><td class="en">'+esc(t[0])+'</td><td>'+esc(t[1])+'</td></tr>').join('')+'</tbody></table></div></div>'+
-  '<div class="card"><h3>確認問題</h3><p class="small muted">全'+s.n+'問・直近正答 '+s.ok+'問</p><button class="btn pri wide" data-act="quiz-unit" data-id="'+u.id+'">確認問題を解く</button>'+
-  '<button class="btn wide" data-act="toggle-done" data-id="'+u.id+'">'+(P.lessons[u.id]?'学習済みを取り消す':'学習済みにする')+'</button>'+
-  (nx?'<button class="btn ghost wide" data-act="unit" data-id="'+nx.id+'">次の単元: '+esc(nx.t)+' ›</button>':'')+'</div>';
-}
-function vPractice(){
-  const w=wrongIds().length, n=newIds().length;
-  return '<h1>問題演習</h1><p class="small muted">英語の四択問題。解答するとその場で日本語の解説を表示する。</p>'+
-  '<div class="card"><button class="btn pri wide" data-act="quiz-rand">全範囲からランダムに10問</button><button class="btn wide" data-act="quiz-wrong"'+(w?'':' disabled')+'>間違えた問題を解き直す（'+w+'問）</button><button class="btn wide" data-act="quiz-new"'+(n?'':' disabled')+'>まだ解いていない問題（'+n+'問）</button></div>'+
-  Object.keys(AREAS).map(a=>'<div class="card"><h3>'+AREAS[a]+'</h3><ul class="ulist">'+UNITS.filter(u=>u.area===a).map(u=>{const s=qStats(u.qs.map(q=>q.id));return '<li><button class="uitem" data-act="quiz-unit" data-id="'+u.id+'"><span class="no">'+String(u.no).padStart(2,'0')+'</span><span class="grow"><span class="tt">'+esc(u.t)+'</span><br><span class="small muted">'+s.n+'問・直近正答 '+s.ok+'・未回答 '+(s.n-s.tried)+'</span></span><span class="chev" aria-hidden="true">›</span></button></li>';}).join('')+'</ul></div>').join('');
-}
-function vQuiz(z){
-  if(z.done){
-    return '<h1>結果</h1><div class="card"><div class="big">'+z.ok+'<span class="small muted"> / '+z.ids.length+'</span></div><p class="muted">'+esc(z.title)+'</p>'+
-    (z.miss.length?'<button class="btn pri wide" data-act="quiz-retry">間違えた'+z.miss.length+'問をもう一度</button>':'<p>全問正解である。</p>')+
-    '<button class="btn wide" data-act="back">戻る</button></div>'+
-    (z.miss.length?'<div class="card"><h3>復習する単元</h3><ul class="ulist">'+Array.from(new Set(z.miss.map(id=>QMAP[id].u))).map(unitRow).join('')+'</ul></div>':'');
-  }
-  const id=z.ids[z.i], it=QMAP[id], q=it.q, ans=z.picked!=null, ord=z.ord[z.i]||q.c.map((_,k)=>k);
-  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ 終了</button><span class="grow small muted">'+esc(z.title)+'</span><span class="en small">'+(z.i+1)+' / '+z.ids.length+'</span></div>'+
-  '<div class="bar"><i style="width:'+pct(z.i+(ans?1:0),z.ids.length)+'%"></i></div>'+
-  '<div class="card"><div class="row"><span class="pill area">Area '+it.u.area+'</span><span class="small muted">'+esc(it.u.t)+'</span></div>'+
-  '<p class="qtext eng">'+esc(q.q)+'</p>'+
-  (z.ja?'<p class="small" style="border-left:3px solid var(--line);padding-left:10px">'+esc(q.ja)+'</p>':'<div><button class="btn sm ghost" data-act="quiz-ja">和訳を表示</button></div>')+
-  '<div class="choices">'+ord.map((i,pos)=>'<button class="choice'+(ans?(i===q.a?' ok':(i===z.picked?' ng':'')):'')+'" data-act="quiz-pick" data-i="'+i+'"'+(ans?' disabled':'')+'><span class="k">'+'ABCD'[pos]+'</span><span class="en">'+esc(q.c[i])+'</span></button>').join('')+'</div>'+
-  (ans?'<div class="fb '+(z.picked===q.a?'ok':'ng')+'"><b class="'+(z.picked===q.a?'ok':'ng')+'">'+(z.picked===q.a?'正解':'不正解（正解は '+'ABCD'[ord.indexOf(q.a)]+'）')+'</b><p>'+esc(q.ex)+'</p>'+(z.ja?'':'<p class="small muted" style="margin-top:6px">和訳: '+esc(q.ja)+'</p>')+'</div><button class="btn pri wide" data-act="quiz-next">'+(z.i+1<z.ids.length?'次の問題へ':'結果を見る')+'</button>':'')+'</div>';
-}
-function termRows(f){f=(f||'').toLowerCase();const rows=TERMS.filter(t=>!f||t.en.toLowerCase().indexOf(f)>=0||t.ja.indexOf(f)>=0);
-  return rows.length?'<div class="scroll"><table><tbody>'+rows.map(t=>'<tr><td class="en">'+esc(t.en)+'</td><td>'+esc(t.ja)+(P.cards[t.en]?' <span class="pill same">覚えた</span>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted small">該当する用語がない。</p>';}
-function vTerms(){
-  const known=TERMS.filter(t=>P.cards[t.en]).length;
-  return '<h1>英語の会計用語</h1><p class="small muted">全'+TERMS.length+'語・覚えた '+known+'語。本試験は英語のみのため、勘定科目は英語のまま反応できる状態を目指す。</p>'+
-  '<div class="card"><button class="btn pri wide" data-act="cards-start" data-mode="todo"'+(known<TERMS.length?'':' disabled')+'>まだ覚えていない語をカードで練習</button><button class="btn wide" data-act="cards-start" data-mode="all">全部の語をカードで練習</button></div>'+
-  '<div class="card"><label for="term-q" class="small muted">用語を検索（英語・日本語）</label><input class="field" id="term-q" type="search" placeholder="例: allowance / 引当" autocomplete="off"><div id="term-list">'+termRows('')+'</div></div>';
-}
-function vCards(c){
-  if(c.i>=c.list.length)return '<h1>カード練習</h1><div class="card"><p>'+c.list.length+'語を一巡した。</p><button class="btn pri wide" data-act="back">用語一覧に戻る</button></div>';
-  const t=TERMS[c.list[c.i]];
-  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ 終了</button><span class="grow"></span><span class="en small">'+(c.i+1)+' / '+c.list.length+'</span></div>'+
-  '<button class="flash" data-act="cards-flip"><span class="f-en">'+esc(t.en)+'</span>'+(c.show?'<span class="f-ja">'+esc(t.ja)+'</span><span class="small muted">'+esc(t.u.t)+'</span>':'<span class="small muted">タップして日本語を表示</span>')+'</button>'+
-  (c.show?'<div class="row"><button class="btn grow" data-act="cards-mark" data-k="0">まだ</button><button class="btn pri grow" data-act="cards-mark" data-k="1">覚えた</button></div>':'');
-}
-
-/* ============ 模試 ============ */
-function allMocks(){const o={sample:SAMPLE};Object.keys(MOCKS).forEach(k=>o[k]=MOCKS[k]);return o;}
-function countItems(m){return m.questions.reduce((s,q)=>s+(q.type==='tbs'?q.items.length:1),0);}
-function validateMock(o){
-  const e=[];
-  if(!o||typeof o!=='object'||Array.isArray(o))return ['最上位は { } で囲んだオブジェクトにする。'];
-  if(typeof o.title!=='string'||!o.title.trim())e.push('title（模試名）がない。');
-  if(o.timeLimitMinutes!=null&&(typeof o.timeLimitMinutes!=='number'||o.timeLimitMinutes<0))e.push('timeLimitMinutes は0以上の数値にする（0または省略で時間制限なし）。');
-  if(!Array.isArray(o.questions)||!o.questions.length){e.push('questions（問題の配列）がない、または空である。');return e;}
-  o.questions.forEach((q,i)=>{
-    const n='問題'+(i+1)+': ';
-    if(!q||typeof q!=='object'){e.push(n+'オブジェクトではない。');return;}
-    const t=q.type||'mcq';
-    if(typeof q.question!=='string'||!q.question.trim())e.push(n+'question（問題文）がない。');
-    if(t==='mcq'){
-      if(!Array.isArray(q.choices)||q.choices.length<2)e.push(n+'choices は2個以上の配列にする。');
-      else if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.choices.length)e.push(n+'answer は正解の選択肢の番号にする（先頭が0）。');
-    }else if(t==='numeric'){
-      if(typeof q.answer!=='number')e.push(n+'answer は数値にする（引用符なし）。');
-    }else if(t==='tbs'){
-      if(!Array.isArray(q.items)||!q.items.length)e.push(n+'items（解答欄の配列）がない。');
-      else q.items.forEach((it,j)=>{const m=n+'解答欄'+(j+1)+': ';
-        if(!it||typeof it.label!=='string')e.push(m+'label がない。');
-        else if(it.type==='choice'){if(!Array.isArray(it.choices)||!Number.isInteger(it.answer)||it.answer<0||it.answer>=it.choices.length)e.push(m+'choices と answer（番号）を確認する。');}
-        else if(typeof it.answer!=='number')e.push(m+'answer は数値にする。type は numeric か choice。');});
-    }else e.push(n+'type は mcq / numeric / tbs のいずれかにする。');
-  });
-  return e;
-}
-function importText(txt){
-  let o;
-  try{o=JSON.parse(txt);}catch(err){V.imp={ok:false,msgs:['JSONとして読み取れない: '+err.message,'カンマの過不足や引用符（" "）を確認する。']};render();return;}
-  const errs=validateMock(o);
-  if(errs.length){V.imp={ok:false,msgs:errs.slice(0,8).concat(errs.length>8?['ほか'+(errs.length-8)+'件']:[])};render();return;}
-  o.questions.forEach(q=>{if(!q.type)q.type='mcq';});
-  const id='m'+Date.now().toString(36);
-  MOCKS[id]=o;saveLocal();pushMock(id);
-  V.imp={ok:true,msgs:['「'+o.title+'」を追加した（'+o.questions.length+'問）。']};render();
-}
-function vMock(){
-  const ms=allMocks();
-  const list=Object.keys(ms).map(id=>{const m=ms[id],rs=(P.results[id]||[]),last=rs[rs.length-1];
-    return '<div class="rule"><div><div class="row"><div class="grow"><h2>'+esc(m.title)+'</h2><div class="small muted">'+m.questions.length+'問（採点箇所 '+countItems(m)+'）・'+(m.timeLimitMinutes?m.timeLimitMinutes+'分':'時間制限なし')+(id==='sample'?'・見本':'')+'</div>'+(m.description?'<div class="small">'+esc(m.description)+'</div>':'')+
-    (last?'<div class="small">前回: <b class="en">'+pct(last.s,last.m)+'%</b>（'+last.s+'/'+last.m+'・'+new Date(last.d).toLocaleDateString('ja-JP')+'）・受験'+rs.length+'回</div>':'')+'</div></div>'+
-    '<div class="row" style="margin:8px 0 10px"><button class="btn pri grow" data-act="mock-start" data-id="'+id+'">開始する</button>'+(id!=='sample'?(V.ask===id?'<button class="btn danger" data-act="mock-del" data-id="'+id+'">本当に削除</button><button class="btn" data-act="mock-ask" data-id="">やめる</button>':'<button class="btn" data-act="mock-ask" data-id="'+id+'">削除</button>'):'')+'</div></div></div>';}).join('');
-  const tpl=JSON.stringify(SAMPLE,null,2);
-  return '<h1>模試</h1><p class="small muted">JSONファイルを読み込むと模試を追加できる。追加した模試と受験結果は保存される。</p>'+
-  '<div class="card"><h3>模試一覧</h3>'+list+'</div>'+
-  '<div class="card"><h3>模試を追加する</h3><label for="mock-file" class="small">JSONファイルを選ぶ</label><input class="field" id="mock-file" type="file" accept=".json,application/json,text/plain">'+
-  '<label for="mock-paste" class="small">または、JSONを貼り付ける</label><textarea class="field" id="mock-paste" spellcheck="false" placeholder=\'{ "title": "FAR 模試 第1回", "questions": [ ... ] }\'></textarea><button class="btn wide" data-act="mock-paste">貼り付けたJSONを追加</button>'+
-  (V.imp?'<div class="fb '+(V.imp.ok?'ok':'ng')+'"><b class="'+(V.imp.ok?'ok':'ng')+'">'+(V.imp.ok?'追加完了':'追加できなかった')+'</b>'+V.imp.msgs.map(m=>'<p class="small">'+esc(m)+'</p>').join('')+'</div>':'')+'</div>'+
-  '<div class="card"><h3>JSONの書式</h3><div class="scroll"><table><thead><tr><th>キー</th><th>内容</th></tr></thead><tbody>'+
-  '<tr><td class="en">title</td><td>模試名（必須）</td></tr><tr><td class="en">description</td><td>説明（任意）</td></tr><tr><td class="en">timeLimitMinutes</td><td>制限時間（分）。0または省略で無制限</td></tr><tr><td class="en">questions</td><td>問題の配列（必須）</td></tr>'+
-  '<tr><td class="en">type</td><td><span class="en">mcq</span> 四択など／<span class="en">numeric</span> 数値入力／<span class="en">tbs</span> 資料付きの複数解答欄。省略時は mcq</td></tr>'+
-  '<tr><td class="en">question</td><td>問題文（必須）</td></tr><tr><td class="en">choices / answer</td><td>mcq: 選択肢の配列と、正解の番号（先頭が0）</td></tr><tr><td class="en">answer / tolerance</td><td>numeric: 正解の数値と許容誤差（省略時0）</td></tr>'+
-  '<tr><td class="en">exhibits</td><td>tbs: 資料の配列。各要素は title と text</td></tr><tr><td class="en">items</td><td>tbs: 解答欄の配列。label、type（numeric / choice）、answer。choice は choices も必要</td></tr>'+
-  '<tr><td class="en">area / topic</td><td>分野名（任意）。結果画面で分野別に集計する</td></tr><tr><td class="en">explanation</td><td>解説（任意）</td></tr></tbody></table></div>'+
-  '<details><summary>見本のJSONを表示（サンプル模試と同じ内容）</summary><textarea class="field" id="tpl" readonly style="min-height:260px;margin-top:8px">'+esc(tpl)+'</textarea><button class="btn sm" data-act="copy-tpl" style="margin-top:8px">見本をコピー</button> <a class="small" href="mock/far-mock-sample.json" download="far-mock-sample.json">見本をファイルでダウンロード</a> <span class="small muted" id="copy-msg"></span></details></div>';
-}
-function parseNum(s){if(typeof s!=='string')return NaN;let t=s.replace(/[$,\s]/g,''),neg=false;if(/^\(.*\)$/.test(t)){neg=true;t=t.slice(1,-1);}if(t==='')return NaN;const v=Number(t);return neg?-v:v;}
-function numOk(input,ans,tol){const v=parseNum(input);return !isNaN(v)&&Math.abs(v-ans)<=(typeof tol==='number'?tol:0)+1e-9;}
-function isAnswered(q,a){if(q.type==='tbs')return Array.isArray(a)&&q.items.every((it,j)=>a[j]!=null&&a[j]!=='');return a!=null&&a!=='';}
-function grade(m,ans){
-  let s=0,mx=0;const per=[],areas={};
-  m.questions.forEach((q,i)=>{const a=ans[i];let p=0,pm=1,parts=null;
-    if(q.type==='mcq')p=a===q.answer?1:0;
-    else if(q.type==='numeric')p=numOk(a,q.answer,q.tolerance)?1:0;
-    else{pm=q.items.length;parts=q.items.map((it,j)=>{const v=a?a[j]:null;return it.type==='choice'?v===it.answer:numOk(v,it.answer,it.tolerance);});p=parts.filter(Boolean).length;}
-    s+=p;mx+=pm;per.push({p,pm,parts});const k=q.area||'分野指定なし';areas[k]=areas[k]||{s:0,m:0};areas[k].s+=p;areas[k].m+=pm;});
-  return {s,mx,per,areas};
-}
-function clock(ms){const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s).padStart(2,'0');}
-function startMock(id){
-  const m=allMocks()[id];if(!m)return;
-  const r={id,m,i:0,ans:m.questions.map(q=>q.type==='tbs'?q.items.map(()=>null):null),flag:{},end:m.timeLimitMinutes?Date.now()+m.timeLimitMinutes*60000:0,confirm:false,quit:false};
-  V.run=r;
-  if(r.end)r.tm=setInterval(()=>{const el=$('#timer');const left=r.end-Date.now();if(el){el.textContent=clock(left);el.classList.toggle('low',left<300000);}if(left<=0)finishMock();},1000);
-  render();window.scrollTo(0,0);
-}
-function finishMock(){
-  const r=V.run;if(!r)return;clearInterval(r.tm);
-  const g=grade(r.m,r.ans);
-  const arr=(P.results[r.id]=P.results[r.id]||[]);arr.push({d:Date.now(),s:g.s,m:g.mx});while(arr.length>5)arr.shift();touch();
-  V.result={m:r.m,ans:r.ans,g};V.run=null;render();window.scrollTo(0,0);
-}
-function exhibits(q){return (q.exhibits||[]).map(x=>'<div><div class="small muted">'+esc(x.title||'Exhibit')+'</div><div class="exh">'+esc(x.text)+'</div></div>').join('');}
-function vRun(r){
-  const m=r.m,q=m.questions[r.i],a=r.ans[r.i],n=m.questions.length;
-  const un=m.questions.filter((x,i)=>!isAnswered(x,r.ans[i])).length;
-  let body='';
-  if(q.type==='mcq')body='<div class="choices">'+q.choices.map((c,i)=>'<button class="choice'+(a===i?' sel':'')+'" data-act="run-pick" data-i="'+i+'"><span class="k">'+String.fromCharCode(65+i)+'</span><span>'+esc(c)+'</span></button>').join('')+'</div>';
-  else if(q.type==='numeric')body='<label for="run-num" class="small muted">解答（数値'+(q.unit?'・単位 '+esc(q.unit):'')+'）</label><input class="field en" id="run-num" inputmode="decimal" autocomplete="off" data-in="num" value="'+esc(a||'')+'">';
-  else body=q.items.map((it,j)=>'<div><div class="small"><b>'+esc(it.label)+'</b></div>'+(it.type==='choice'?'<div class="choices">'+it.choices.map((c,i)=>'<button class="choice'+(a[j]===i?' sel':'')+'" data-act="run-item" data-j="'+j+'" data-i="'+i+'"><span>'+esc(c)+'</span></button>').join('')+'</div>':'<input class="field en" id="run-it-'+j+'" inputmode="decimal" autocomplete="off" data-in="item" data-j="'+j+'" value="'+esc(a[j]||'')+'" aria-label="'+esc(it.label)+'">')+'</div>').join('');
-  return '<div class="row"><div class="grow"><b>'+esc(m.title)+'</b></div>'+(r.end?'<span class="timer" id="timer">'+clock(r.end-Date.now())+'</span>':'')+'</div>'+
-  '<div class="navgrid">'+m.questions.map((x,i)=>'<button class="'+(isAnswered(x,r.ans[i])?'ans ':'')+(r.flag[i]?'flag ':'')+(i===r.i?'cur':'')+'" data-act="run-go" data-i="'+i+'" aria-label="問題'+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>'+
-  '<div class="card"><div class="row"><span class="en small">Q'+(r.i+1)+' / '+n+'</span>'+(q.area?'<span class="pill area">'+esc(q.area)+'</span>':'')+(q.topic?'<span class="small muted">'+esc(q.topic)+'</span>':'')+(q.type==='tbs'?'<span class="pill ext">TBS</span>':'')+'</div>'+
-  (q.title?'<h2>'+esc(q.title)+'</h2>':'')+exhibits(q)+'<p class="qtext">'+esc(q.question)+'</p>'+body+
-  '<div class="row"><button class="btn grow" data-act="run-prev"'+(r.i?'':' disabled')+'>‹ 前へ</button><button class="btn" data-act="run-flag">'+(r.flag[r.i]?'印を外す':'見直し印')+'</button><button class="btn grow" data-act="run-next"'+(r.i<n-1?'':' disabled')+'>次へ ›</button></div></div>'+
-  (r.confirm?'<div class="card"><p><b>採点するか。</b>'+(un?'未回答が'+un+'問ある。':'全問に回答済みである。')+'</p><div class="row"><button class="btn pri grow" data-act="run-submit">採点する</button><button class="btn grow" data-act="run-cancel">解答に戻る</button></div></div>'
-   :r.quit?'<div class="card"><p><b>中断するか。</b>解答は保存されない。</p><div class="row"><button class="btn danger grow" data-act="run-quit-yes">中断する</button><button class="btn grow" data-act="run-cancel">解答に戻る</button></div></div>'
-   :'<div class="row"><button class="btn pri grow" data-act="run-confirm">解答を終了して採点</button><button class="btn" data-act="run-quit">中断</button></div><p class="small muted">未回答 '+un+'問・番号の下線は見直し印</p>');
-}
-function vResult(R){
-  const g=R.g,m=R.m;
-  const rev=m.questions.map((q,i)=>{const pr=g.per[i],a=R.ans[i],full=pr.p===pr.pm;let d='';
-    if(q.type==='mcq')d='<p class="small">解答: '+(a==null?'未回答':esc(q.choices[a]))+'<br>正解: <b>'+esc(q.choices[q.answer])+'</b></p>';
-    else if(q.type==='numeric')d='<p class="small">解答: <span class="en">'+(a?esc(a):'未回答')+'</span><br>正解: <b class="en">'+fmt(q.answer)+'</b></p>';
-    else d='<div class="scroll"><table><thead><tr><th>解答欄</th><th>解答</th><th>正解</th><th></th></tr></thead><tbody>'+q.items.map((it,j)=>{const v=a[j];return '<tr><td>'+esc(it.label)+'</td><td class="en">'+(v==null||v===''?'–':(it.type==='choice'?esc(it.choices[v]):esc(v)))+'</td><td class="en"><b>'+(it.type==='choice'?esc(it.choices[it.answer]):fmt(it.answer))+'</b></td><td>'+(pr.parts[j]?'○':'×')+'</td></tr>';}).join('')+'</tbody></table></div>';
-    return '<div class="card"><div class="row"><span class="en small">Q'+(i+1)+'</span><span class="pill '+(full?'same':pr.p?'ext':'new')+'">'+(full?'正解':pr.p?'部分正解 '+pr.p+'/'+pr.pm:'不正解')+'</span>'+(q.area?'<span class="small muted">'+esc(q.area)+(q.topic?'・'+esc(q.topic):'')+'</span>':'')+'</div>'+exhibits(q)+'<p class="qtext">'+esc(q.question)+'</p>'+d+(q.explanation?'<div class="fb '+(full?'ok':'ng')+'"><p class="small" style="white-space:pre-wrap">'+esc(q.explanation)+'</p></div>':'')+'</div>';}).join('');
-  return '<h1>採点結果</h1><div class="card"><p class="muted">'+esc(m.title)+'</p><div class="big">'+pct(g.s,g.mx)+'%</div><p>'+g.s+' / '+g.mx+' 点（解答欄1つにつき1点）</p><p class="small muted">本試験は難易度で重み付けした換算スコア（75以上で合格）で判定されるため、この正答率とは一致しない。目安として用いる。</p>'+
-  '<div class="scroll"><table><thead><tr><th>分野</th><th class="n">得点</th><th class="n">正答率</th></tr></thead><tbody>'+Object.keys(g.areas).map(k=>'<tr><td>'+esc(k)+'</td><td class="n">'+g.areas[k].s+'/'+g.areas[k].m+'</td><td class="n">'+pct(g.areas[k].s,g.areas[k].m)+'%</td></tr>').join('')+'</tbody></table></div>'+
-  '<button class="btn pri wide" data-act="back">模試一覧に戻る</button></div><h3>問題ごとの振り返り</h3>'+rev;
-}
-
-
-/* ============ バックアップ ============ */
-function vBackup(){
-  const b=V.bk||{};
-  return '<div class="card"><h3>データのバックアップ</h3><p class="small muted">学習の進捗と追加した模試は、この端末のブラウザに保存されている。機種変更やブラウザのデータ削除に備えて、ときどき書き出しておくとよい。</p>'+
-  '<div class="row"><button class="btn grow" data-act="bk-export">書き出す</button><label class="btn grow" for="bk-file">読み込む</label></div><input id="bk-file" type="file" accept=".json,application/json,text/plain" hidden>'+
-  (b.pending?'<div class="fb ng"><b class="ng">読み込むと、この端末の現在のデータは置き換わる。</b><p class="small">ファイルの内容: 学習済み単元 '+Object.keys(b.pending.progress.lessons||{}).length+'・解いた問題 '+Object.keys(b.pending.progress.q||{}).length+'・追加した模試 '+Object.keys(b.pending.mocks||{}).length+'（'+esc((b.pending.exportedAt||'').slice(0,10))+' 書き出し）</p><div class="row" style="margin-top:8px"><button class="btn danger grow" data-act="bk-apply">置き換える</button><button class="btn grow" data-act="bk-cancel">やめる</button></div></div>':'')+
-  (b.msg?'<div class="fb '+(b.ok?'ok':'ng')+'"><p class="small">'+esc(b.msg)+'</p></div>':'')+
-  (b.txt?'<label for="bk-txt" class="small muted">書き出した内容（ダウンロードできない場合は、全選択してコピーし、メモなどに保存する）</label><textarea class="field" id="bk-txt" readonly>'+esc(b.txt)+'</textarea><button class="btn sm" data-act="bk-copy">内容をコピー</button>':'')+
-  (b.ok&&b.txt?'':(b.ok||b.pending?'':'<button class="btn sm ghost" data-act="bk-show">書き出す内容をテキストで表示</button>'))+'</div>';
-}
-function backupData(){return {app:'far-gakushucho',version:1,exportedAt:new Date().toISOString(),progress:P,mocks:MOCKS};}
-async function exportBackup(){
-  const txt=JSON.stringify(backupData()),name='far-backup-'+new Date().toISOString().slice(0,10)+'.json';
-  try{
-    const file=new File([txt],name,{type:'application/json'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
-      await navigator.share({files:[file],title:'FAR学習帳のバックアップ'});
-      V.bk={ok:true,msg:'「'+name+'」を共有した。ファイルアプリやクラウドに保存しておく。'};render();return;
-    }
-  }catch(e){if(e&&e.name==='AbortError'){return;}}
-  try{
-    const url=URL.createObjectURL(new Blob([txt],{type:'application/json'}));
-    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
-    V.bk={ok:true,msg:'「'+name+'」を書き出した。ダウンロードされない場合は「書き出す内容をテキストで表示」を使う。'};
-  }catch(e){V.bk={ok:false,msg:'ファイルとして書き出せなかった。下の内容をコピーして保存する。',txt};}
-  render();
-}
-function readBackup(text){
-  let o;try{o=JSON.parse(text);}catch(e){V.bk={ok:false,msg:'JSONとして読み取れない。書き出したファイルをそのまま選ぶ。'};render();return;}
-  if(!o||o.app!=='far-gakushucho'||!o.progress||typeof o.progress!=='object'){V.bk={ok:false,msg:'FAR学習帳のバックアップファイルではない。模試の追加は「模試」タブで行う。'};render();return;}
-  const ms={};Object.keys(o.mocks||{}).forEach(k=>{if(!validateMock(o.mocks[k]).length)ms[k]=o.mocks[k];});
-  o.mocks=ms;V.bk={pending:o};render();
-}
-/* ============ 描画と操作 ============ */
-function render(){
-  let h;
-  if(V.run)h=vRun(V.run);
-  else if(V.result)h=vResult(V.result);
-  else if(V.quiz)h=vQuiz(V.quiz);
-  else if(V.cards)h=vCards(V.cards);
-  else if(V.unit)h=vUnit(V.unit);
-  else h=({home:vHome,learn:vLearn,practice:vPractice,terms:vTerms,mock:vMock}[V.tab]||vHome)();
-  $('#app').innerHTML=h;
-  $('#tabs').style.display=V.run?'none':'';
-  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===V.tab));
-}
-function startQuiz(ids,title,max){ids=shuffle(ids);if(max)ids=ids.slice(0,max);if(!ids.length)return;V.quiz={ids,ord:ids.map(id=>shuffle(QMAP[id].q.c.map((_,k)=>k))),title,i:0,picked:null,ok:0,miss:[],ja:false,done:false};render();window.scrollTo(0,0);}
-const ACT={
-  goto(d){const el=document.getElementById('sec-'+d.i);if(el){let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}},
-  unit(d){V.unit=UNITS.find(u=>u.id===d.id);V.quiz=null;V.tab='learn';render();window.scrollTo(0,0);},
-  back(){if(V.quiz){V.quiz=null;}else if(V.cards){V.cards=null;}else if(V.result){V.result=null;}else if(V.unit){V.unit=null;}render();window.scrollTo(0,0);},
-  'toggle-done'(d){if(P.lessons[d.id])delete P.lessons[d.id];else P.lessons[d.id]=1;touch();render();},
-  'quiz-unit'(d){const u=UNITS.find(x=>x.id===d.id);startQuiz(u.qs.map(q=>q.id),u.t);},
-  'quiz-rand'(){startQuiz(ALLQ,'全範囲ランダム',10);},
-  'quiz-wrong'(){startQuiz(wrongIds(),'間違えた問題');},
-  'quiz-new'(){startQuiz(newIds(),'未回答の問題',10);},
-  'quiz-retry'(){startQuiz(V.quiz.miss,'解き直し');},
-  'quiz-ja'(){V.quiz.ja=true;render();},
-  'quiz-pick'(d){const z=V.quiz;if(z.picked!=null)return;z.picked=+d.i;const id=z.ids[z.i],ok=z.picked===QMAP[id].q.a;const r=P.q[id]||{n:0,ok:0};r.n++;if(ok){r.ok++;z.ok++;}else z.miss.push(id);r.last=ok?1:0;P.q[id]=r;
-    const u=QMAP[id].u;if(!P.lessons[u.id]&&u.qs.every(q=>P.q[q.id]&&P.q[q.id].last))P.lessons[u.id]=1;touch();render();},
-  'quiz-next'(){const z=V.quiz;if(z.i+1<z.ids.length){z.i++;z.picked=null;z.ja=false;}else z.done=true;render();window.scrollTo(0,0);},
-  'cards-start'(d){let l=TERMS.map((t,i)=>i);if(d.mode==='todo')l=l.filter(i=>!P.cards[TERMS[i].en]);if(!l.length)return;V.cards={list:shuffle(l),i:0,show:false};render();window.scrollTo(0,0);},
-  'cards-flip'(){V.cards.show=!V.cards.show;render();},
-  'cards-mark'(d){const c=V.cards,t=TERMS[c.list[c.i]];if(d.k==='1')P.cards[t.en]=1;else delete P.cards[t.en];touch();c.i++;c.show=false;render();},
-  'mock-start'(d){startMock(d.id);},
-  'mock-ask'(d){V.ask=d.id||null;render();},
-  'mock-del'(d){delete MOCKS[d.id];delete P.results[d.id];P.del=P.del||{};P.del[d.id]=1;V.ask=null;dropMock(d.id);touch();render();},
-  'mock-paste'(){const t=$('#mock-paste').value.trim();if(!t){V.imp={ok:false,msgs:['貼り付け欄が空である。']};render();return;}importText(t);},
-  'copy-tpl'(){const ta=$('#tpl'),msg=$('#copy-msg');const done=()=>{msg.textContent='コピーした';};const fb=()=>{ta.focus();ta.select();msg.textContent='選択した。長押しまたは Ctrl+C でコピーできる';};
-    try{navigator.clipboard.writeText(ta.value).then(done,fb);}catch(e){fb();}},
-  'run-pick'(d){const r=V.run;r.ans[r.i]=r.ans[r.i]===+d.i?null:+d.i;render();},
-  'run-item'(d){const r=V.run;const a=r.ans[r.i];a[+d.j]=a[+d.j]===+d.i?null:+d.i;render();},
-  'run-go'(d){V.run.i=+d.i;V.run.confirm=V.run.quit=false;render();},
-  'run-prev'(){if(V.run.i>0)V.run.i--;render();window.scrollTo(0,0);},
-  'run-next'(){if(V.run.i<V.run.m.questions.length-1)V.run.i++;render();window.scrollTo(0,0);},
-  'run-flag'(){const r=V.run;if(r.flag[r.i])delete r.flag[r.i];else r.flag[r.i]=1;render();},
-  'run-confirm'(){V.run.confirm=true;render();},
-  'run-quit'(){V.run.quit=true;render();},
-  'run-cancel'(){V.run.confirm=V.run.quit=false;render();},
-  'run-submit'(){finishMock();},
-  'bk-export'(){exportBackup();},
-  'bk-show'(){V.bk={ok:false,msg:'',txt:JSON.stringify(backupData())};render();},
-  'bk-copy'(){const ta=$('#bk-txt');try{navigator.clipboard.writeText(ta.value).then(()=>{V.bk.msg='コピーした。';V.bk.ok=true;render();},()=>{ta.focus();ta.select();});}catch(e){ta.focus();ta.select();}},
-  'bk-cancel'(){V.bk=null;render();},
-  'bk-apply'(){const o=V.bk.pending;P=Object.assign({lessons:{},q:{},cards:{},results:{},del:{},ts:0},o.progress);P.ts=Date.now();MOCKS=o.mocks||{};saveLocal();if(cloud){pushProgress();Object.keys(MOCKS).forEach(pushMock);}V.bk={ok:true,msg:'バックアップを読み込んだ。'};render();},
-  'run-quit-yes'(){clearInterval(V.run.tm);V.run=null;render();window.scrollTo(0,0);}
-};
-document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=ACT[el.dataset.act];if(f)f(el.dataset);});
-document.addEventListener('input',e=>{const t=e.target;
-  if(t.id==='term-q'){$('#term-list').innerHTML=termRows(t.value.trim());}
-  else if(t.dataset.in==='num'&&V.run){V.run.ans[V.run.i]=t.value;}
-  else if(t.dataset.in==='item'&&V.run){V.run.ans[V.run.i][+t.dataset.j]=t.value;}});
-document.addEventListener('change',e=>{const t=e.target;
-  if(t.id==='bk-file'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>readBackup(String(fr.result));fr.onerror=()=>{V.bk={ok:false,msg:'ファイルを読み込めなかった。'};render();};fr.readAsText(t.files[0]);t.value='';return;}
-  if(t.id==='mock-file'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>importText(String(fr.result));fr.onerror=()=>{V.imp={ok:false,msgs:['ファイルを読み込めなかった。貼り付け欄を使う方法もある。']};render();};fr.readAsText(t.files[0]);}});
-function route(){const t=(location.hash||'').replace('#','');if(V.run)return;V.tab=['home','learn','practice','terms','mock'].indexOf(t)>=0?t:'home';V.unit=V.quiz=V.cards=V.result=null;V.imp=null;V.ask=null;V.bk=null;render();window.scrollTo(0,0);}
-window.addEventListener('hashchange',route);
-loadLocal();route();initCloud();
-window.addEventListener('online',()=>setSync(cloud?'cloud':'local'));window.addEventListener('offline',()=>setSync(cloud?'cloud':'local'));setSync('local');
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
-</script>
+<!--MAIN-->
 </body>
 </html>
