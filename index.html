@@ -261,6 +261,50 @@ table.tb tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 }
 @media (max-width:400px){.stats{grid-template-columns:1fr 1fr}.big{font-size:38px}}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+
+/* ===== 案件・図鑑・封筒 ===== */
+.fstabs{display:flex;flex-wrap:wrap;gap:6px}
+.fstabs button{min-height:36px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.fstabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fslines{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.fsl{display:flex;align-items:center;gap:10px;padding:9px 2px;border:0;border-bottom:1px dashed var(--line);background:none;font:inherit;font-size:13px;color:var(--muted);text-align:left;cursor:pointer;min-height:42px}
+.fsl.ok{color:var(--ink)}
+.fsl.ok .mono{color:var(--accent);font-weight:700}
+.fsl.tot{border-bottom:3px double var(--ink);color:var(--ink);font-weight:700;cursor:default}
+.chap{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chap.cur{border-color:var(--accent)}
+.chap-h{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:56px}
+.chn{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-weight:700;font-family:var(--f-mono)}
+.chap.done .chn{background:var(--accent);color:var(--accent-ink)}
+.eplist{display:flex;flex-direction:column;gap:6px;padding:0 10px 12px}
+.ep{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:52px}
+.ep.nx{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.ep.ok{opacity:.85}
+.mail{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mail.reply{border-color:var(--accent)}
+.mail-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.mail-b{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.exh{font-family:var(--f-mono);font-size:12px;white-space:pre;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.6}
+.rk{display:flex;gap:14px;font-size:13px;font-weight:700}
+.rk i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.r1{--rc:#c9824f}.r2{--rc:#b9c4c6}.r3{--rc:#f0c36a}
+.rk i{background:var(--rc)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cc{position:relative;display:flex;flex-direction:column;gap:4px;min-height:92px;padding:9px 8px;border:2px solid var(--rc,var(--line));border-radius:10px;background:var(--surface);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cc b{font-size:12px;line-height:1.35}
+.cc .cn{font-size:10px;color:var(--rc)}
+.cc.lock{border:1px dashed var(--line);background:var(--bg);color:var(--muted);align-items:center;justify-content:center;text-align:center;font-size:10px}
+.newtag{display:inline-block;background:var(--bad);color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;align-self:flex-start}
+.cc .newtag{position:absolute;top:-7px;right:-5px}
+.bigcard{background:var(--surface);border:2px solid var(--rc,var(--line));border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bigcard.lock{border-style:dashed;align-items:center;text-align:center;color:var(--muted)}
+.rtag{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--rc);color:#1b1b1b}
+.envitems{display:flex;flex-direction:column;gap:8px}
+.envcard{display:flex;flex-direction:column;gap:4px;padding:14px;border:2px solid #c9824f;border-radius:12px;background:var(--surface);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.envmini{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.envbanner{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:2px solid var(--bridge);border-radius:12px;background:var(--bridge-soft);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.envbanner svg{width:40px;height:28px;flex:none}
+@media (min-width:560px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -268,9 +312,9 @@ table.tb tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 <main id="app"></main>
 <nav class="tabs" id="tabs" aria-label="メニュー"><div class="tabs-in">
 <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>ホーム</a>
-<a href="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l6 2 5-2v16l-5 2-6-2-5 2V6zM9 4v16M15 6v16"/></svg>マップ</a>
+<a href="#case" data-tab="case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg>案件</a>
 <a href="#practice" data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>演習</a>
-<a href="#career" data-tab="career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M16 6h3v2a3 3 0 0 1-3 3M8 6H5v2a3 3 0 0 0 3 3"/></svg>実績</a>
+<a href="#cards" data-tab="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h11v14H7zM4 7v14h11"/></svg>図鑑</a>
 <a href="#mock" data-tab="mock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg>模試</a>
 </div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -775,6 +819,7 @@ function MOVEQ(from,to,ids){const a=_u(from),b=_u(to);_qid(a);_qid(b);ids.forEac
 /* 解説の節を見出しで指定して別の単元へ移す */
 function MOVESEC(from,to,heads){const a=_u(from),b=_u(to);heads.forEach(hd=>{const i=(a.secs||[]).findIndex(s=>s.h===hd);if(i>=0)b.secs=(b.secs||[]).concat(a.secs.splice(i,1));});}
 let BOSSTBS={I:[],II:[],III:[]};
+let CARDMETA={},STORY=null,EPISODES={};
 </script>
 <script>
 "use strict";
@@ -2512,6 +2557,310 @@ III:[
 </script>
 <script>
 "use strict";
+/* ===== 論点カード: 各節の要点・引っかけ・関連問題（[要点3つ, 引っかけ, 関連問題の番号またはID]） ===== */
+CARDMETA={
+u01:[
+ [['基準はFASBが設定し、ASCに収録される','非政府組織にとって権威あるGAAPはASCだけ','州・地方政府の基準はGASBが設定する'],'概念フレームワーク（SFAC）は権威あるGAAPではない',[6]],
+ [['基本的特性は目的適合性と忠実な表現の2つ','目的適合性 = 予測価値・確認価値・重要性','補強的特性は比較可能性・検証可能性・適時性・理解可能性'],'保守主義や信頼性は質的特性ではない',[1,2,3,4,10]],
+ [['資産 = 経済的便益に対する現在の権利','収益・費用は中心的活動、利得・損失は周辺的な取引から','USGAAPは項目ごとに測定属性を使い分ける'],'旧定義の「可能性の高い将来の経済的便益」と混同しない',[8,9]],
+ [['前提は経済的実体・継続企業・貨幣単位・会計期間','GAAPは発生主義を求める','継続企業の評価は財務諸表の発行日から1年'],'評価期間は期末日から1年ではない',[5]],
+ [['代替処理（PCC）は非公開企業だけが選べる','のれんを10年以内で償却できる','一部の無形資産をのれんに含められる'],'EPSやセグメント情報が不要なのは代替処理ではなく適用範囲の違い',[7]]],
+u02:[
+ [['5つの財務諸表と注記が一組','純利益は利益剰余金へ、OCIはAOCIへ','配当は利益剰余金を直接減らす'],'配当は費用ではない',[]],
+ [['流動は1年と営業循環の長い方で判定','期末後・発行前に長期で借り換えれば非流動にできる','財務制限条項の違反で返済を求められうる債務は流動'],'IFRSでは期末日までに借換えの権利が必要',[6,10]],
+ [['多区分式の損益計算書が基本','経常利益も特別損益もない','異常・まれな項目は継続事業の中で税引前で表示'],'異常項目（extraordinary items）の区分は廃止された',[3,4]],
+ [['構成単位 + 処分済みか売却目的保有 + 戦略的転換','継続事業利益の下に税引後で表示','売却目的保有の資産は低い方で測定し償却を止める'],'店舗1つの閉鎖は通常は非継続事業ではない',[1]],
+ [['OCIの4項目はPUFE（年金・AFS債券・換算・ヘッジ）','実現時に組替調整で二重計上を防ぐ','1計算書方式か2計算書方式で表示'],'株式の評価差額はOCIではなく純利益',[2,5]],
+ [['会計方針の要約には方法の選択を書く','関連当事者は関係・取引・残高を開示','集中は近い将来に深刻な影響の可能性があれば開示'],'独立第三者間と同等という記述は裏付けがある場合に限る',[7,8,9]]],
+u03:[
+ [['営業・投資・財務の3区分','利息は受取も支払も営業','配当は受取が営業、支払が財務'],'USGAAPでは区分の選択肢がない',[2,9]],
+ [['純利益から始めて現金の動かない部分を調整','減価償却費は加算、売却益は減算','流動資産の増加は減算、流動負債の増加は加算'],'社債のpremiumの償却は減算',[1,6,7,8]],
+ [['顧客からの収入 = 売上高 − 売掛金の増加','仕入先への支出は仕入高を出してから支払額へ','直接法でも間接法の調整表が必要'],'間接法では利息と税金の支払額を別に開示する',[4]],
+ [['固定資産の売却収入は全額を投資活動に','売却益は営業活動で差し引く','現金の動かない投資・財務取引は注記'],'取得と売却を相殺して表示しない',[3,5]],
+ [['貸借対照表の増減を区分に振り分ける','動きが複数ある科目はT勘定で分解','3区分の合計が現金の増減と一致するか検算'],'自己株式の取得は財務活動の支出',[10]]],
+u04:[
+ [['Basic EPS = (純利益 − 優先配当) ÷ 加重平均株式数','累積的優先株は宣言がなくても当期分を控除','発行は発行日から、自己株式は取得日まで月割り'],'期末の株式数をそのまま分母にしない',[1,4]],
+ [['株式分割・株式配当は期首からあったものとみなす','期末後・発行前の分割も遡及','現金での新株発行は発行日から'],'分割前に発行した株式も分割比率で読み替える',[]],
+ [['オプションは自己株式法','転換証券は転換仮定法','EPSを上げる証券は除く（逆希薄化）'],'純損失のときは希薄化後EPS = Basic EPS',[3,5]],
+ [['10-Kは監査、10-Qはレビュー、8-Kは4営業日以内','10-Kは60・75・90日、10-Qは40・40・45日','Reg S-Xは財務諸表、Reg S-Kはそれ以外'],'第4四半期の10-Qはない',[2,6]],
+ [['増分EPSの小さい順に1つずつ加える','転換優先株は優先配当を足し戻す','逆希薄化の証券も注記で開示'],'転換社債の利息は税引後で足し戻す',[7,8,9,10]]],
+u21:[
+ [['セグメント情報は公開企業だけ','マネジメント・アプローチで区分','CODMが定期的に検討する単位が事業セグメント'],'本社部門は事業セグメントではない',[5]],
+ [['収益・損益・資産のいずれかが10%以上で報告','損益は利益合計と損失合計の大きい方の10%','外部収益の75%に届くまで追加'],'75%基準は外部顧客への売上だけで判定',[1,2,3]],
+ [['損益・資産・重要なセグメント費用を開示','製品・地域ごとの情報も開示','収益の10%以上の顧客は事実・金額・セグメント'],'主要顧客の名前は開示不要',[4]],
+ [['期中は年度の一部とみなす（統合アプローチ）','一時的なLIFOの取崩しは認識しない','一時的な評価下落は認識しない'],'異常でまれな損失は発生した四半期に全額',[6,8,9,10]],
+ [['見積年間実効税率 × 年初からの累計利益','前の四半期までの税額を差し引く','異常な項目は個別に税効果を計算'],'四半期の利益 × 法定税率ではない',[7]]],
+u05:[
+ [['VIEなら主たる受益者が連結','議決権50%超で支配すれば連結','20〜50%で重要な影響力なら持分法'],'業種が違うだけでは連結から外せない',[]],
+ [['取得法で資産・負債を公正価値で測る','のれん = 対価 + NCIの公正価値 − 純資産の公正価値','割安購入益は取得日に純利益'],'取得関連費用は費用処理（のれんに含めない）',[1,3,6]],
+ [['親の投資と子の資本を相殺','公正価値修正額とのれんを計上','子会社の取得前の利益剰余金は消去'],'取得日の連結利益剰余金は親会社の分だけ',[]],
+ [['内部の売上・仕入、債権・債務は全額消去','在庫に残る内部利益（未実現利益）を消去','upstreamの消去はNCIにも配分'],'内部債権は持分比率ではなく全額を消去',[4,8,9]],
+ [['連結純利益を親会社分とNCI分に配分','NCIは資本の部に表示','支配を保ったままの持分変動は資本取引'],'持分変動で損益を認識しない',[2,5,10]],
+ [['公正価値修正の償却が子会社の利益を減らす','NCIへの配分は修正後の利益で','のれんは償却しない（公開企業）'],'建物の修正の償却は毎年続く',[7]]],
+u06:[
+ [['活動計算書で純資産の増減を示す','純資産は寄付者の制約の有無で2区分','費用はすべて制約なしの列'],'理事会の指定は制約なしのまま',[3]],
+ [['条件（障壁 + 返還の権利）付きは収益にしない','使途の制約付きは受領時に収益（制約あり）','無条件の寄付の約束は約束時に認識'],'「条件」と「制約」を混同しない',[1,4]],
+ [['目的・時期の制約が満たされたら解除','制約あり → 制約なしへ振り替える','活動計算書にreleasedとして表示'],'制約ありの列に費用は出てこない',[5]],
+ [['役務の寄付は2つの要件のどちらかで計上','コレクションは資産計上しない選択ができる','代理人として受けた寄付は負債'],'一般のボランティア活動は計上しない',[2]],
+ [['費用は機能別と性質別の両方で分析','事業費と支援費（管理費・募金費）','寄付者は事業費の割合を見る'],'募金行事の費用は原則として募金費',[6]],
+ [['長期目的の制約付き寄付は財務活動の収入','理事会指定の基金は制約なし','寄付基金の運用益は支出決定まで制約あり'],'寄付の約束の割引の巻き戻しは寄付収益',[7,8,9,10]]],
+u07:[
+ [['政府型5・事業型2・受託型4の基金','Permanentは住民のため、Private-purposeは特定の個人のため','Enterpriseは外部に有料、Internal serviceは内部に有料'],'一般基金は必ず1つだけ',[]],
+ [['政府型基金は修正発生主義・当期の財務資源','事業型・受託型は発生主義・経済的資源','政府型基金では固定資産の取得は支出'],'債券の発行代り金はOther financing sources',[1,3,5]],
+ [['収益は測定可能かつ利用可能で認識','固定資産税は期末後60日以内の回収分まで','長期債務の元利は支払期日に支出'],'回収不能見込額は費用ではなく収益の控除',[2,4]],
+ [['政府全体財務諸表は発生主義','受託型基金は政府全体から除く','基金残高は5区分'],'内部サービス基金は通常は政府型活動に含める',[6]],
+ [['ACFRは導入・財務・統計の3部構成','MD&Aと予算比較はRSI','事業型基金のCFは直接法・4区分'],'企業のキャッシュ・フロー計算書の3区分とは違う',[]],
+ [['基金間の貸借はDue to / Due from','市価相当のサービスは収益と支出','返済のない移し替えは振替（OFS / OFU）'],'期末の予約（encumbrance）は負債ではない',[7,8,9,10]]],
+u19:[
+ [['現金主義・修正現金主義・税務・規制・契約基準','利用者が限られ、内容を理解していることが前提','IFRSは一般目的のフレームワーク'],'IFRSは特殊目的のフレームワークではない',[1,10]],
+ [['現金主義は現金の受払いで記録','修正現金主義は裏付けのある修正だけ','設備の資産計上と減価償却が代表的な修正'],'修正が大きすぎると修正現金主義ではなくなる',[2,3]],
+ [['税務基準は税法の償却方法や直接償却法','規制基準の代表は保険会社の法定会計','契約基準は当事者が合意した基準'],'損金にならない費用も費用として表示',[8]],
+ [['収益 = 回収額 − 期首売掛金 + 期末売掛金','費用 = 支払額 − 期首未払 + 期末未払','前払費用が増えれば費用は支払額より少ない'],'前受金がある場合は符号が逆になる',[5,6,7]],
+ [['GAAPと紛らわしくない名称にする','注記で基礎とGAAPとの違いを説明','違いの金額までは示さなくてよい'],'GAAPと同じ名称（Income statementなど）は避ける',[4,9]]],
+u20:[
+ [['流動性・活動性・安全性・収益性の4分類','回転率の分母は期首と期末の平均','貸借対照表は時点、損益計算書は期間'],'平均を使い忘れやすい',[]],
+ [['流動比率と当座比率','回収日数 = 365 ÷ 売掛金回転率','CCC = 営業循環 − 買掛金の支払日数'],'棚卸資産回転率の分子は売上原価',[2,3,4,7]],
+ [['負債比率 = 負債 ÷ 株主資本','インタレスト・カバレッジ = EBIT ÷ 支払利息','財務レバレッジ = 総資産 ÷ 株主資本'],'カバレッジの分子は純利益ではない',[5,8]],
+ [['ROA = 純利益 ÷ 平均総資産','DuPont: ROE = 利益率 × 回転率 × レバレッジ','ROE = ROA × 財務レバレッジ'],'利益率 × 回転率はROEではなくROA',[6]],
+ [['比率が1超で、分子分母から同額を引くと上がる','同額を足すと下がる','引当金での貸倒処理は比率に影響しない'],'配当の宣言は流動負債を増やす',[1,9,10]]],
+u08:[
+ [['現金同等物は取得日から満期まで3か月以内','先日付小切手は売掛金','使途が制限された預金は区分表示'],'満期までの期間は発行日ではなく取得日から',[5,9]],
+ [['銀行側: 未達預金を加算、未取付小切手を減算','帳簿側: 手数料・不渡を減算、取立てを加算','仕訳するのは帳簿側の項目だけ'],'銀行側の項目に仕訳はいらない',[1]],
+ [['直接償却法は原則として認められない','年齢調べはBS、売上高基準はIS','貸倒処理は売掛金の純額を変えない'],'調整前の引当金が借方残高なら繰入額に加える',[2,3,4,8,10]],
+ [['当初から全期間の予想信用損失を計上','過去の実績に将来予測を加味','AFS債券は別のモデル'],'損失がまだ起きていないことは計上しない理由にならない',[]],
+ [['無利息の手形は現在価値で計上','売却とする3つの要件','留保額は後で受け取る資産'],'償還請求権付きでも要件を満たせば売却',[6]],
+ [['銀行は満期価額から割引料を引く','割引料 = 満期価額 × 割引率 × 期間','簿価（経過利息を含む）との差が損益'],'元本ではなく満期価額で割引料を計算',[7]]],
+u09:[
+ [['FOB shipping pointは出荷時に買手の在庫','委託品は委託者の在庫','仕入運賃は原価、発送運賃は販売費'],'置き場所ではなく所有権で判断',[2,9,10]],
+ [['FIFO・LIFO・加重平均・個別法','物価上昇時はLIFOの利益が最小','税務でLIFOなら財務報告もLIFO'],'IFRSではLIFOは使えない',[3,4]],
+ [['FIFO等はLCNRV、LIFOと売価還元法はLCM','market = 上限・再調達原価・下限の真ん中','評価損の戻入れはできない'],'期中の評価損は同じ年度内なら戻せる',[1,8]],
+ [['売上総利益率法: 販売可能商品 − 売上原価','売上原価 = 売上高 × (1 − 利益率)','従来型の売価還元法は値下げを原価率から除く'],'原価に対する値入れ率は売価に対する率に直す',[5]],
+ [['期末在庫が過大なら当期の利益は過大','翌期は期首在庫が過大で利益は過小','2年で打ち消し合う'],'期首在庫の過大は利益の過小',[6]],
+ [['物価指数で基準年価格に直す','前年より増えた分が新しい層','新しい層 × 当期の指数で評価'],'当期原価との差は物価上昇分で在庫に入れない',[7]]],
+u10:[
+ [['使える状態にするまでの支出を含める','古い建物の取壊費用は土地の原価','一括購入は公正価値の比率で配分'],'使用中の自社建物の取壊しは除却損',[3,4]],
+ [['加重平均累計支出額 × 利率','特定借入金の利率、超える部分は他の借入の平均利率','実際の利息が上限'],'量産する棚卸資産には適用しない',[5]],
+ [['定額・200%定率・級数・生産高比例','200%定率法は残存価額を引かずに計算','どの方法でも償却総額は同じ'],'200%定率法の最終年は残存価額まで',[1,6]],
+ [['割引前CFの合計が簿価未満なら回収不能','減損損失 = 簿価 − 公正価値','保有使用目的は戻入れ不可'],'第1段階は割引前のキャッシュ・フロー',[2]],
+ [['日常の修繕は費用、改良は資産','経済的実質があれば公正価値で損益','資産除去債務は資産と負債に計上'],'経済的実質がなくても損失は認識する',[9,10]],
+ [['減耗率 = 減耗償却の基礎 ÷ 埋蔵量','減耗償却は在庫を経て売上原価に','総合償却では除却損益を認識しない'],'埋蔵量の見直しは将来に向けて',[7,8]]],
+u11:[
+ [['50%超で連結、20〜50%で持分法','影響力のない株式は公正価値で変動は純利益','債券はHTM・Trading・AFS'],'OCIに入るのはAFSの債券だけ',[2]],
+ [['HTMは償却原価','Tradingは公正価値で変動は純利益','AFSは公正価値で変動はOCI'],'受取利息はどの区分でも実効金利法',[3]],
+ [['株式は公正価値で変動は純利益','配当は受取配当金として収益','公正価値がなければmeasurement alternative'],'公正価値が容易に入手できれば代替法は選べない',[6,10]],
+ [['投資 = 原価 + 持分利益 − 受取配当','超過額のうち償却資産分は償却','のれん分は償却しない'],'持分法の配当は収益ではない',[1,5,9]],
+ [['HTMはCECLで引当金','AFSは信用分を純利益、残りをOCI','引当金の上限は償却原価 − 公正価値'],'売却予定なら下落の全額を純利益',[4]],
+ [['分類変更は公正価値で行う','AFS → Tradingは累積額をすぐ純利益','実現損益は償却原価と比べる'],'前期末の公正価値と比べない',[7,8]]],
+u12:[
+ [['購入した無形資産は取得原価','自社開発は登録・法務費用だけ資産','防御に成功した訴訟費用は資産'],'敗訴なら費用処理し減損を検討',[3,10]],
+ [['有限の資産は短い方の期間で償却','無限の資産は償却せず年1回テスト','減損の戻入れはできない'],'耐用年数を確定できない資産の減損は1段階',[2,4]],
+ [['のれんは報告単位で年1回テスト','損失 = 帳簿価額 − 公正価値（のれんが上限）','非公開企業は償却を選べる'],'以前の2段階テストは廃止された',[5]],
+ [['研究開発費は発生時に費用','他の用途がある設備は資産計上','販売目的ソフトは技術的実現可能性の後に資産'],'他社から受託した研究は自社の研究開発費ではない',[1,6]],
+ [['契約・法的権利か分離可能なら識別可能','企業結合のIPR&Dは無期限の無形資産','熟練した従業員の集団はのれん'],'個別に購入したIPR&Dは費用処理',[7,8,9]]],
+u22:[
+ [['2/10, n/30は10日以内で2%引き','純額法は割引後の金額で記録','逃した割引はPurchase discounts lost'],'総額法では割引を逃しても追加の費用はない',[1]],
+ [['源泉徴収した税は預り金（負債）','会社負担の給与税は費用','未払利息は経過期間分'],'従業員負担の税は会社の費用ではない',[2,6,7]],
+ [['保証型の製品保証は見積計上','有給休暇は4つの要件で計上','転換社債は原則として全体を負債'],'従業員の休暇申請は要件ではない',[8,9]],
+ [['長期で借り換える意図と能力','発行前の実際の借換えか融資契約','借り換えた金額まで非流動'],'先に現金で返済したら流動のまま',[3,10]],
+ [['違反で返済を求められうる債務は流動','1年超の猶予があれば非流動','猶予期間内に解消の見込みが高ければ非流動'],'猶予が1年以内なら流動',[4,5]]],
+u13:[
+ [['元本は単一金額の現価係数','利息は年金現価係数','どちらも市場利子率で割り引く'],'表面利率は毎期の利息額を出すためだけに使う',[]],
+ [['市場利子率 ＞ 表面利率なら割引発行','市場利子率 ＜ 表面利率なら打歩発行','Discountは負債の控除項目'],'大小関係を逆に覚えやすい',[2]],
+ [['利息費用 = 期首簿価 × 市場利子率','割引発行は簿価も利息費用も増えていく','打歩発行は減っていく'],'利息費用に表面利率を使わない',[1,3,4,6]],
+ [['利払日の間の発行は経過利息を受け取る','発行費用は簿価から控除','償還損益 = 償還価額 − 簿価'],'額面ではなく簿価と比べる',[5,10]],
+ [['新旧の現在価値の差が10%以上なら消滅','ゼロクーポン債は利息費用の全額が償却','分離型の新株予約権は公正価値の比率で配分'],'10%未満なら損益を認識しない',[7,8,9]]],
+u14:[
+ [['払込資本 + 利益剰余金 + AOCI − 自己株式','払込資本は額面とAPICに分ける','自己株式は資本の控除'],'自己株式は資産ではない',[]],
+ [['額面 × 株数は株式、残りはAPIC','現物出資は公正価値','発行費用はAPICから控除'],'株式の発行費用を費用にしない',[]],
+ [['原価法で取得原価で記録','原価との差額はAPIC–treasury stock','不足分は利益剰余金'],'自己株式の取引で損益を計上しない',[2,5]],
+ [['宣言日に負債を計上','小規模な株式配当は時価、大規模は額面','株式分割は仕訳なし'],'小規模と大規模の境目は20〜25%',[1,6,7,10]],
+ [['累積的なら未払分が優先','未払の累積配当は注記','参加的なら追加の配当を受ける'],'未宣言の配当は負債ではない',[3,4]],
+ [['列ごとに期首から期末への動きを示す','株式配当や留保は合計を変えない','過年度修正は期首の利益剰余金で'],'清算配当は利益剰余金ではなくAPICを減らす',[8,9]]],
+u15:[
+ [['契約 → 履行義務 → 取引価格 → 配分 → 認識','支配が移転したときに収益','受け取ると見込む対価の額で測る'],'5ステップの順番そのものが問われる',[2]],
+ [['契約は5つの要件','別個 = 単独で便益 + 区分して識別できる','保証型の保証は履行義務ではない'],'大幅な統合・改変があれば1つの履行義務',[]],
+ [['変動対価は期待値か最頻値','重大な戻入れが起きない範囲に制約','返品見込みは返金負債と返品資産'],'顧客に支払う対価は取引価格から控除',[]],
+ [['独立販売価格の比率で配分','観察できなければ見積もる','値引きは原則として比例配分'],'特定の義務だけへの値引き配分には証拠が必要',[1,4]],
+ [['一定期間にわたる3つの要件','原価比例法で進捗度を測る','前受けは契約負債'],'損失が見込まれる契約は損失の全額を即時計上',[3,5,6]],
+ [['委託者は受託者の販売時に収益','アクセスする権利は期間、使用する権利は一時点','ギフトカードの未使用分は使用割合で'],'別個の財をSSPで追加する変更は別の契約',[7,8,9,10]]],
+u16:[
+ [['特定された資産の使用を支配する権利','名前ではなく実質で判断','12か月以内の短期リースは省略できる'],'貸手に実質的な入替権があればリースではない',[]],
+ [['OWNESのどれか1つでファイナンス','75%・90%は目安','どれもなければオペレーティング'],'耐用年数の終盤の開始なら期間基準を使わない',[1,4]],
+ [['リース負債 = リース料の現在価値','計算利子率か追加借入利子率で割り引く','ROU = 負債 + 直接費用 − インセンティブ'],'売上連動のリース料は負債に含めない',[]],
+ [['ファイナンス = 利息 + 償却で費用は前倒し','オペレーティング = 定額の単一費用','費用の合計はどちらも同じ'],'オペレーティング・リースも貸借対照表に載る',[2,3,5]],
+ [['ファイナンスの元本は財務活動','利息とオペレーティングの支払は営業活動','開始時の計上は非資金取引'],'貸手の会計は主にBARの範囲',[6]],
+ [['借手の支配下の重要な事象で再測定','指数連動は開始日の指数で','償却期間は所有権移転なら耐用年数'],'指数の変動だけでは再測定しない',[7,8,9,10]]],
+u17:[
+ [['一時差異は繰延税金を生む','永久差異は繰延税金を生まない','地方債の利息・罰金は永久差異'],'永久差異に繰延税金を計上しない',[3,4]],
+ [['資産負債法で期末のDTA・DTLを求める','解消する年度の制定済み税率を使う','繰延税金費用は期首と期末の差'],'審議中の税率は使わない',[1]],
+ [['実現しない可能性が50%超なら評価性引当額','BSは純額で表示','欠損金は無期限・80%制限'],'評価性引当額を増やすと費用が増える',[2,6,9]],
+ [['税率の変更は制定された期に再測定','差額は継続事業の法人税等の費用','DTA・DTLはすべて非流動'],'OCI由来の差異でも継続事業の費用で調整',[5,10]],
+ [['法定税率との差を説明する','原因は永久差異・税額控除・州税など','一時差異は差の原因にならない'],'前受収益は繰延税金資産を生む',[7,8]]],
+u18:[
+ [['可能性が高く見積もれれば計上','範囲なら最善の見積り、なければ下限','合理的な可能性なら注記のみ'],'偶発利得は実現するまで認識しない',[1,11,13,14]],
+ [['期末日に原因があれば修正','期末日後に生じた事象は注記','SECは発行日、他は発行可能日まで評価'],'原因の時点で判断する',[2,5,12,15]],
+ [['保証は開始時に公正価値で負債','解約不能の購入契約は注記','購入契約で損失が見込まれれば計上'],'保証は可能性がremoteでも開示',[9,10]]],
+u23:[
+ [['方針の変更は遡及適用','見積りの変更は将来に向けて','報告主体の変更は遡及適用'],'減価償却方法の変更は将来に向けて',['u23q2','u23q6','u23q7','u18q3','u18q6']],
+ [['過年度の財務諸表を修正再表示','表示しない期の分は期首利益剰余金で','税引後の金額で修正'],'新しい情報による見直しは誤謬ではなく見積りの変更',['u18q7']],
+ [['最も古い表示期の期首利益剰余金で調整','累積的影響は税引後','LIFOへの変更は通常は将来に向けて'],'累積的影響を当期の純利益に入れない',['u23q1','u23q3']],
+ [['打ち消し合う誤りと打ち消さない誤り','未払給料の漏れは翌年に逆の影響','2年後の利益剰余金は正しくなる'],'減価償却の漏れは打ち消さない',['u23q4','u23q5']]],
+u24:[
+ [['公正価値は出口価格','主要な市場、なければ最も有利な市場','インプットはLevel 1〜3'],'取引コストは公正価値に含めない（輸送コストは引く）',['u24q1','u24q2','u24q3','u24q5','u18q4','u18q8']],
+ [['マーケット・インカム・コストの3つのアプローチ','観察可能なインプットを最大限に使う','自社の予測を使えばLevel 3'],'類似資産の相場はLevel 2',['u24q6']],
+ [['最有効使用は非金融資産だけ','負債は移転する価格で、自己の信用を反映','Level 3は残高の調整表を開示'],'企業自身の使い方ではなく市場参加者の視点',['u24q4']],
+ [['金融商品ごとに選べて取り消せない','変動は原則として純利益','負債の自己の信用リスクの分はOCI'],'連結すべき子会社への投資には選べない',['u24q7','u24q8']]]};
+
+</script>
+<script>
+"use strict";
+/* ===== 案件ストーリー: 架空の機械部品メーカー Juniper Gear Works, Inc. の監査（金額は千ドル） ===== */
+STORY={company:'Juniper Gear Works, Inc.',desc:'架空の機械部品メーカー ・ 米国の上場企業 ・ 12月決算',
+ chapters:[{n:1,area:'I',t:'受嘱と計画',sub:'財務報告の枠組みと関係者を確かめる'},{n:2,area:'II',t:'期中監査',sub:'貸借対照表の勘定を一つずつ固める'},{n:3,area:'III',t:'期末監査と決算',sub:'個別の取引を詰めて財務諸表を完成させる'}],
+ groups:[['BSA','貸借対照表（資産）'],['BSL','貸借対照表（負債・資本）'],['PL','損益計算書'],['CF','キャッシュ・フロー計算書'],['NOTE','注記'],['REL','関係する組織']],
+ totals:{BSA:'8,687',BSL:'8,687'},
+ ending:['Year 2の2月24日、監査チームはJuniper Gear Works, Inc.のYear 1財務諸表に対する監査報告書を発行した。Large accelerated filerの10-K提出期限（期末後60日）に間に合った。',
+  '資産合計8,687千ドルと、負債・資本合計8,687千ドルが一致した。あなたが一つずつ確かめた24の論点が、1社の財務諸表になった。',
+  '次の年度の監査も、同じ会社で続く。復習問題で定着度を上げ、論点カードを金ランクにそろえていこう。']};
+EPISODES={
+u01:{d:'Year 1 / 10月1日',from:'担当マネージャー',subj:'Juniper Gear Works の監査チームへようこそ',
+ body:['今期から、Juniper Gear Works, Inc. の監査チームに加わってもらう。産業用ギアとモーション部品を作る米国の上場企業で、SECにForm 10-Kを提出している。','最初の仕事として、会社が使う会計基準と、経営者による継続企業の評価の範囲を確かめてほしい。会社のメモには「評価期間は期末日から12か月」と書かれている。'],
+ tags:['権威あるGAAP','継続企業の評価期間'],q:[6,1,5],
+ reply:'非政府組織にとって権威あるGAAPはASCだけであることを確認した。継続企業の評価は財務諸表の発行日（または発行可能日）から1年について行うため、会社のメモの修正を依頼した。',
+ lines:[['NOTE','適用する会計基準','US GAAP（ASC）']]},
+u02:{d:'Year 1 / 10月8日',from:'Juniper Gear Works 経理部',subj:'損益計算書のドラフト',
+ body:['取締役会が家庭用工具事業部（当社の主要な事業の一つ）の売却を決め、売却目的保有に分類しました。','ドラフトでは、この事業部の損失を営業費用に含めています。このままでよいでしょうか。'],
+ ex:'Income from continuing operations before tax   1,686\nIncome tax expense                               (402)\nLoss of home tools division, net of tax           (100)',
+ tags:['非継続事業','損益計算書の区分'],q:[1,4,6],
+ reply:'主要な事業の売却は戦略的転換に当たるため、家庭用工具事業部の損益は非継続事業として、継続事業利益の下に税引後の1行（100）で表示するよう依頼した。継続事業利益は1,686 − 402 = 1,284となる。',
+ lines:[['PL','Income from continuing operations','1,284']]},
+u03:{d:'Year 1 / 10月15日',from:'Juniper Gear Works 経理部',subj:'キャッシュ・フロー計算書（間接法）',
+ body:['間接法でキャッシュ・フロー計算書を作っています。設備の売却益38は、売却収入と一緒に投資活動に入れ、営業活動では調整していません。'],
+ ex:'Net income                       1,184\nDepreciation                       610\nGain on sale of equipment           38\nIncrease in receivables             96\nDecrease in inventory               45\nDecrease in payables               193',
+ tags:['間接法の調整','売却益の扱い'],q:[1,5,6],
+ reply:'売却益38は純利益に含まれているので、営業活動から差し引き、売却収入の全額を投資活動に表示するよう依頼した。営業活動によるキャッシュ・フローは 1,184 + 610 − 38 − 96 + 45 − 193 = 1,512となる。',
+ lines:[['CF','Net cash provided by operating activities','1,512']]},
+u04:{d:'Year 1 / 10月22日',from:'Juniper Gear Works 経理部',subj:'EPSと10-Kの提出期限',
+ body:['継続事業のBasic EPSと、10-Kの提出期限を確認させてください。優先株式は発行していません。'],
+ ex:'Income from continuing operations   1,284\nWeighted-average common shares        600 (thousand)\nPublic float                          $2.1 billion',
+ tags:['Basic EPS','SECの提出期限'],q:[1,2,7],
+ reply:'継続事業のBasic EPSは 1,284 ÷ 600 = 2.14ドル。浮動株時価総額が7億ドル以上のLarge accelerated filerなので、10-Kは期末後60日以内に提出する。',
+ lines:[['PL','Basic EPS（継続事業）','2.14']]},
+u21:{d:'Year 1 / 10月29日',from:'Juniper Gear Works 経理部',subj:'セグメント情報の注記',
+ body:['CEO（最高経営意思決定者）は、「産業用ギア」と「モーション・システム」の2つの単位で業績を見て、資源を配分しています。','また、自動車メーカー1社への売上が全体の12%を占めます。この会社の名前も注記に書く必要がありますか。'],
+ tags:['事業セグメント','主要な顧客の開示'],q:[1,4,5],
+ reply:'2つの事業セグメントはいずれも10%基準を満たすので報告セグメントとする。売上の12%を占める顧客については、その事実・金額・計上セグメントを開示し、顧客名は開示しなくてよい。',
+ lines:[['NOTE','報告セグメント','2（産業用ギア／モーション・システム）']]},
+u05:{d:'Year 1 / 11月5日',from:'Juniper Gear Works 経理部',subj:'Juniper Motion の取得',
+ body:['Juniper Motion, Inc. の株式の80%を2,400で取得し、子会社にしました。','取得のために支払った弁護士報酬40は、子会社株式の取得原価に含めています。'],
+ ex:'Consideration for 80%                     2,400\nFair value of noncontrolling interest       600\nFair value of identifiable net assets     2,360\nLegal fees paid                              40',
+ tags:['のれん','取得関連費用'],q:[1,3,4],
+ reply:'のれんは 2,400 + 600 − 2,360 = 640。弁護士報酬40は取得関連費用であり、のれんにも投資にも含めず、当期の費用とするよう依頼した。',
+ lines:[['BSA','Goodwill','640']]},
+u06:{d:'Year 1 / 11月12日',from:'Juniper Foundation 事務局',subj:'財団の財務諸表の作成について',
+ body:['会社が設立した非営利の財団、Juniper Foundation の事務局です。','今年、ある寄付者から「来年度の奨学金に使うこと」と指定された現金50を受け取りました。返還の条件はありません。どの純資産に入れればよいでしょうか。'],
+ tags:['寄付の制約と条件','純資産の2区分'],q:[1,2,4],
+ reply:'使途の指定は「条件」ではなく「制約」なので、受領時に寄付収益として認識し、制約ありの純資産に計上する。奨学金を給付したときに制約を解除する。財団の純資産は3,200で確定した。',
+ lines:[['REL','Juniper Foundation（非営利）の純資産','3,200']]},
+u07:{d:'Year 1 / 11月19日',from:'Alder City 財務部',subj:'工場前の道路整備と債券の発行',
+ body:['Alder City（架空の市）の財務部です。工場前の道路を整備するため、資本事業基金で債券1,000を発行しました。','監査の参考として、当市のACFRを送ります。債券の発行代り金を基金の収益として報告しています。'],
+ tags:['政府型基金','Other financing sources'],q:[1,4,5],
+ reply:'資本事業基金では、債券の発行代り金は収益ではなくOther financing sourcesとして報告する。債券の負債は政府全体財務諸表に計上する。市の担当者にこの点を伝え、会社との取引（道路負担金）の確認に使った。',
+ lines:[['REL','Alder City のACFR（道路債）','確認済み']]},
+u19:{d:'Year 1 / 11月26日',from:'Brightwell Castings（仕入先）',subj:'当社の財務諸表（現金主義）',
+ body:['鋳物を納めているBrightwell Castings（架空の小規模企業）です。取引条件の見直しのため、現金主義で作った財務諸表を送ります。'],
+ ex:'Cash collected from customers     900\nAccounts receivable, beginning     60\nAccounts receivable, ending        75',
+ tags:['特殊目的のフレームワーク','現金主義から発生主義へ'],q:[1,5,9],
+ reply:'現金主義は特殊目的のフレームワークに当たる。発生主義の売上高は 900 − 60 + 75 = 915と試算し、仕入先の信用評価の資料とした。',
+ lines:[['REL','Brightwell Castings の財務諸表（現金主義）','確認済み']]},
+u20:{d:'Year 1 / 12月10日',from:'取引銀行の融資担当',subj:'財務制限条項の確認',
+ body:['当行との融資契約では、流動比率を1.5以上に保つことを求めています。期末の見込み数値を確認させてください。'],
+ ex:'Current assets (projected)        3,640\nCurrent liabilities (projected)   1,400',
+ tags:['流動比率','財務制限条項'],q:[2,3,1],
+ reply:'流動比率は 3,640 ÷ 1,400 = 2.60で、条項を満たす見込みである。期末の確定値で改めて確かめることにした。',
+ lines:[['NOTE','流動比率（財務制限条項 1.5以上）','2.60']]},
+u08:{d:'Year 1 / 12月31日',from:'Juniper Gear Works 経理部',subj:'銀行勘定調整表と売掛金',
+ body:['期末の銀行勘定調整表と、売掛金の年齢調べを送ります。'],
+ ex:'Bank statement balance            438\nDeposits in transit                26\nOutstanding checks                 52\nBook balance                      415\nBank service charge not recorded     3\nAccounts receivable             1,250\nRequired allowance (aging)          70',
+ tags:['銀行勘定調整表','貸倒引当金'],q:[1,4,5],
+ reply:'調整後の残高は、銀行側 438 + 26 − 52 = 412、帳簿側 415 − 3 = 412で一致した。仕訳が必要なのは帳簿側の手数料3だけである。売掛金は 1,250 − 70 = 1,180で表示する。',
+ lines:[['BSA','Cash and cash equivalents','412'],['BSA','Receivables, net','1,180']]},
+u09:{d:'Year 2 / 1月2日',from:'Juniper Gear Works 経理部',subj:'期末の実地棚卸',
+ body:['期末の実地棚卸が終わりました。倉庫の数量に、次の項目を加減する必要があるか確認してください。'],
+ ex:'Count in warehouse                                   1,990\nIn transit, purchased FOB shipping point                40\nOut on consignment at a dealer                          30\nHeld for a customer (bill-and-hold, criteria met)       15',
+ tags:['所有権の判定','委託品'],q:[2,9,1],
+ reply:'FOB shipping pointの輸送中の商品と委託品は自社の在庫なので加算し、要件を満たす請求済未出荷の商品は顧客のものなので除く。棚卸資産は 1,990 + 40 + 30 − 15 = 2,045となる。',
+ lines:[['BSA','Inventory','2,045']]},
+u10:{d:'Year 2 / 1月6日',from:'Juniper Gear Works 経理部',subj:'新しいプレス機の購入と据付',
+ body:['9月1日に新しいプレス機を購入し、据付を終えました。支払の内訳を送ります。全額を設備に計上してよいでしょうか。'],
+ ex:'Purchase price                    760\nFreight-in                         18\nInstallation and testing           42\nRepair of damage in transit         6',
+ tags:['取得原価に含めるもの','修繕費'],q:[4,1,9],
+ reply:'購入代価・運賃・据付と試運転の費用は、使える状態にするための支出なので取得原価に含める（820）。輸送中の破損の修理費6は、使える状態にするための通常の支出ではないので費用とする。有形固定資産は純額で2,700となった。',
+ lines:[['BSA','Property, plant and equipment, net','2,700']]},
+u11:{d:'Year 2 / 1月9日',from:'Juniper Gear Works 経理部',subj:'余剰資金の運用',
+ body:['余剰資金で社債を800購入し、売却可能（AFS）に分類しました。期末の公正価値は785で、信用損失は見込んでいません。','ほかに上場株式（重要な影響力なし）を保有しており、期末の公正価値は75です。'],
+ tags:['AFS債券','株式の公正価値'],q:[4,2,1],
+ reply:'AFS債券は公正価値785で計上し、信用損失以外の下落15はOCIとする。上場株式は公正価値75で、変動は純利益に計上する。投資の合計は 785 + 75 = 860となる。',
+ lines:[['BSA','Investments','860']]},
+u12:{d:'Year 2 / 1月13日',from:'Juniper Gear Works 経理部',subj:'特許の訴訟と開発費',
+ body:['ギアの特許の侵害訴訟で勝訴し、弁護士費用20を支払いました。','また、販売用の制御ソフトの開発で、技術的実現可能性の確立後に60を支出しました。どちらも費用にしています。'],
+ tags:['特許の防御費用','ソフトウェアの資産計上'],q:[3,6,5],
+ reply:'防御に成功した訴訟の費用20は特許の原価に加え、技術的実現可能性の確立後のソフト開発費60も資産計上するよう依頼した。無形資産は310となった。',
+ lines:[['BSA','Intangible assets','310']]},
+u22:{d:'Year 2 / 1月16日',from:'Juniper Gear Works 経理部',subj:'期末の未払債務の一覧',
+ body:['期末の未払債務の一覧です。買掛金は純額法で記録しています。'],
+ ex:'Accounts payable (net method)      520\nAccrued wages                      140\nEmployer payroll taxes              11\nWarranty liability                  74\nAccrued interest                   120',
+ tags:['純額法','製品保証'],q:[1,2,9],
+ reply:'給与税は会社負担分だけを計上していること、製品保証は保証型として見積計上していることを確かめた。未払債務の合計は865となる。',
+ lines:[['BSL','Accounts payable and accrued liabilities','865']]},
+u13:{d:'Year 2 / 1月20日',from:'Juniper Gear Works 経理部',subj:'社債の発行',
+ body:['12月31日に、額面2,000、表面利率5%（年1回払い）、5年満期の社債を発行しました。発行時の市場利子率は6%です。'],
+ ex:'PV factors at 6% for 5 periods\nSingle sum          0.74726\nOrdinary annuity    4.21236',
+ tags:['割引発行','発行価格'],q:[2,4,5],
+ reply:'市場利子率が表面利率を上回るので割引発行になる。発行価格は 2,000 × 0.74726 + 100 × 4.21236 = 1,916。期末の社債の帳簿価額は1,916である。',
+ lines:[['BSL','Bonds payable, net','1,916']]},
+u14:{d:'Year 2 / 1月23日',from:'Juniper Gear Works 経理部',subj:'自己株式の再発行',
+ body:['自己株式（原価法）を1株20で取得し、そのうち一部を1株26で再発行しました。差額は「自己株式売却益」として営業外収益に入れています。'],
+ tags:['自己株式','APIC–treasury stock'],q:[2,5,8],
+ reply:'自己株式の取引は株主との資本取引なので、損益にはせず、原価を超える差額は資本剰余金（APIC–treasury stock）に計上するよう依頼した。株主資本の合計は5,120となった。',
+ lines:[['BSL',"Stockholders' equity",'5,120']]},
+u15:{d:'Year 2 / 1月27日',from:'Juniper Gear Works 経理部',subj:'ギアと保守の一括契約',
+ body:['顧客にギア一式と2年間の保守サービスをまとめて120で販売しました。ギアは12月に納品済みです。全額を12月の売上にしています。'],
+ ex:'Standalone selling price of gears          100\nStandalone selling price of maintenance      50',
+ tags:['取引価格の配分','一定期間にわたる収益'],q:[4,5,7],
+ reply:'120を独立販売価格の比率で配分すると、ギア80、保守40。ギアは納品時に収益とし、保守の40は契約負債として2年間にわたり収益にする。売上高は18,600となった。',
+ lines:[['PL','Net sales','18,600']]},
+u16:{d:'Year 2 / 1月30日',from:'Juniper Gear Works 経理部',subj:'倉庫のリース',
+ body:['倉庫を5年間借りる契約を結びました。毎年末に118を支払います。倉庫の経済的耐用年数は40年、公正価値は4,000で、所有権移転や購入オプションはありません。追加借入利子率は3%です。'],
+ ex:'PV factor, ordinary annuity, 3%, 5 periods   4.57971',
+ tags:['リースの分類','リース負債'],q:[4,5,6],
+ reply:'OWNESのどれにも当たらないのでオペレーティング・リースだが、借手は使用権資産とリース負債を計上する。リース負債は 118 × 4.57971 = 540。費用は毎年118の単一のリース費用となる。',
+ lines:[['BSA','Operating lease right-of-use assets','540'],['BSL','Lease liabilities','540']]},
+u17:{d:'Year 2 / 2月3日',from:'Juniper Gear Works 経理部',subj:'法人税等の計算',
+ body:['法人税等の計算資料です。税率は全期間25%で制定済みです。期首の繰延税金はありません。'],
+ ex:'Income from continuing operations before tax   1,686\nInterest on municipal bonds (tax-exempt)           78\nTax depreciation in excess of book depreciation   384',
+ tags:['永久差異と一時差異','繰延税金負債'],q:[1,4,6],
+ reply:'課税所得は 1,686 − 78 − 384 = 1,224で、当期税金は306。繰延税金負債は 384 × 25% = 96。法人税等の合計は 306 + 96 = 402となる。',
+ lines:[['BSL','Deferred tax liability','96'],['PL','Income tax expense','402']]},
+u18:{d:'Year 2 / 2月10日',from:'Juniper Gear Works 法務部',subj:'製造物責任訴訟と倉庫の火災',
+ body:['期末に係争中の製造物責任訴訟について、弁護士は敗訴の可能性が高く、損失は100〜200、最善の見積りは150と判断しています。','また、2月1日に第二倉庫で火災があり、在庫の一部を失いました。'],
+ tags:['偶発損失','後発事象'],q:[1,2,12],
+ reply:'訴訟は可能性が高く見積もれるので、最善の見積り150を計上する。倉庫の火災は期末日後に生じた事象なので、財務諸表は修正せず、重要な影響として注記する。',
+ lines:[['BSL','Accrued litigation liability','150'],['NOTE','後発事象','倉庫の火災（注記のみ）']]},
+u23:{d:'Year 2 / 2月13日',from:'Juniper Gear Works 経理部',subj:'棚卸資産の評価方法の変更',
+ body:['当期から棚卸資産の評価方法をFIFOから加重平均法に変更しました。影響額は当期の利益にまとめて入れています。比較表示は2年分です。'],
+ tags:['会計方針の変更','遡及適用'],q:['u23q1','u23q3','u23q2'],
+ reply:'会計方針の変更は遡及適用する。前年度の財務諸表を加重平均法で作り直し、それより前の累積的影響は、表示する最も古い期の期首利益剰余金で税引後で調整するよう依頼した。',
+ lines:[['NOTE','会計方針の変更','FIFO → 加重平均法（遡及適用）']]},
+u24:{d:'Year 2 / 2月17日',from:'Juniper Gear Works 経理部',subj:'投資の公正価値の注記',
+ body:['公正価値の注記のため、投資の評価方法を整理しました。上場株式は取引所の終値、社債は活発な市場の類似銘柄の相場から評価しています。'],
+ tags:['公正価値ヒエラルキー','出口価格'],q:['u24q1','u24q5','u24q3'],
+ reply:'取引所の終値で評価した上場株式はLevel 1、類似銘柄の相場で評価した社債はLevel 2に分類する。どちらも出口価格で、取引コストは含めていないことを確かめた。',
+ lines:[['NOTE','公正価値のレベル','株式 Level 1 ・ 社債 Level 2']]}};
+
+</script>
+<script>
+"use strict";
 /* ============ 単元の並び順 ============ */
 const ORDER=['u01','u02','u03','u04','u21','u05','u06','u07','u19','u20','u08','u09','u10','u11','u12','u22','u13','u14','u15','u16','u17','u18','u23','u24'];
 UNITS.sort((a,b)=>{const x=ORDER.indexOf(a.id),y=ORDER.indexOf(b.id);return (x<0?99:x)-(y<0?99:y);});
@@ -2524,7 +2873,7 @@ const LS='far-gakushucho-v1';
 const PDEF=()=>({lessons:{},q:{},cards:{},results:{},del:{},ts:0});
 let P=PDEF();
 let MOCKS={};
-let V={tab:'home',unit:null,quiz:null,run:null,result:null,imp:null,ask:null,bk:null,mapArea:null,bossIntro:null,boss:null,bres:null};
+let V={tab:'home',unit:null,ep:null,card:null,env:null,ending:false,fsTab:'BSA',caseCh:null,cardArea:'I',quiz:null,run:null,result:null,imp:null,ask:null,bk:null,mapArea:null,bossIntro:null,boss:null,bres:null};
 const cloud=null;
 function pushProgress(){} function pushMock(){} function dropMock(){}
 
@@ -2545,7 +2894,7 @@ const weekStart=k=>{const d=keyDate(k);d.setDate(d.getDate()-((d.getDay()+6)%7))
 const RANKS=[['Staff',0],['Senior',1000],['Manager',4000],['Director',10000],['Partner',20000]];
 const IVL=[1,1,3,7,14,30];
 const AREA_BOSS={I:'財務諸表の門番',II:'貸借対照表の番人',III:'取引の審判者'};
-function gdef(){return {v:1,xp:0,goal:10,mode:'daily',wdays:5,freezes:1,frzWeek:'',days:{},srs:{},tsrs:{},badges:{},boss:{},lessonXP:{},exam:'',sound:true,vib:true,theme:'dark',maxCombo:0,best:0,stats:{ans:0,ok:0,mocks:0,mock75:0,early:0},migrated:false};}
+function gdef(){return {v:1,xp:0,goal:10,mode:'daily',wdays:5,freezes:1,frzWeek:'',days:{},srs:{},tsrs:{},badges:{},boss:{},lessonXP:{},exam:'',sound:true,vib:true,theme:'dark',maxCombo:0,best:0,cards:{},story:{},env:0,envGold:0,cardsMigrated:false,ending:'',stats:{ans:0,ok:0,mocks:0,mock75:0,early:0},migrated:false};}
 function ensureG(){const d=gdef();P.g=Object.assign(d,P.g||{});P.g.stats=Object.assign(gdef().stats,P.g.stats||{});
   const g=P.g,t=dayKey();
   if(!g.migrated){let xp=0;
@@ -2587,6 +2936,7 @@ function addXP(n,part){const g=P.g,before=rankOf(g.xp);g.xp+=n;dayRec(dayKey()).
   if(after.i>before.i){setTimeout(()=>{snd('up');toast('昇進: '+after.name+' になった');},400);}return n;}
 function checkGoal(){const g=P.g,t=dayKey(),d=dayRec(t);
   if(!d.done&&d.n>=g.goal){d.done=true;addXP(50);const s=streakNow();if(s>g.best)g.best=s;
+    if(g.mode==='daily'&&s>0&&s%7===0)g.envGold++;else g.env++;
     const ws=weekStart(t);if(g.mode==='daily'&&weekCount(ws)>=5&&g.frzWeek!==ws&&g.freezes<3){g.freezes++;g.frzWeek=ws;setTimeout(()=>toast('週の目標を達成し、お休み券を1枚もらった'),1800);}
     return true;}return false;}
 function answerQ(id,ok){const g=P.g,t=dayKey();const r=P.q[id]||{n:0,ok:0};r.n++;if(ok)r.ok++;r.last=ok?1:0;P.q[id]=r;
@@ -2594,8 +2944,9 @@ function answerQ(id,ok){const g=P.g,t=dayKey();const r=P.q[id]||{n:0,ok:0};r.n++
   s.b=ok?Math.min(5,had?s.b+1:1):0;s.d=addDays(t,IVL[s.b]);g.srs[id]=s;
   const d=dayRec(t);d.n++;if(ok)d.ok++;g.stats.ans++;if(ok)g.stats.ok++;
   if(new Date().getHours()<7&&new Date().getHours()>=CUT_H)g.stats.early=1;
-  const u=QMAP[id].u;if(!P.lessons[u.id]&&u.qs.every(q=>P.q[q.id]&&P.q[q.id].last))P.lessons[u.id]=1;
-  return {before,after:s.b,next:IVL[s.b]};}
+  const u=QMAP[id].u;if(!P.lessons[u.id]&&u.qs.every(q=>P.q[q.id]&&P.q[q.id].last)){P.lessons[u.id]=1;lessonCards(u);}
+  const nc=ok?(CARDBYQ[id]||[]).filter(c=>acquire(c,true)):[];
+  return {before,after:s.b,next:IVL[s.b],nc};}
 function answerT(en,known){const g=P.g,t=dayKey();const had=g.tsrs[en];const s={b:known?Math.min(5,had?had.b+1:1):0,d:''};s.d=addDays(t,IVL[s.b]);g.tsrs[en]=s;
   if(known)P.cards[en]=1;else delete P.cards[en];}
 
@@ -2603,6 +2954,7 @@ function answerT(en,known){const g=P.g,t=dayKey();const had=g.tsrs[en];const s={
 const IC={check:'<path d="M5 12l5 5 9-10"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',flame:'<path d="M12 3c.8 3.2 4.8 5 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.2 1-3.7 2.4-4.8 0 1.8.7 3 1.8 3.6.4-3.1-.6-6.2.6-8.8z"/>',
  bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',stack:'<path d="M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ mail:'<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>',doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/>',
  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M16 6h3v2a3 3 0 0 1-3 3M8 6H5v2a3 3 0 0 0 3 3"/>',cards:'<path d="M7 4h11v14H7zM4 7v14h11"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',up:'<path d="M5 15l7-7 7 7M12 8v13"/>'};
 const svgI=(k)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||IC.check)+'</svg>';
 const BADGES=[
@@ -2628,6 +2980,11 @@ const BADGES=[
  {id:'t50',t:'用語50語',d:'用語を50語覚える',ic:'cards',f:()=>Object.keys(P.cards).length>=50},
  {id:'tall',t:'用語マスター',d:'すべての用語を覚える',ic:'cards',f:()=>TERMS.every(t=>P.cards[t.en])},
  {id:'early',t:'朝の会計士',d:'朝7時前に問題を解く',ic:'sun',f:g=>g.stats.early>=1},
+ {id:'card30',t:'論点コレクター',d:'論点カードを30枚集める',ic:'cards',f:()=>cardCount()>=30},
+ {id:'cardall',t:'論点図鑑の完成',d:'論点カードをすべて集める',ic:'cards',f:()=>cardCount()>=CARDS.length},
+ {id:'gold20',t:'金の論点',d:'金ランクのカードを20枚にする',ic:'star',f:()=>CARDS.filter(c=>cardRank(c)===3).length>=20},
+ {id:'ep1',t:'初めての回答',d:'案件のエピソードを1話クリアする',ic:'mail',f:g=>Object.keys(g.story).length>=1},
+ {id:'report',t:'監査報告書',d:'案件をすべて終え、監査報告書を発行する',ic:'doc',f:g=>!!g.ending},
  {id:'mgr',t:'Manager昇進',d:'Managerに昇進する',ic:'up',f:g=>g.xp>=4000},
  {id:'ptn',t:'Partner就任',d:'Partnerに昇進する',ic:'up',f:g=>g.xp>=20000}];
 function checkBadges(){const g=P.g,got=[];BADGES.forEach(b=>{if(!g.badges[b.id]){let ok=false;try{ok=b.f(g);}catch(e){}if(ok){g.badges[b.id]=dayKey();got.push(b);}}});
@@ -2648,7 +3005,8 @@ function planToday(){const g=P.g,t=dayKey(),rec=dayRec(t);const size=rec.done?Ma
   return {rev,fresh:fresh.concat(extra),terms,min:Math.max(1,Math.round((rev.length+fresh.length+extra.length)*0.7+terms.length*0.2))};}
 function startSession(kind,title,qids,tix,opt){opt=opt||{};const items=shuffle(qids).map(id=>({t:'q',id,rev:!!(opt.rev&&opt.rev.has(id))})).concat((tix||[]).map(ix=>({t:'t',ix})));
   if(!items.length){toast('出題できる問題がない');return;}
-  V.quiz={kind,title,items,ord:{},i:0,picked:null,ja:false,show:false,done:false,ok:0,nq:items.filter(x=>x.t==='q').length,combo:0,maxCombo:0,xp:0,parts:{ok:0,combo:0,goal:0,wrong:0,terms:0},miss:[],last:null,newBadges:[],goalHit:false,t0:Date.now()};
+  V.bres=null;V.bossIntro=null;V.env=null;
+  V.quiz={kind,title,ep:opt.ep||null,newCards:[],items,ord:{},i:0,picked:null,ja:false,show:false,done:false,ok:0,nq:items.filter(x=>x.t==='q').length,combo:0,maxCombo:0,xp:0,parts:{ok:0,combo:0,goal:0,wrong:0,terms:0},miss:[],last:null,newBadges:[],goalHit:false,t0:Date.now()};
   render();window.scrollTo(0,0);}
 function startToday(){const p=planToday();startSession('today','今日のFAR',p.rev.concat(p.fresh),p.terms,{rev:new Set(p.rev)});}
 
@@ -2664,13 +3022,13 @@ function vHome(){const g=P.g,t=dayKey(),rec=dayRec(t),s=streakNow(),r=rankOf(g.x
   const nxt=r.next?('<div class="rowx"><div class="grow"><b>'+r.name+' → '+r.next[0]+'</b></div><div class="mono small muted">'+fmt(g.xp)+' / '+fmt(r.next[1])+' XP</div></div><div class="meter gold"><i style="width:'+Math.min(100,Math.round(100*(g.xp-r.cur)/(r.next[1]-r.cur)))+'%"></i></div><div class="small muted">あと '+fmt(r.next[1]-g.xp)+' XP で昇進</div>'):'<div class="rowx"><b class="grow">Partner</b><span class="mono small muted">'+fmt(g.xp)+' XP</span></div><div class="small muted">最高位に到達した</div>';
   let exam;if(g.exam){const left=dayDiff(t,g.exam);const rd=readiness();
     exam='<div class="card"><div class="rowx"><div class="grow"><b>FAR 試験まで</b></div><div style="font-size:22px;font-weight:700"><span class="mono">'+(left>=0?left:0)+'</span>日</div></div><div class="meter"><i style="width:'+rd+'%"></i><span class="mark" style="left:75%"></span></div><div class="rowx small muted"><span class="grow">到達度 <b class="mono" style="color:var(--ink)">'+rd+'</b>（全問題の定着度の平均）</span><span style="color:var(--bad)">目安 75</span></div>'+(left>0&&rd<75?'<div class="small muted">1日あたりの目安: 新しい問題 '+Math.max(1,Math.ceil(ALLQ.filter(id=>!P.q[id]).length/Math.max(1,left-7)))+'問 ＋ 復習</div>':'')+'</div>';}
-  else exam='<div class="card"><b>試験日を設定する</b><p class="small muted">試験日を入れると、残り日数と到達度ゲージ（75点ラインとの距離）が表示される。</p><a class="btn" href="#career" style="text-decoration:none">実績タブの設定で入力する</a></div>';
+  else exam='<div class="card"><b>試験日を設定する</b><p class="small muted">試験日を入れると、残り日数と到達度ゲージ（75点ラインとの距離）が表示される。</p><a class="btn" href="#career" style="text-decoration:none">右上の職位から設定を開く</a></div>';
   const cs=curStage();
-  return '<div class="card"><div class="streak">'+svgI('flame').replace('<svg','<svg')+'<div class="grow"><div class="num"><span class="mono">'+s+'</span>'+unit+'連続</div><div class="small muted">最長 '+Math.max(g.best,bestStreak())+'日 ・ お休み券 '+g.freezes+'枚</div></div></div><div class="week">'+week+'</div><div class="small muted">'+sMsg+'</div></div>'+
+  return envBanner()+'<div class="card"><div class="streak">'+svgI('flame').replace('<svg','<svg')+'<div class="grow"><div class="num"><span class="mono">'+s+'</span>'+unit+'連続</div><div class="small muted">最長 '+Math.max(g.best,bestStreak())+'日 ・ お休み券 '+g.freezes+'枚</div></div></div><div class="week">'+week+'</div><div class="small muted">'+sMsg+'</div></div>'+
   '<div class="card"><div class="goal">'+ring+'<div class="grow"><div class="small muted">今日の目標（'+({5:'気軽',10:'標準',20:'本気'}[g.goal]||g.goal+'問')+'）</div><div style="font-size:18px;font-weight:700">'+(rec.done?'達成済み':'あと'+(g.goal-rec.n)+'問で達成')+'</div><div class="small muted">'+(rec.done?'今日の獲得 '+fmt(rec.xp)+' XP':'達成で +50 XP ボーナス')+'</div></div></div>'+
   '<button class="bigbtn" data-act="today"><b>'+(rec.done?'もう1セット解く':'今日のFARを始める')+'</b><span>復習 '+plan.rev.length+' ・ 新しい問題 '+plan.fresh.length+' ・ 用語 '+plan.terms.length+' ・ 約'+plan.min+'分</span></button></div>'+
   '<div class="card">'+nxt+'</div>'+exam+
-  '<div class="card"><div class="rowx"><div class="grow"><div class="small muted">マップの現在地</div><b>'+cs.no+'. '+esc(cs.t)+'</b></div>'+starHTML(unitStars(cs))+'</div><button class="btn wide" data-act="unit" data-id="'+cs.id+'">この単元の解説を読む</button></div>';
+  caseHome(cs);
 }
 
 /* ============ 画面: 今日のFAR・演習セッション ============ */
@@ -2691,31 +3049,24 @@ function vQuiz(z){
   (ans?'<div class="srsbox"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><div class="grow"><b>定着度 ★'+L.srs.before+' → ★'+L.srs.after+'</b><br><span class="muted">この問題は'+ivlText(L.srs.next)+'にもう一度出題する</span></div></div><button class="btn pri wide" data-act="quiz-next">'+(z.i+1<nTot?'次へ':'結果を見る')+'</button>':'');
 }
 function vSessionEnd(z){const g=P.g,t=dayKey(),rec=dayRec(t),s=streakNow();const mins=Math.max(1,Math.round((Date.now()-z.t0)/60000));
-  const head=z.goalHit||(z.kind==='today'&&rec.done)?'今日の目標を達成':'セット完了';
-  const parts=[['正解 '+z.ok+'問',z.parts.ok],['コンボ倍率',z.parts.combo],['不正解（挑戦ボーナス）',z.parts.wrong],['用語カード',z.parts.terms],['今日の目標ボーナス',z.parts.goal]].filter(p=>p[1]>0);
+  const head=z.epClear?'エピソードをクリア':z.goalHit||(z.kind==='today'&&rec.done)?'今日の目標を達成':'セット完了';
+  const parts=[['正解 '+z.ok+'問',z.parts.ok],['コンボ倍率',z.parts.combo],['不正解（挑戦ボーナス）',z.parts.wrong],['用語カード',z.parts.terms],['今日の目標ボーナス',z.parts.goal],['案件のクリア',z.parts.ep||0]].filter(p=>p[1]>0);
   return '<div class="okmark"><svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="'+head+'"><circle cx="48" cy="48" r="40" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="10"/><path d="M31 49l11 11 23-25" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>'+head+'</h1><p class="small muted">'+z.nq+'問 ・ 正解 '+z.ok+' ・ 約'+mins+'分</p></div>'+
   '<div class="tiles"><div><b style="color:var(--good)">+'+z.xp+'</b><span>獲得 XP</span></div><div><b>'+z.ok+'/'+z.nq+'</b><span>正解数</span></div><div><b style="color:var(--bridge)">×'+z.maxCombo+'</b><span>最大コンボ</span></div></div>'+
   (parts.length?'<div class="card"><h3>XP の内訳</h3>'+parts.map(p=>'<div class="rowx"><span class="grow">'+p[0]+'</span><span class="mono">+'+p[1]+'</span></div>').join('')+'</div>':'')+
   '<div class="card"><div class="streak">'+svgI('flame')+'<div class="grow"><div style="font-size:16px;font-weight:700"><span class="mono">'+s+'</span>'+(g.mode==='weekly'?'週':'日')+'連続</div><div class="small muted">'+(rec.done?'今日の目標を達成している。':'今日の目標まであと'+(g.goal-rec.n)+'問。')+' お休み券 '+g.freezes+'枚</div></div></div></div>'+
+  epResult(z)+(z.newCards.length?'<div class="card"><h3>新しい論点カード（'+z.newCards.length+'枚）</h3>'+z.newCards.map(c=>'<button class="fsl ok" data-act="card-open" data-id="'+c.id+'"><span class="newtag">NEW</span><span class="grow">'+esc(c.t)+'</span><span class="mono small muted">No.'+String(c.no).padStart(3,'0')+'</span></button>').join('')+'</div>':'')+envBanner()+
   z.newBadges.map(b=>'<div class="newbadge"><div class="b">'+svgI(b.ic)+'</div><div><div class="small" style="color:var(--bridge);font-weight:700">新しい実績</div><b>'+esc(b.t)+'</b><div class="small">'+esc(b.d)+'</div></div></div>').join('')+
   (z.kind==='today'?'<button class="btn pri wide" data-act="today">続けてもう1セット</button>':'')+
   (z.miss.length?'<button class="btn wide" data-act="quiz-retry">間違えた'+z.miss.length+'問を解き直す</button>':'')+
-  '<button class="btn wide" data-act="back">'+(z.kind==='unit'?'単元に戻る':'ホームへ戻る')+'</button>';
+  '<button class="btn wide" data-act="back">'+({unit:'単元に戻る',episode:'エピソードに戻る',card:'カードに戻る'}[z.kind]||'ホームへ戻る')+'</button>';
 }
 
 /* ============ 画面: マップ・単元 ============ */
-function vMap(){const cs=curStage();const area=V.mapArea||cs.area;const us=UNITS.filter(u=>u.area===area);const offs=[0,56,112,56];
-  const tot=us.reduce((s,u)=>s+unitStars(u),0);const bo=P.g.boss[area]||{};
-  return '<div class="rowx"><h1 class="grow">冒険マップ</h1><span class="small muted">Area '+area+' の星 <b class="mono" style="color:var(--bridge)">'+tot+'</b> / '+(us.length*5)+'</span></div>'+
-  '<div class="seg">'+['I','II','III'].map(a=>'<button class="'+(a===area?'on':'')+'" data-act="map-area" data-a="'+a+'">'+{I:'I 財務報告',II:'II 貸借対照表',III:'III 個別の取引'}[a]+'</button>').join('')+'</div>'+
-  '<div class="card" style="gap:14px">'+us.map((u,i)=>{const st=unitStars(u),cur=u===cs,tried=u.qs.some(q=>P.q[q.id]);
-    return '<button class="stage'+(cur?' cur':(tried||P.lessons[u.id]?' st':''))+'" style="--off:'+offs[i%4]+'px" data-act="unit" data-id="'+u.id+'"><span class="dot">'+String(u.no).padStart(2,'0')+'</span><span><span class="tt">'+esc(u.t)+'</span><br>'+(cur?'<span class="sub">挑戦中 ・ '+(P.lessons[u.id]?'問題で★を増やす':'まず解説を読む')+'</span><br>':(!tried&&!P.lessons[u.id]?'<span class="sub">未挑戦</span><br>':''))+starHTML(st)+(P.lessons[u.id]?' <span class="small muted">読了</span>':'')+'</span></button>';}).join('')+'</div>'+
-  '<button class="bosscard'+(bo.won?' won':'')+'" data-act="boss-intro" data-a="'+area+'"><span class="bossicon">'+svgI('shield')+'</span><span class="grow"><span class="small" style="color:'+(bo.won?'var(--good)':'var(--bad)')+';font-weight:700">'+(bo.won?'撃破済み ・ 最高 '+bo.best+'%':'エリアの決算ボス')+'</span><br><b style="font-size:15px">'+AREA_BOSS[area]+'</b><br><span class="small muted">MCQ 10問 + TBS 1問 ・ 20分 ・ いつでも挑戦できる</span></span></button>'+
-  '<details class="card"><summary>FAR試験の概要（2026年Blueprint）</summary><dl class="facts" style="margin-top:10px"><dt>試験時間</dt><dd>4時間</dd><dt>出題形式</dt><dd>MCQ 50問 ＋ TBS 7問</dd><dt>合格点</dt><dd>75（0〜99の換算スコア）</dd><dt>Area I</dt><dd>Financial Reporting 30–40%</dd><dt>Area II</dt><dd>Select Balance Sheet Accounts 30–40%</dd><dt>Area III</dt><dd>Select Transactions 25–35%</dd></dl><p class="small muted">出題範囲と配点はAICPAのCPA Exam Blueprintsによる。解説は学習用の要約であり、基準の改訂や範囲の変更は公式資料で確認すること。</p><div class="row" style="margin-top:6px"><span class="pill same">2級と共通</span><span class="pill ext">2級の発展</span><span class="pill new">新規論点</span></div></details>';
-}
+function examInfo(){return '<details class="card"><summary>FAR試験の概要（2026年Blueprint）</summary><dl class="facts" style="margin-top:10px"><dt>試験時間</dt><dd>4時間</dd><dt>出題形式</dt><dd>MCQ 50問 ＋ TBS 7問</dd><dt>合格点</dt><dd>75（0〜99の換算スコア）</dd><dt>Area I</dt><dd>Financial Reporting 30–40%</dd><dt>Area II</dt><dd>Select Balance Sheet Accounts 30–40%</dd><dt>Area III</dt><dd>Select Transactions 25–35%</dd></dl><p class="small muted">出題範囲と配点はAICPAのCPA Exam Blueprintsによる。解説は学習用の要約であり、基準の改訂や範囲の変更は公式資料で確認すること。</p><div class="row" style="margin-top:6px"><span class="pill same">2級と共通</span><span class="pill ext">2級の発展</span><span class="pill new">新規論点</span></div></details>';}
 function vUnit(u){
   const s=qStats(u.qs.map(q=>q.id)),idx=UNITS.indexOf(u),nx=UNITS[idx+1],secs=u.secs||[];
-  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ マップ</button></div>'+
+  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ 戻る</button></div>'+
   '<div><div class="row"><span class="pill area">Area '+u.area+'</span><span class="pill '+u.lv+'">'+LV[u.lv]+'</span>'+(P.lessons[u.id]?'<span class="pill done">読了</span>':'')+starHTML(unitStars(u))+'</div><h1>'+u.no+'. '+esc(u.t)+'</h1><div class="en muted">'+esc(u.en)+'</div></div>'+
   '<div class="card"><h3>この単元の要点</h3><ul class="pts">'+u.pts.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>'+
   '<div class="callout"><h3>簿記2級との違い</h3><p>'+u.boki+'</p></div>'+
@@ -2767,8 +3118,8 @@ function vCareer(){const g=P.g,r=rankOf(g.xp),t=dayKey();
 
 /* ============ 決算ボス ============ */
 function vBossIntro(a){const bo=P.g.boss[a]||{};const us=UNITS.filter(u=>u.area===a);
-  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ マップ</button></div><div class="bosshead"><div class="row"><span class="bossicon" style="background:#40201d">'+svgI('shield').replace('<svg','<svg style="stroke:#f08a80"')+'</span><div><div class="small muted">Area '+a+' の決算ボス</div><b style="font-size:20px">'+AREA_BOSS[a]+'</b></div></div></div>'+
-  '<div class="card"><h3>ルール</h3><ul class="pts"><li>Area '+a+'（'+us.length+'単元）からMCQを10問、最後にTBSを1問出題する。制限時間は20分。</li><li>正解するとボスにダメージを与える。MCQは1問8、TBSは全問正解で20。</li><li>体力の75%以上を削れば撃破となる。試験の合格点75と同じ水準である。</li><li>間違えても途中で終わらない。終了後に解説で振り返る。</li><li>撃破すると +300 XP と、エリアの実績バッジがもらえる。</li></ul>'+(bo.tries?'<p class="small muted">これまでの挑戦 '+bo.tries+'回 ・ 最高 '+(bo.best||0)+'%'+(bo.won?' ・ 撃破済み':'')+'</p>':'')+'<button class="btn danger wide" style="background:var(--bad);color:#fff;border-color:var(--bad)" data-act="boss-start" data-a="'+a+'">挑戦する</button></div>';}
+  return '<div class="row"><button class="btn sm ghost" data-act="back">‹ 案件</button></div><div class="bosshead"><div class="row"><span class="bossicon" style="background:#40201d">'+svgI('shield').replace('<svg','<svg style="stroke:#f08a80"')+'</span><div><div class="small muted">Area '+a+' の決算ボス</div><b style="font-size:20px">'+AREA_BOSS[a]+'</b></div></div></div>'+
+  '<div class="card"><h3>ルール</h3><ul class="pts"><li>Area '+a+'（'+us.length+'単元）からMCQを10問、最後にTBSを1問出題する。制限時間は20分。</li><li>正解するとボスにダメージを与える。MCQは1問8、TBSは全問正解で20。</li><li>体力の75%以上を削れば撃破となる。試験の合格点75と同じ水準である。</li><li>間違えても途中で終わらない。終了後に解説で振り返る。</li><li>撃破すると +300 XP と、エリアの実績バッジがもらえる。3つのボスと全24話をクリアすると、監査報告書を発行できる。</li></ul>'+(bo.tries?'<p class="small muted">これまでの挑戦 '+bo.tries+'回 ・ 最高 '+(bo.best||0)+'%'+(bo.won?' ・ 撃破済み':'')+'</p>':'')+'<button class="btn danger wide" style="background:var(--bad);color:#fff;border-color:var(--bad)" data-act="boss-start" data-a="'+a+'">挑戦する</button></div>';}
 function startBoss(a){const pool=shuffle(UNITS.filter(u=>u.area===a).flatMap(u=>u.qs.map(q=>q.id)));const tb=BOSSTBS[a]||[];const tbs=tb.length?tb[Math.floor(Math.random()*tb.length)]:null;
   V.boss={a,ids:pool.slice(0,10),ord:{},tbs,i:0,picked:null,hp:100,ok:0,tbsOk:0,tbsAns:tbs?tbs.items.map(()=>null):[],phase:'q',end:Date.now()+20*60000,last:null,miss:[],combo:0,xp:0};
   clearInterval(V.bossTm);V.bossTm=setInterval(()=>{const el=document.getElementById('btimer');const left=V.boss?V.boss.end-Date.now():0;if(el){el.textContent=clock(left);}if(V.boss&&left<=0)finishBoss();},1000);
@@ -2797,7 +3148,117 @@ function vBossResult(r){const t=r.tbs;
   r.nb.map(b=>'<div class="newbadge"><div class="b">'+svgI(b.ic)+'</div><div><div class="small" style="color:var(--bridge);font-weight:700">新しい実績</div><b>'+esc(b.t)+'</b></div></div>').join('')+
   (r.miss.length?'<div class="card"><h3>間違えたMCQの解説</h3>'+r.miss.map(id=>{const q=QMAP[id].q;return '<div class="rule"><div><p class="small en">'+esc(q.q)+'</p><p class="small">正解: <b class="en">'+esc(q.c[q.a])+'</b></p><p class="small muted">'+esc(q.ex)+'</p></div></div>';}).join('')+'</div>':'')+
   (t?'<div class="card"><h3>TBSの答え合わせ</h3><div class="scroll"><table><thead><tr><th>解答欄</th><th>解答</th><th>正解</th><th></th></tr></thead><tbody>'+t.items.map((it,j)=>{const v=r.tbsAns[j];return '<tr><td>'+esc(it.label)+'</td><td class="en">'+(v==null||v===''?'–':(it.type==='choice'?esc(it.choices[v]):esc(v)))+'</td><td class="en"><b>'+(it.type==='choice'?esc(it.choices[it.answer]):fmt(it.answer))+'</b></td><td>'+(r.tbsRes[j]?'○':'×')+'</td></tr>';}).join('')+'</tbody></table></div>'+(t.explanation?'<p class="small" style="white-space:pre-wrap">'+esc(t.explanation)+'</p>':'')+'</div>':'')+
-  '<button class="btn pri wide" data-act="boss-start" data-a="'+r.a+'">もう一度挑戦する</button><button class="btn wide" data-act="back">マップへ戻る</button>';}
+  '<button class="btn pri wide" data-act="boss-start" data-a="'+r.a+'">もう一度挑戦する</button><button class="btn wide" data-act="back">案件へ戻る</button>';}
+
+/* ============ 論点カード ============ */
+const CARDS=[],CARDBYQ={};
+UNITS.forEach(u=>{(u.secs||[]).forEach((s,i)=>{const m=(CARDMETA[u.id]||[])[i]||[[],'',[]];
+  const c={id:u.id+'s'+i,no:CARDS.length+1,u,si:i,t:s.h,k:m[0]||[],tr:m[1]||'',q:(m[2]||[]).map(x=>typeof x==='number'?u.id+'q'+x:x).filter(id=>QMAP[id]),fig:(s.b.match(/<figure class="fig">[\s\S]*?<\/figure>/)||[''])[0]};
+  CARDS.push(c);c.q.forEach(id=>(CARDBYQ[id]=CARDBYQ[id]||[]).push(c));});});
+const CARDMAP={};CARDS.forEach(c=>CARDMAP[c.id]=c);
+const RANKN=['未入手','銅','銀','金'];
+function cardStars(c){if(!c.q.length)return unitStars(c.u);let s=0;c.q.forEach(id=>{const r=P.g.srs[id];s+=r?r.b:0;});return Math.round(s/c.q.length);}
+function cardRank(c){if(!P.g.cards[c.id])return 0;const s=cardStars(c);return s>=5?3:s>=3?2:1;}
+let NEWCARDS=[];
+function acquire(c,quiet){const g=P.g;if(g.cards[c.id])return false;g.cards[c.id]={d:dayKey(),seen:false};NEWCARDS.push(c);if(!quiet)setTimeout(()=>toast('論点カードを入手: '+c.t),900);return true;}
+function migrateCards(){const g=P.g;if(g.cardsMigrated)return;CARDS.forEach(c=>{const got=c.q.length?c.q.some(id=>P.q[id]&&P.q[id].ok>0):!!P.lessons[c.u.id];if(got)g.cards[c.id]={d:dayKey(),seen:true};});g.cardsMigrated=true;NEWCARDS=[];}
+const cardCount=()=>Object.keys(P.g.cards).length;
+function lessonCards(u){return CARDS.filter(c=>c.u===u&&!c.q.length).filter(c=>acquire(c,true));}
+function envBanner(){const g=P.g,n=g.env+g.envGold;if(!n)return '';
+  return '<button class="envbanner" data-act="env-open"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="5" width="38" height="22" rx="3" fill="none" stroke="var(--bridge)" stroke-width="2"/><path d="M1 7l19 12 19-12" fill="none" stroke="var(--bridge)" stroke-width="2"/></svg><span class="grow"><b>'+(g.envGold?'金の封筒が届いている':'封筒が届いている')+'</b><br><span class="small muted">'+n+'通 ・ タップして開ける</span></span><span class="chip gold">開ける</span></button>';}
+function caseHome(cs){const nx=nextEp();
+  if(!nx)return '<div class="card"><div class="small muted">担当案件</div><b>'+esc(STORY.company)+'</b><p class="small muted">'+(allBoss()?'すべての案件を終えた。案件タブから監査報告書を見られる。':'全24話をクリアした。残りの決算ボスに挑もう。')+'</p><a class="btn" href="#case" style="text-decoration:none">案件を開く</a></div>';
+  return '<div class="card"><div class="rowx"><div class="grow"><div class="small muted">担当案件 ・ 第'+nx.ch.n+'章 第'+nx.n+'話</div><b>'+esc(nx.e.subj)+'</b><div class="small muted">'+esc(nx.e.from)+' ・ '+esc(nx.u.t)+'</div></div><span class="mono small muted">'+EPS.filter(epDone).length+'/'+EPS.length+'</span></div><button class="btn pri wide" data-act="ep-open" data-id="'+nx.u.id+'">エピソードを開く</button>'+
+   (cs?'<button class="btn wide" data-act="unit" data-id="'+cs.id+'">学習の現在地: '+esc(cs.t)+'の解説</button>':'')+'</div>';}
+function epResult(z){if(z.kind!=='episode'||!z.ep)return '';const x=EPMAP[z.ep];if(!x)return '';
+  if(z.epClear)return '<div class="mail reply pop"><div class="mail-h"><span>監査チーム → '+esc(x.e.from)+'</span><span>送信済み</span></div><div class="mail-b"><p class="small" style="color:var(--accent);font-weight:700">第'+x.n+'話クリア（+80 XP）・ 財務諸表に数字が入った</p><p>'+esc(x.e.reply)+'</p></div></div><button class="btn pri wide" data-act="case-go">案件の進み具合を見る</button>';
+  if(epDone(x))return '<div class="card small"><b>復習として解き直した</b><p>このエピソードはクリア済みである。</p></div>';
+  return '<div class="card"><b>回答はまだ送れない</b><p class="small muted">'+z.nq+'問中'+Math.min(2,z.nq)+'問以上の正解でクリアになる。解説を読み直してから、もう一度挑戦しよう。</p></div>';}
+
+/* ============ 封筒 ============ */
+function openEnvelope(gold){const g=P.g;const items=[];
+  const studied=CARDS.filter(c=>!g.cards[c.id]&&P.lessons[c.u.id]),any=CARDS.filter(c=>!g.cards[c.id]);
+  const draw=()=>{const pool=(studied.length&&Math.random()<0.85)?studied:any;if(!pool.length)return null;const c=pool.splice(Math.floor(Math.random()*pool.length),1)[0];const j=studied.indexOf(c);if(j>=0)studied.splice(j,1);const k=any.indexOf(c);if(k>=0)any.splice(k,1);return c;};
+  const nCards=gold?2:1;for(let i=0;i<nCards;i++){const c=draw();if(c){acquire(c,true);items.push({t:'card',c});}else{addXP(50);items.push({t:'xp',n:50});}}
+  if(g.freezes<3&&Math.random()<(gold?0.6:0.3)){g.freezes++;items.push({t:'frz'});}else{const n=gold?100:30;addXP(n);items.push({t:'xp',n});}
+  if(gold)g.envGold--;else g.env--;checkBadges();touch();snd('badge');buzz([20,40,20]);return {gold,items};}
+
+/* ============ 案件ストーリー ============ */
+const EPS=[];STORY.chapters.forEach(ch=>{UNITS.filter(u=>u.area===ch.area).forEach((u,i)=>{if(EPISODES[u.id])EPS.push({u,ch,n:i+1,e:EPISODES[u.id]});});});
+const EPMAP={};EPS.forEach(x=>EPMAP[x.u.id]=x);
+const epDone=x=>!!P.g.story[x.u.id];
+const nextEp=()=>EPS.find(x=>!epDone(x))||null;
+const allBoss=()=>['I','II','III'].every(a=>P.g.boss[a]&&P.g.boss[a].won);
+function epQids(x){return x.e.q.map(v=>typeof v==='number'?x.u.id+'q'+v:v).filter(id=>QMAP[id]);}
+function clearEp(x){const g=P.g;if(g.story[x.u.id])return false;g.story[x.u.id]=dayKey();addXP(80);return true;}
+
+function vCase(){const g=P.g,done=EPS.filter(epDone).length,nx=nextEp();const grp=V.fsTab||'BSA';
+  const lines=[];EPS.forEach(x=>x.e.lines.forEach(l=>{if(l[0]===grp)lines.push({l,ok:epDone(x),x});}));
+  const LO=['Cash','Receiv','Invent','Invest','Property','Operating','Intang','Goodwill','Accounts payable','Accrued lit','Bonds','Lease','Deferred','Stock','Net sales','Income from','Income tax','Basic'];const lo=t=>{const i=LO.findIndex(k=>t.indexOf(k)===0);return i<0?99:i;};lines.sort((a,b)=>lo(a.l[1])-lo(b.l[1]));
+  const allBS=EPS.filter(x=>x.e.lines.some(l=>l[0]==='BSA'||l[0]==='BSL')).every(epDone);
+  const fs='<div class="card"><div class="rowx"><h3 class="grow">財務諸表の完成度</h3><span class="mono" style="color:var(--bridge)">'+pct(done,EPS.length)+'%</span></div>'+
+   '<div class="fstabs">'+STORY.groups.map(([k,t])=>'<button class="'+(k===grp?'on':'')+'" data-act="case-fs" data-k="'+k+'">'+t.replace('貸借対照表','BS').replace('損益計算書','PL').replace('キャッシュ・フロー計算書','CF')+'</button>').join('')+'</div>'+
+   '<div class="fslines">'+lines.map(o=>'<button class="fsl'+(o.ok?' ok':'')+'" data-act="ep-open" data-id="'+o.x.u.id+'"><span class="grow en">'+esc(o.l[1])+'</span><span class="mono">'+(o.ok?esc(o.l[2]):'—')+'</span></button>').join('')+
+   ((grp==='BSA'||grp==='BSL')&&allBS?'<div class="fsl tot"><span class="grow">'+(grp==='BSA'?'Total assets':'Total liabilities and equity')+'</span><span class="mono">'+STORY.totals[grp]+'</span></div>':'')+'</div>'+
+   '<p class="small muted">単位: 千ドル。エピソードをクリアすると、その行に数字が入る。行をタップするとエピソードを開く。</p></div>';
+  const chs=STORY.chapters.map(ch=>{const xs=EPS.filter(x=>x.ch===ch),d=xs.filter(epDone).length,cur=nx&&nx.ch===ch,open=V.caseCh===ch.n||(V.caseCh==null&&cur);const bo=g.boss[ch.area]||{};
+    return '<div class="chap'+(cur?' cur':'')+(d===xs.length?' done':'')+'"><button class="chap-h" data-act="case-ch" data-n="'+ch.n+'" data-o="'+(open?1:0)+'" aria-expanded="'+(open?'true':'false')+'"><span class="chn">'+ch.n+'</span><span class="grow"><b>第'+ch.n+'章 '+ch.t+'</b><br><span class="small muted">Area '+ch.area+' ・ '+xs.length+'話 ・ '+(d===xs.length?'完了':cur?'進行中':d?'進行中':'未着手')+'</span></span><span class="mono small">'+d+'/'+xs.length+'</span></button>'+
+     (open?'<div class="eplist">'+xs.map(x=>'<button class="ep'+(epDone(x)?' ok':'')+(x===nx?' nx':'')+'" data-act="ep-open" data-id="'+x.u.id+'"><span class="mono small muted">第'+x.n+'話</span><span class="grow">'+esc(x.e.subj)+'<br><span class="small muted">'+esc(x.u.t)+'</span></span>'+(epDone(x)?'<span class="chip acc">済</span>':'')+'</button>').join('')+
+     '<button class="bosscard'+(bo.won?' won':'')+'" data-act="boss-intro" data-a="'+ch.area+'"><span class="bossicon">'+svgI('shield')+'</span><span class="grow"><span class="small" style="color:'+(bo.won?'var(--good)':'var(--bad)')+';font-weight:700">'+(bo.won?'撃破済み ・ 最高 '+bo.best+'%':'第'+ch.n+'章の決算ボス')+'</span><br><b>'+AREA_BOSS[ch.area]+'</b><br><span class="small muted">MCQ 10問 + TBS 1問 ・ 20分</span></span></button></div>':'')+'</div>';}).join('');
+  const fin=done===EPS.length&&allBoss();
+  return '<div><div class="small muted">あなたの担当案件（架空の会社）</div><h1>'+esc(STORY.company)+'</h1><div class="small muted">'+esc(STORY.desc)+'</div></div>'+fs+
+  (fin?'<button class="bigbtn" data-act="ending"><b>'+(g.ending?'監査報告書をもう一度見る':'監査報告書を発行する')+'</b><span>全24話と3つの決算ボスをクリアした</span></button>':
+   nx?'<button class="bigbtn" data-act="ep-open" data-id="'+nx.u.id+'"><span>次のエピソード ・ 第'+nx.ch.n+'章 第'+nx.n+'話</span><b>'+esc(nx.e.subj)+'</b><span>'+esc(nx.u.t)+' ・ 確認問題 3問 ・ 約3分</span></button>':
+   '<div class="card"><b>全24話をクリアした</b><p class="small muted">残りの決算ボスを倒すと、監査報告書を発行できる。</p></div>')+chs+examInfo();}
+
+function vEpisode(x){const e=x.e,ok=epDone(x),qs=epQids(x);const newc=CARDS.filter(c=>c.u===x.u&&!P.g.cards[c.id]).length;
+  return '<div class="sess-top"><button class="iconbtn" data-act="back" aria-label="案件に戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b class="grow small">第'+x.ch.n+'章 '+x.ch.t+' ・ 第'+x.n+'話</b><span class="mono small muted">'+esc(e.d)+'</span></div>'+
+  '<h1>'+esc(e.subj)+'</h1>'+
+  '<div class="mail"><div class="mail-h"><span>差出人: '+esc(e.from)+'</span><span>宛先: 監査チーム</span></div><div class="mail-b">'+e.body.map(p=>'<p>'+esc(p)+'</p>').join('')+(e.ex?'<div class="exh">'+esc(e.ex)+'</div>':'')+'</div></div>'+
+  '<div class="row">'+e.tags.map(t=>'<span class="chip acc">'+esc(t)+'</span>').join('')+'</div>'+
+  (ok?'<div class="mail reply"><div class="mail-h"><span>差出人: 監査チーム（あなた）</span><span>回答済み ・ '+esc(P.g.story[x.u.id])+'</span></div><div class="mail-b"><p>'+esc(e.reply)+'</p></div></div>'+
+     '<div class="card"><h3>財務諸表に入った数字</h3>'+e.lines.map(l=>'<div class="rowx"><span class="grow en small">'+esc(l[1])+'</span><b class="mono">'+esc(l[2])+'</b></div>').join('')+'</div>':
+   '<div class="card"><h3>クリアすると</h3>'+e.lines.map(l=>'<div class="rowx"><span class="grow small">'+STORY.groups.find(g=>g[0]===l[0])[1]+'の <b class="en">'+esc(l[1])+'</b> に数字が入る</span><span class="mono muted">—</span></div>').join('')+
+     '<div class="rowx"><span class="grow small">論点カード（この単元の未入手 '+newc+'枚）</span><span class="mono" style="color:var(--bridge)">入手のチャンス</span></div><div class="rowx"><span class="grow small">経験値</span><span class="mono" style="color:var(--good)">+80 XP</span></div></div>')+
+  '<button class="bigbtn" data-act="ep-start" data-id="'+x.u.id+'"><b>'+(ok?'もう一度解く':'回答を作る（確認問題 '+qs.length+'問）')+'</b><span>'+(ok?'復習として解き直す':'2問以上正解すると、経理部への回答が送られる')+'</span></button>'+
+  '<button class="btn wide" data-act="unit" data-id="'+x.u.id+'">この単元の解説を読む</button>';}
+
+function vEnding(){const g=P.g;
+  return '<div class="okmark"><svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="監査報告書"><rect x="22" y="12" width="52" height="68" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="4"/><path d="M32 32h32M32 44h32M32 56h20" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="70" r="14" fill="var(--bridge)"/><path d="M60 70l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>監査報告書を発行した</h1><p class="small muted">'+esc(STORY.company)+' ・ Year 1</p></div>'+
+  '<div class="card">'+STORY.ending.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
+  '<div class="tiles"><div><b>24</b><span>クリアした話</span></div><div><b>'+cardCount()+'</b><span>論点カード</span></div><div><b>'+fmt(g.xp)+'</b><span>累計 XP</span></div></div>'+
+  '<button class="btn pri wide" data-act="back">案件に戻る</button>';}
+
+/* ============ 図鑑 ============ */
+function cardCell(c){const r=cardRank(c),own=!!P.g.cards[c.id];
+  if(!own)return '<button class="cc lock" data-act="card-open" data-id="'+c.id+'"><span class="mono" style="font-size:20px">?</span><span>No.'+String(c.no).padStart(3,'0')+'</span><span>'+(c.q.length?'確認問題で入手':'解説の読了で入手')+'</span></button>';
+  return '<button class="cc r'+r+'" data-act="card-open" data-id="'+c.id+'"><span class="mono cn">No.'+String(c.no).padStart(3,'0')+' ・ '+RANKN[r]+'</span><b>'+esc(c.t)+'</b>'+(P.g.cards[c.id].seen?'':'<span class="newtag">NEW</span>')+'</button>';}
+function vCards(){const g=P.g;const area=V.cardArea||'I';const cnt=[0,0,0,0];CARDS.forEach(c=>cnt[cardRank(c)]++);
+  return '<div class="rowx"><h1 class="grow">論点カード図鑑</h1><span class="mono"><b>'+cardCount()+'</b><span class="muted"> / '+CARDS.length+'</span></span></div>'+
+  '<div class="rk"><span><i class="r3"></i>金 '+cnt[3]+'</span><span><i class="r2"></i>銀 '+cnt[2]+'</span><span><i class="r1"></i>銅 '+cnt[1]+'</span></div>'+
+  '<p class="small muted">確認問題に正解すると入手（銅）。関連する問題の定着度が★3で銀、★5で金に上がる。今日の目標を達成すると届く封筒からも出る。</p>'+
+  '<div class="seg">'+['I','II','III'].map(a=>'<button class="'+(a===area?'on':'')+'" data-act="card-area" data-a="'+a+'">'+{I:'I 財務報告',II:'II 貸借対照表',III:'III 個別の取引'}[a]+'</button>').join('')+'</div>'+
+  UNITS.filter(u=>u.area===area).map(u=>{const cs=CARDS.filter(c=>c.u===u);const own=cs.filter(c=>g.cards[c.id]).length;
+    return '<div class="small muted" style="font-weight:700">'+String(u.no).padStart(2,'0')+' '+esc(u.t)+' ・ '+own+' / '+cs.length+'</div><div class="cgrid">'+cs.map(cardCell).join('')+'</div>';}).join('');}
+function vCard(c){const g=P.g,own=g.cards[c.id],r=cardRank(c),st=cardStars(c);if(own&&!own.seen){own.seen=true;touch();}
+  const next=r===1?'あと★'+Math.max(0,3-st)+'で銀、★5で金ランク':r===2?'あと★'+Math.max(0,5-st)+'で金ランク':'最高ランクに到達';
+  return '<div class="sess-top"><button class="iconbtn" data-act="back" aria-label="図鑑に戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b class="grow small">論点カード図鑑</b><span class="mono small muted">'+c.no+' / '+CARDS.length+'</span></div>'+
+  (own?'<section class="bigcard r'+r+'"><div class="row"><span class="rtag r'+r+'">'+RANKN[r]+'</span><span class="mono small muted">No.'+String(c.no).padStart(3,'0')+'</span><span class="grow"></span><span class="small muted">Area '+c.u.area+' ・ '+String(c.u.no).padStart(2,'0')+' '+esc(c.u.t)+'</span></div><h1>'+esc(c.t)+'</h1>'+c.fig+
+    (c.k.length?'<ul class="pts">'+c.k.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>':'')+(c.tr?'<div class="trap"><b>引っかけ</b>'+esc(c.tr)+'</div>':'')+'</section>'+
+    '<div class="card"><div class="rowx"><b class="grow">定着度</b>'+starHTML(st)+'</div><div class="small muted">'+next+'。'+(c.q.length?'関連する'+c.q.length+'問の定着度の平均で決まる。':'この単元の問題の定着度の平均で決まる。')+'</div></div>':
+    '<section class="bigcard lock"><span class="mono" style="font-size:40px">?</span><h1>No.'+String(c.no).padStart(3,'0')+'</h1><p class="muted">Area '+c.u.area+' ・ '+esc(c.u.t)+'</p><p>'+(c.q.length?'関連する確認問題に正解すると入手できる。':'この単元の解説を読み終えると入手できる。')+'封筒から出ることもある。</p></section>')+
+  (c.q.length?'<button class="btn pri wide" data-act="card-quiz" data-id="'+c.id+'">関連する問題を解く（'+c.q.length+'問）</button>':'')+
+  '<button class="btn wide" data-act="card-read" data-id="'+c.id+'">解説の節を読む</button>';}
+
+/* ============ 封筒の画面 ============ */
+function vEnvelope(r){const it=r.items;
+  return '<div class="okmark"><div class="small muted">'+(r.gold?'7日連続の達成ボーナス':'今日の目標を達成した')+'</div><h1>'+(r.gold?'金の封筒を開けた':'封筒を開けた')+'</h1>'+
+  '<svg class="pop" width="150" height="98" viewBox="0 0 160 104" role="img" aria-label="開いた封筒"><path d="M8 40 L80 6 L152 40" fill="var(--surface)" stroke="var(--bridge)" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="40" width="144" height="60" rx="6" fill="var(--surface)" stroke="var(--bridge)" stroke-width="2"/><path d="M8 44 L80 78 L152 44" fill="none" stroke="var(--bridge)" stroke-width="2" stroke-linejoin="round"/><circle cx="80" cy="78" r="9" fill="var(--bridge)"/></svg></div>'+
+  '<div class="envitems">'+it.map(x=>x.t==='card'?'<button class="envcard pop" data-act="card-open" data-id="'+x.c.id+'"><span class="row"><span class="newtag">NEW</span><span class="mono small muted">No.'+String(x.c.no).padStart(3,'0')+'</span></span><b>'+esc(x.c.t)+'</b><span class="small muted">Area '+x.c.u.area+' ・ '+esc(x.c.u.t)+'</span><span class="small" style="color:#d39a6a;font-weight:700">銅ランクで入手</span></button>':
+    x.t==='frz'?'<div class="envmini pop"><b>お休み券</b><span class="mono" style="color:var(--bridge)">+1枚</span></div>':'<div class="envmini pop"><b>ボーナス</b><span class="mono" style="color:var(--good);font-size:18px">+'+x.n+' XP</span></div>').join('')+'</div>'+
+  '<div class="card small"><b>封筒について</b><p>中身は、読み終えた単元の論点カードから主に選ばれる。7日連続で目標を達成すると、カードが2枚入った金の封筒になる。</p></div>'+
+  (P.g.env+P.g.envGold>0?'<button class="btn pri wide" data-act="env-open">次の封筒を開ける（残り'+(P.g.env+P.g.envGold)+'通）</button>':'')+
+  '<button class="btn wide" data-act="env-close">閉じる</button>';}
 
 /* ============ 模試 ============ */
 function allMocks(){const o={sample:SAMPLE};Object.keys(MOCKS).forEach(k=>o[k]=MOCKS[k]);return o;}
@@ -2962,7 +3423,11 @@ function render(){
   else if(V.quiz)h=vQuiz(V.quiz);
   else if(V.bossIntro)h=vBossIntro(V.bossIntro);
   else if(V.unit)h=vUnit(V.unit);
-  else h=({home:vHome,map:vMap,practice:vPractice,career:vCareer,mock:vMock}[V.tab]||vHome)();
+  else if(V.card)h=vCard(V.card);
+  else if(V.ending)h=vEnding();
+  else if(V.env)h=vEnvelope(V.env);
+  else if(V.ep)h=vEpisode(V.ep);
+  else h=({home:vHome,case:vCase,practice:vPractice,cards:vCards,career:vCareer,mock:vMock}[V.tab]||vHome)();
   $('#app').innerHTML=h;
   $('#tabs').style.display=full?'none':'';
   const hr=$('#hdr-right');if(hr)hr.innerHTML=hdrChip();
@@ -2974,32 +3439,45 @@ function startQuiz(ids,title,max,kind){ids=shuffle(ids);if(max)ids=ids.slice(0,m
 const ACT={
   goto(d){const el=document.getElementById('sec-'+d.i);if(el){let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}},
   today(){startToday();},
-  unit(d){V.unit=UNITS.find(u=>u.id===d.id);V.quiz=null;V.tab='map';V.mapArea=V.unit.area;render();window.scrollTo(0,0);},
-  back(){if(V.quiz){const k=V.quiz.kind;V.quiz=null;if(k!=='unit')V.unit=null;}else if(V.bres){V.bres=null;}else if(V.result){V.result=null;}else if(V.bossIntro){V.bossIntro=null;}else if(V.unit){V.unit=null;}render();window.scrollTo(0,0);},
-  'map-area'(d){V.mapArea=d.a;render();},
-  'toggle-done'(d){const g=P.g;if(P.lessons[d.id])delete P.lessons[d.id];else{P.lessons[d.id]=1;if(!g.lessonXP[d.id]){g.lessonXP[d.id]=1;addXP(30);snd('ok');toast('解説を読み終えた（+30 XP）');}checkBadges();}touch();render();},
+  unit(d){V.unit=UNITS.find(u=>u.id===d.id);V.quiz=null;render();window.scrollTo(0,0);},
+  back(){if(V.quiz){const k=V.quiz.kind;V.quiz=null;if(k!=='unit')V.unit=null;}else if(V.bres){V.bres=null;}else if(V.result){V.result=null;}else if(V.bossIntro){V.bossIntro=null;}else if(V.unit){V.unit=null;}else if(V.card){V.card=null;}else if(V.ending){V.ending=false;}else if(V.env){V.env=null;}else if(V.ep){V.ep=null;}render();window.scrollTo(0,0);},
+  'toggle-done'(d){const g=P.g;if(P.lessons[d.id])delete P.lessons[d.id];else{P.lessons[d.id]=1;const nc=lessonCards(UNITS.find(u=>u.id===d.id));if(nc.length)setTimeout(()=>toast('論点カードを'+nc.length+'枚入手した'),1200);if(!g.lessonXP[d.id]){g.lessonXP[d.id]=1;addXP(30);snd('ok');toast('解説を読み終えた（+30 XP）');}checkBadges();}touch();render();},
   'quiz-unit'(d){const u=UNITS.find(x=>x.id===d.id);V.unit=u;startQuiz(u.qs.map(q=>q.id),u.t,0,'unit');},
   'quiz-due'(){const ids=dueIds();startSession('practice','期限が来た復習',ids.slice(0,20),[],{rev:new Set(ids)});},
   'quiz-rand'(){startQuiz(ALLQ,'全範囲ランダム',10);},
   'quiz-wrong'(){startQuiz(wrongIds(),'間違えた問題',20);},
   'quiz-new'(){startQuiz(newIds(),'未回答の問題',10);},
-  'quiz-retry'(){const z=V.quiz;startSession(z.kind==='today'?'practice':z.kind,'解き直し',z.miss,[]);},
+  'quiz-retry'(){const z=V.quiz;startSession(z.kind==='today'||z.kind==='episode'?'practice':z.kind,'解き直し',z.miss,[]);},
   'quiz-ja'(){V.quiz.ja=true;render();},
   'quiz-pick'(d){const z=V.quiz;if(z.picked!=null)return;z.picked=+d.i;const id=z.items[z.i].id,ok=z.picked===QMAP[id].q.a;
     let gain=0;if(ok){z.ok++;z.combo++;z.maxCombo=Math.max(z.maxCombo,z.combo);if(z.combo>P.g.maxCombo)P.g.maxCombo=z.combo;const cb=z.combo>=3?Math.min(10,(z.combo-2)*2):0;gain=10+cb;z.parts.ok+=10;z.parts.combo+=cb;}
     else{z.combo=0;gain=2;z.parts.wrong+=2;z.miss.push(id);}
-    const srs=answerQ(id,ok);addXP(gain);z.xp+=gain;
+    const srs=answerQ(id,ok);addXP(gain);z.xp+=gain;if(srs.nc.length){z.newCards=z.newCards.concat(srs.nc);setTimeout(()=>{snd('badge');toast('論点カードを入手: '+srs.nc.map(c=>c.t).join('、'));},600);}
     if(checkGoal()){z.goalHit=true;z.parts.goal+=50;z.xp+=50;setTimeout(()=>{snd('goal');buzz([30,60,30]);toast('今日の目標を達成（+50 XP）');},350);}
     z.newBadges=z.newBadges.concat(checkBadges());
     z.last={ok,gain,srs};if(ok){snd(z.combo>=3?'combo':'ok');buzz(15);}else{snd('ng');buzz([40,40,40]);}
     touch();render();},
-  'quiz-next'(){const z=V.quiz;if(z.i+1<z.items.length){z.i++;z.picked=null;z.ja=false;z.show=false;z.last=null;}else z.done=true;render();window.scrollTo(0,0);},
+  'quiz-next'(){const z=V.quiz;if(z.i+1<z.items.length){z.i++;z.picked=null;z.ja=false;z.show=false;z.last=null;}else{z.done=true;
+    if(z.kind==='episode'&&!z.epChecked){z.epChecked=true;const x=EPMAP[z.ep];if(x&&z.ok>=Math.min(2,z.nq)&&clearEp(x)){z.epClear=true;z.xp+=80;z.parts.ep=80;snd('goal');buzz([30,60,30]);z.newBadges=z.newBadges.concat(checkBadges());touch();}}}
+    render();window.scrollTo(0,0);},
   't-flip'(){V.quiz.show=!V.quiz.show;render();},
   't-mark'(d){const z=V.quiz,tm=TERMS[z.items[z.i].ix];const k=d.k==='1';answerT(tm.en,k);const gain=k?2:1;addXP(gain);z.xp+=gain;z.parts.terms+=gain;if(k)snd('ok');z.newBadges=z.newBadges.concat(checkBadges());touch();ACT['quiz-next']();},
   'cards-start'(d){let l=TERMS.map((t,i)=>i);if(d.mode==='todo')l=l.filter(i=>!P.cards[TERMS[i].en]);l=shuffle(l).slice(0,20);if(!l.length)return;startSession('terms','用語カード',[],l);},
+  'case-fs'(d){V.fsTab=d.k;render();},
+  'case-ch'(d){V.caseCh=d.o==='1'?-1:+d.n;render();},
+  'case-go'(){V.quiz=null;V.ep=null;V.unit=null;if(location.hash!=='#case')location.hash='#case';else route();},
+  'ep-open'(d){V.ep=EPMAP[d.id];V.card=null;V.env=null;V.bres=null;V.bossIntro=null;render();window.scrollTo(0,0);},
+  'ep-start'(d){const x=EPMAP[d.id];startSession('episode','第'+x.ch.n+'章 第'+x.n+'話',epQids(x),[],{ep:x.u.id});},
+  'card-open'(d){if(V.quiz&&V.quiz.done)V.quiz=null;V.bres=null;V.card=CARDMAP[d.id];V.unit=null;render();window.scrollTo(0,0);},
+  'card-area'(d){V.cardArea=d.a;render();},
+  'card-quiz'(d){const c=CARDMAP[d.id];startSession('card',c.t,c.q,[]);},
+  'card-read'(d){const c=CARDMAP[d.id];V.unit=c.u;render();setTimeout(()=>{const el=document.getElementById('sec-'+c.si);if(el)el.scrollIntoView({block:'start'});},30);},
+  'env-open'(){const g=P.g;if(g.env+g.envGold<=0)return;if(V.quiz&&V.quiz.done)V.quiz=null;V.bres=null;V.card=null;V.env=openEnvelope(g.envGold>0);render();window.scrollTo(0,0);},
+  'env-close'(){V.env=null;render();window.scrollTo(0,0);},
+  ending(){const g=P.g;if(!g.ending){g.ending=dayKey();addXP(500);snd('up');buzz([30,60,30,60,30]);checkBadges();touch();}V.ending=true;render();window.scrollTo(0,0);},
   'boss-intro'(d){V.bossIntro=d.a;render();window.scrollTo(0,0);},
   'boss-start'(d){V.bres=null;V.bossIntro=null;startBoss(d.a);},
-  'boss-pick'(d){const b=V.boss;if(b.picked!=null)return;b.picked=+d.i;const id=b.ids[b.i],ok=b.picked===QMAP[id].q.a;answerQ(id,ok);
+  'boss-pick'(d){const b=V.boss;if(b.picked!=null)return;b.picked=+d.i;const id=b.ids[b.i],ok=b.picked===QMAP[id].q.a;const sr=answerQ(id,ok);if(sr.nc.length)setTimeout(()=>toast('論点カードを入手: '+sr.nc.map(c=>c.t).join('、')),600);
     if(ok){b.ok++;b.hp-=8;b.combo++;const gain=10+(b.combo>=3?Math.min(10,(b.combo-2)*2):0);addXP(gain);b.xp+=gain;snd('hit');buzz(25);}else{b.combo=0;b.miss.push(id);addXP(2);b.xp+=2;snd('ng');buzz([40,40,40]);}
     if(checkGoal())setTimeout(()=>{snd('goal');toast('今日の目標を達成（+50 XP）');},400);
     b.last={ok,d:8};checkBadges();touch();render();},
@@ -3027,7 +3505,7 @@ const ACT={
   'bk-show'(){V.bk={ok:false,msg:'',txt:JSON.stringify(backupData())};render();},
   'bk-copy'(){const ta=$('#bk-txt');try{navigator.clipboard.writeText(ta.value).then(()=>{V.bk.msg='コピーした。';V.bk.ok=true;render();},()=>{ta.focus();ta.select();});}catch(e){ta.focus();ta.select();}},
   'bk-cancel'(){V.bk=null;render();},
-  'bk-apply'(){const o=V.bk.pending;P=Object.assign(PDEF(),o.progress);P.ts=Date.now();MOCKS=o.mocks||{};ensureG();applyTheme();saveLocal();V.bk={ok:true,msg:'バックアップを読み込んだ。'};render();}
+  'bk-apply'(){const o=V.bk.pending;P=Object.assign(PDEF(),o.progress);P.ts=Date.now();MOCKS=o.mocks||{};ensureG();migrateCards();applyTheme();saveLocal();V.bk={ok:true,msg:'バックアップを読み込んだ。'};render();}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=ACT[el.dataset.act];if(f)f(el.dataset);});
 document.addEventListener('input',e=>{const t=e.target;
@@ -3039,14 +3517,15 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.set){const g=P.g,k=t.dataset.set;let v=t.type==='checkbox'?t.checked:t.value;if(k==='goal'||k==='wdays')v=+v;g[k]=v;if(k==='theme')applyTheme();if(k==='goal'){const d=dayRec(dayKey());if(!d.done&&d.n>=g.goal)checkGoal();}touch();if(k==='sound'&&v)snd('ok');render();return;}
   if(t.id==='bk-file'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>readBackup(String(fr.result));fr.onerror=()=>{V.bk={ok:false,msg:'ファイルを読み込めなかった。'};render();};fr.readAsText(t.files[0]);t.value='';return;}
   if(t.id==='mock-file'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>importText(String(fr.result));fr.onerror=()=>{V.imp={ok:false,msgs:['ファイルを読み込めなかった。貼り付け欄を使う方法もある。']};render();};fr.readAsText(t.files[0]);}});
-const TABS=['home','map','practice','career','mock'],ALIAS={learn:'map',terms:'practice'};
-function route(){let t=(location.hash||'').replace('#','');t=ALIAS[t]||t;if(V.run||V.quiz||V.boss)return;V.tab=TABS.indexOf(t)>=0?t:'home';V.unit=V.result=V.bres=V.bossIntro=null;V.imp=null;V.ask=null;V.bk=null;render();window.scrollTo(0,0);}
+const TABS=['home','case','practice','cards','career','mock'],ALIAS={learn:'case',map:'case',terms:'practice'};
+function route(){let t=(location.hash||'').replace('#','');t=ALIAS[t]||t;if(V.run||V.quiz||V.boss)return;V.tab=TABS.indexOf(t)>=0?t:'home';V.unit=V.result=V.bres=V.bossIntro=V.ep=V.card=V.env=null;V.ending=false;V.imp=null;V.ask=null;V.bk=null;render();window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('#tabs a,#hdr-right a');if(a&&a.getAttribute('href')===location.hash&&!V.run&&!V.quiz&&!V.boss){e.preventDefault();route();}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&P.g){applyFreezes();if(!V.quiz&&!V.run&&!V.boss)render();}});
 window.addEventListener('online',()=>{const hr=$('#hdr-right');if(hr)hr.innerHTML=hdrChip();});window.addEventListener('offline',()=>{const hr=$('#hdr-right');if(hr)hr.innerHTML=hdrChip();});
 
 /* ============ 起動 ============ */
-loadLocal();ensureG();applyTheme();applyFreezes();checkBadges();saveLocal();route();
+loadLocal();ensureG();migrateCards();applyTheme();applyFreezes();checkBadges();saveLocal();route();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 
 </script>
